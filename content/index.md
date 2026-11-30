@@ -1,0 +1,26 @@
+---
+title: Scientific Python Blog
+---
+
+::::{grid} 1 2 2 2
+
+:::{card} Submit a post
+:link: about/submit.md
+We welcome contributions from all community members.
+:::
+
+:::{card} Volunteer to review
+:link: about/review.md
+Learn how you can help the community grow and become a member of the team.
+:::
+
+::::
+
+% The latest posts. This directive uses a code fence so that prettier does not
+% escape the `*` characters in the glob, which would make it match nothing.
+
+```{listing}
+:path: posts/**/index.md
+:display: summary
+:limit: 8
+```

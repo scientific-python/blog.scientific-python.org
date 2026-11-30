@@ -1,12 +1,12 @@
 {
   "links": {
     "About": "/about",
-    "Roadmap": "/roadmap",
-    "Code of conduct": "/code_of_conduct",
-    "SPECs": "/specs",
-    "Summits": "/summits",
-    "Calendars": "/calendars",
-    "Press kit": "/press-kit"
+    "Roadmap": "/about/roadmap",
+    "Code of Conduct": "https://scientific-python.org/code_of_conduct/",
+    "SPECs": "https://scientific-python.org/specs/",
+    "Summits": "https://scientific-python.org/summits/",
+    "Calendars": "https://scientific-python.org/calendars/",
+    "Press kit": "https://scientific-python.org/press-kit/"
   },
   "icons": {
     "github": "https://github.com/scientific-python/",
