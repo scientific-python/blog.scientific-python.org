@@ -1,0 +1,7 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: b662826
+_src_path: gh:scientific-python/scientific-python-myst-theme
+favicon: https://raw.githubusercontent.com/scientific-python/scientific-python.org/main/static/favicon.ico
+footer_items_json: assets/json/footer_items.json
+project_name: Scientific Python Blog
+project_url: blog.scientific-python.org
