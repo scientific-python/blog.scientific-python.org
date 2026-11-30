@@ -4,6 +4,16 @@ title: "Blog"
 theme: scientific-python-hugo-theme
 disableKinds: ["RSS", "taxonomy"]
 
+# I am migrating this away from Hugo to MyST. It's also built from the same `content/` directory.
+# So we need to ignore these files in the Hugo build to avoid conflicts.
+ignoreFiles:
+  - /content/index\.md$
+  - /content/footer\.md$
+  - /content/myst\.yml$
+  - /content/\.copier-answers\.yml$
+  - /content/[^/]+\.mjs$
+  - /content/(assets|config|tools|_build)/
+
 markup:
   highlight:
     noClasses: false
