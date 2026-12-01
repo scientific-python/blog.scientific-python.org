@@ -1,4 +1,4 @@
-.PHONY: help prepare teams teams-clean html serve clean
+.PHONY: help prepare teams teams-clean html serve myst-html myst-serve clean
 .DEFAULT_GOAL := help
 
 # Add help text after each target name starting with '\#\#'
@@ -35,6 +35,14 @@ serve: ## Serve site, typically on http://localhost:1313
 serve: prepare
 	@hugo --printI18nWarnings server
 
+myst-html: ## Build MyST site in `./content/_build/html`
+myst-html:
+	(cd content && myst build --html)
+
+myst-serve: ## Serve MyST site, typically on http://localhost:3000
+myst-serve:
+	(cd content && myst start)
+
 clean: ## Remove built files
 clean:
-	rm -rf public
+	rm -rf public content/_build

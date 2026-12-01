@@ -3,6 +3,9 @@
 resources/
 public/
 
+# MyST build outputs
+_build/
+
 .idea
 .vscode
 .DS_Store
