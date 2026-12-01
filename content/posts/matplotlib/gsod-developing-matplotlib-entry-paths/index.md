@@ -1,11 +1,10 @@
 ---
 title: "GSoD: Developing Matplotlib Entry Paths"
 date: 2020-12-08T08:16:42-08:00
-draft: false
 description: "This is my first post contribution to Matplotlib."
 tags: ["GSoD", "matplotlib"]
-displayInList: true
-authors: ["Jerome Villegas"]
+authors:
+  - name: Jerome Villegas
 ---
 
 # Introduction

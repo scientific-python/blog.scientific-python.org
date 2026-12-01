@@ -1,19 +1,19 @@
 ---
 title: "Completing the Asadpour Algorithm"
 date: 2021-08-10
-draft: false
 description: "Implementation details for asadpour_atsp"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 My implementation of `asadpour_atsp` is now working!
 Recall that my pseudo code for this function from my last post was

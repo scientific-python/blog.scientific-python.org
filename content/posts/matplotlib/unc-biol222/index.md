@@ -1,18 +1,18 @@
 ---
 title: "Art from UNC BIOL222"
 date: 2021-11-19T08:46:00-08:00
-draft: false
 description: "UNC BIOL222: Art created with Matplotlib"
 tags: ["art", "academia", "matplotlib"]
-displayInList: true
-authors: ["Joseph Lucas"]
-resources:
-  - name: featuredImage
-    src: "fox.png"
-    params:
-      description: "Emily Foster's Fox"
-      showOnTop: true
+authors:
+  - name: Joseph Lucas
+thumbnail: fox.png
 ---
+
+```{image} fox.png
+:alt: Emily Foster's Fox
+:width: 320px
+:align: left
+```
 
 As part of the University of North Carolina BIOL222 class, [Dr. Catherine Kehl](https://twitter.com/tylikcat) asked her students to "use `matplotlib.pyplot` to make art." BIOL222 is Introduction to Programming, aimed at students with no programming background. The emphasis is on practical, hands-on active learning.
 

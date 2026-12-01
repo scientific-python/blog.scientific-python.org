@@ -1,17 +1,11 @@
 ---
 title: "Elementary Cellular Automata"
 date: 2020-07-14T15:48:23-04:00
-draft: false
 description: "A brief tour through the world of elementary cellular automata"
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Eitan Lees"]
-resources:
-  - name: featuredImage
-    src: "ca-thumb.png"
-    params:
-      description: "Rule 110"
-      showOnTop: false
+authors:
+  - name: Eitan Lees
+thumbnail: ca-thumb.png
 ---
 
 [Cellular automata](https://en.wikipedia.org/wiki/Cellular_automaton) are discrete models, typically on a grid, which evolve in time. Each grid cell has a finite state, such as 0 or 1, which is updated based on a certain set of rules. A specific cell uses information of the surrounding cells, called it's _neighborhood_, to determine what changes should be made. In general cellular automata can be defined in any number of dimensions. A famous two dimensional example is [Conway's Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life) in which cells "live" and "die", sometimes producing beautiful patterns.

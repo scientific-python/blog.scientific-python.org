@@ -1,18 +1,18 @@
 ---
 title: "Newly released open access book"
 date: 2021-11-15T14:26:51+01:00
-draft: false
 description: "New open access book released"
 tags: ["News", "matplotlib"]
-displayInList: true
-authors: ["Nicolas P. Rougier"]
-resources:
-  - name: featuredImage
-    src: "book-cover.png"
-    params:
-      description: "Book cover"
-      showOnTop: true
+authors:
+  - name: Nicolas P. Rougier
+thumbnail: book-cover.png
 ---
+
+```{image} book-cover.png
+:alt: Book cover
+:width: 320px
+:align: left
+```
 
 It's my great pleasure to announce that I've finished my book on matplotlib and it is now freely available at [www.labri.fr/perso/nrougier/scientific-visualization.html](https://www.labri.fr/perso/nrougier/scientific-visualization.html) while sources for the book are hosted at [github.com/rougier/scientific-visualization-book](https://github.com/rougier/scientific-visualization-book).
 

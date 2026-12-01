@@ -1,19 +1,19 @@
 ---
 title: "implementing the Iterators"
 date: 2021-06-10
-draft: false
 description: "Implementation details about SpanningTreeIterator and ArborescenceIterator"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 We are coming into the end of the first week of coding for the Summer of Code, and I have implemented two new, but related, features in NetworkX.
 In this post, I will discuss how I implemented them, some of the challenges and how I tested them.

@@ -3,15 +3,13 @@ title: "Making np.searchsorted up to 25× Faster in NumPy 2.5"
 description: "How vectorizing independent binary searches and reducing per-query state can make np.searchsorted up to 25× faster."
 summary: "We explore how to speed up binary search by batching independent searches with NumPy's vectorized operations. We then reformulate the algorithm so all searches progress together with only $O(1)$ additional memory, port it to C++, and achieve up to a 25× speedup over NumPy 2.4's implementation."
 date: 2026-09-29
-draft: false
 tags: ["numpy", "performance", "binary-search", "searchsorted"]
-displayInList: true
-authors: ["Alejandro Candioti <amcandio>"]
-resources:
-  - name: featuredImage
-    src: "images/figure7-fs8.png"
-    params:
-      showOnTop: false
+authors:
+  - name: Alejandro Candioti
+    github: amcandio
+    linkedin: https://www.linkedin.com/in/amcandio
+    url: https://blog.scientific-python.org/authors/amcandio
+thumbnail: images/figure7-fs8.png
 ---
 
 `np.searchsorted` is NumPy's implementation of the binary search algorithm. This is one of the fundamental search algorithms and is used in the Python scientific ecosystem for functionality such as histogram computation and interval lookups. Any optimization benefits libraries such as SciPy and scikit-learn, as well as the broader Python scientific ecosystem.

@@ -1,21 +1,20 @@
 ---
 title: "Outreachy Part I: My experience as a first-time contributor in Open-Source"
 date: 2023-02-26T22:15:58-03:00
-draft: false
 description: "
 Some tips to help you during the contribution phase.
 "
 tags: ["outreachy", "networkx", "first-time-contributor"]
-displayInList: true
-authors: ["Paula Pérez Bianchi"]
-
-resources:
-- name: featuredImage
-  src: "outreachy.png"
-  params:
-    description: "Outreachy logo"
-    showOnTop: true
+authors:
+  - name: Paula Pérez Bianchi
+thumbnail: outreachy.png
 ---
+
+```{image} outreachy.png
+:alt: Outreachy logo
+:width: 320px
+:align: left
+```
 
 ## What's Outreachy?
 

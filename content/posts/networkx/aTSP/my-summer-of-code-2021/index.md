@@ -1,19 +1,19 @@
 ---
 title: "My Summer of Code 2021"
 date: 2021-08-16
-draft: false
 description: "Review of my entire summer implementing the Asadpour ATSP Algorithm"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 Welcome! This post is not going to be discussing technical implementation details or theortical work for my Google Summer of Code project, but rather serve as a summary and recap for the work that I did this summer.
 

@@ -1,39 +1,30 @@
 ---
 title: "Developer Summit 2"
 date: 2024-09-29
-draft: false
 description: "Summary of the 2024 Scientific Python Developer summit."
 tags: ["Summit", "Scientific-Python"]
-displayInList: true
 authors:
-  [
-    "Stéfan van der Walt <stefanv>",
-    "Jarrod Millman",
-    "Brigitta Sipőcz",
-    "Pamphile Roy",
-    "Matt Haberland",
-    "Nabil Freij",
-    "Elliott Sales de Andrade",
-    "Matthew Feickert",
-    "Dan Schult",
-    "Ross Barnowsk",
-    "Melissa Mendonça",
-    "Dan McCloy",
-    "Lars Grüter",
-    "Sebastian Berg",
-    "Mridul Seth",
-    "Eric Larson",
-    "Sanket Verma",
-    "Inessa Pawson",
-  ]
-
-resources:
-  - name: featuredImage
-    src: "group.jpg"
-    params:
-      description: "Group picture of (most of the) summit attendees."
-      showOnTop: false
-
+  - name: Stéfan van der Walt
+    github: stefanv
+    url: https://blog.scientific-python.org/authors/stefanv
+  - name: Jarrod Millman
+  - name: Brigitta Sipőcz
+  - name: Pamphile Roy
+  - name: Matt Haberland
+  - name: Nabil Freij
+  - name: Elliott Sales de Andrade
+  - name: Matthew Feickert
+  - name: Dan Schult
+  - name: Ross Barnowsk
+  - name: Melissa Mendonça
+  - name: Dan McCloy
+  - name: Lars Grüter
+  - name: Sebastian Berg
+  - name: Mridul Seth
+  - name: Eric Larson
+  - name: Sanket Verma
+  - name: Inessa Pawson
+thumbnail: group.jpg
 summary: |
   The 2024 Scientific Python Developer summit was held 3–5 June in Seattle. Here's a summary of what we did.
 ---

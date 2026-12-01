@@ -1,22 +1,21 @@
 ---
 title: "Scientific Python: Community developed, community owned"
 date: 2022-08-14
-draft: false
 tags: ["community", "scientific-python"]
 description: |
   Introducing the Scientific Python project: why it is necessary,
   what it hopes to achieve, and the various mechanisms by which
   it will operate.
-displayInList: true
-authors: ["Juanita Gómez"]
-
-resources:
-  - name: featuredImage
-    src: "community.png"
-    params:
-      description: "Picture of the Scientific Python Community"
-      showOnTop: true
+authors:
+  - name: Juanita Gómez
+thumbnail: community.png
 ---
+
+```{image} community.png
+:alt: Picture of the Scientific Python Community
+:width: 320px
+:align: left
+```
 
 The Scientific Python project is an initiative to better coordinate and support the scientific Python ecosystem of libraries and to grow the surrounding community.
 It aims to improve communication between ecosystem projects, to better plan for their joint future, and to make that future a reality.

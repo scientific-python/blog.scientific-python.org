@@ -1,18 +1,17 @@
 ---
 title: "GSoC'21: Final Report"
 date: 2021-08-17T17:36:40+05:30
-draft: false
 tags: ["News", "GSoC", "matplotlib"]
 description: "Google Summer of Code 2021: Final Report - Aitik Gupta"
-displayInList: true
-authors: ["Aitik Gupta"]
-
-resources:
-  - name: featuredImage
-    src: "AitikGupta_GSoC.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Aitik Gupta
+thumbnail: AitikGupta_GSoC.png
 ---
+
+```{image} AitikGupta_GSoC.png
+:width: 320px
+:align: left
+```
 
 **<ins>Matplotlib: Revisiting Text/Font Handling</ins>**
 

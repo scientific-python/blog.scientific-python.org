@@ -1,12 +1,11 @@
 ---
 title: "NumPy's Second Developer in Residence: Joren Hammudoglu"
 date: 2025-01-01
-draft: false
 description: |
   Introducing NumPy's second developer in residence, Joren Hammudoglu.
 tags: ["numpy", "developer-in-residence"]
-displayInList: true
-authors: ["Ralf Gommers"]
+authors:
+  - name: Ralf Gommers
 ---
 
 The NumPy team is excited to announce the appointment of Joren Hammudoglu (@jorenham) as the second NumPy Developer in Residence. For the second time, the project is in a position to use its project funds to pay for a full year of maintainer time through the NumPy Fellowship Program.

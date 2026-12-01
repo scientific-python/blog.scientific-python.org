@@ -1,7 +1,6 @@
 ---
 title: "NumPy 2.0: an evolutionary milestone"
 date: 2024-06-17
-draft: false
 description: "
 We announce the release of NumPy 2.0, which brings major improvements in
 functionality and usability. Improvements to NumPy internals set the stage
@@ -10,8 +9,8 @@ and how those impact users, as well as some of the history of the 2.0
 development process.
 "
 tags: ["News", "numpy"]
-displayInList: true
-authors: ["NumPy Developers"]
+authors:
+  - name: NumPy Developers
 ---
 
 Eighteen years since the release of NumPy 1.0, we are thrilled to announce the

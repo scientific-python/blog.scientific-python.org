@@ -1,18 +1,17 @@
 ---
 title: "GSoC'21: Mid-Term Progress"
 date: 2021-07-02T08:32:05+05:30
-draft: false
 tags: ["News", "GSoC", "matplotlib"]
 description: "Mid-Term Progress with Google Summer of Code 2021 project under NumFOCUS: Aitik Gupta"
-displayInList: true
-authors: ["Aitik Gupta"]
-
-resources:
-  - name: featuredImage
-    src: "AitikGupta_GSoC.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Aitik Gupta
+thumbnail: AitikGupta_GSoC.png
 ---
+
+```{image} AitikGupta_GSoC.png
+:width: 320px
+:align: left
+```
 
 **"<ins>Aitik, how is your GSoC going?</ins>"**
 

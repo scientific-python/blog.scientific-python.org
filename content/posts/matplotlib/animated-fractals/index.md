@@ -1,19 +1,19 @@
 ---
 title: "Animate Your Own Fractals in Python with Matplotlib"
 date: 2020-07-04T00:06:36+02:00
-draft: false
 description: "Discover the bizarre geometry of the fractals and learn how to make an animated visualization of these
 marvels using Python and the Matplotlib's Animation API."
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Vladimir Ilievski"]
-resources:
-- name: featuredImage
-  src: "header_image.png"
-  params:
-    description: "Julia Set Fractal"
-    showOnTop: true
+authors:
+  - name: Vladimir Ilievski
+thumbnail: header_image.png
 ---
+
+```{image} header_image.png
+:alt: Julia Set Fractal
+:width: 320px
+:align: left
+```
 
 Imagine zooming an image over and over and never go out of finer details. It may sound bizarre but the mathematical
 concept of [fractals](https://en.wikipedia.org/wiki/Fractal) opens the realm towards this intricating infinity. This

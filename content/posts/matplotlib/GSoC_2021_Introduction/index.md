@@ -1,18 +1,17 @@
 ---
 title: "Aitik Gupta joins as a Student Developer under GSoC'21"
 date: 2021-05-19T20:03:57+05:30
-draft: false
 tags: ["News", "GSoC", "matplotlib"]
 description: "Introduction about Aitik Gupta, Google Summer of Code 2021 Intern under the parent organisation: NumFOCUS"
-displayInList: true
-authors: ["Aitik Gupta"]
-
-resources:
-  - name: featuredImage
-    src: "AitikGupta_GSoC.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Aitik Gupta
+thumbnail: AitikGupta_GSoC.png
 ---
+
+```{image} AitikGupta_GSoC.png
+:width: 320px
+:align: left
+```
 
 **<ins>The day of result, was a very, very long day.</ins>**
 

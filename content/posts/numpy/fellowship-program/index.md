@@ -1,14 +1,17 @@
 ---
 title: "NumPy's first Developer in Residence: Sayed Adel"
 date: 2022-12-01
-draft: false
 description: |
   Introducing the NumPy Fellowship Program and our first
   Developer in Residence, Sayed Adel, who will be working on performance
   optimization.
 tags: ["numpy", "developer-in-residence"]
-displayInList: true
-authors: ["Ralf Gommers", "Inessa Pawson", "Stéfan van der Walt <stefanv>"]
+authors:
+  - name: Ralf Gommers
+  - name: Inessa Pawson
+  - name: Stéfan van der Walt
+    github: stefanv
+    url: https://blog.scientific-python.org/authors/stefanv
 ---
 
 The NumPy team is excited to announce the launch of the NumPy Fellowship

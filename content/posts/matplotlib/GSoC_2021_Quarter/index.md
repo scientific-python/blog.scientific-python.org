@@ -1,18 +1,17 @@
 ---
 title: "GSoC'21: Quarter Progress"
 date: 2021-08-03T18:48:00+05:30
-draft: false
 tags: ["News", "GSoC", "matplotlib"]
 description: "Quarter Progress with Google Summer of Code 2021 project under NumFOCUS: Aitik Gupta"
-displayInList: true
-authors: ["Aitik Gupta"]
-
-resources:
-  - name: featuredImage
-    src: "AitikGupta_GSoC.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Aitik Gupta
+thumbnail: AitikGupta_GSoC.png
 ---
+
+```{image} AitikGupta_GSoC.png
+:width: 320px
+:align: left
+```
 
 **“<ins>Matplotlib, I want 多个汉字 in between my text.</ins>”**
 

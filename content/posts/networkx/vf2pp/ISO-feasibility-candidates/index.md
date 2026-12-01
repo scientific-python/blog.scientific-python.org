@@ -1,14 +1,12 @@
 ---
 title: "ISO Feasibility & Candidates"
 date: 2022-07-11
-draft: false
 description: "
 Information about my progress on two important features of the algorithm.
 "
 tags: ["gsoc", "networkx", "vf2++"]
-displayInList: true
-authors: ["Konstantinos Petridis"]
-
+authors:
+  - name: Konstantinos Petridis
 ---
 
 The previous post can be found [here](../node-ordering-ti-updating), be sure to check it out so you

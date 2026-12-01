@@ -1,11 +1,10 @@
 ---
 title: "NumPy Contributor Spotlight: Mukulika Pahari"
 date: 2022-04-12
-draft: false
 description: "An interview with Mukulika Pahari, a NumPy contributor."
 tags: ["contributor-spotlight", "numpy"]
-displayInList: true
-authors: ["Danuta Dzierżanowska"]
+authors:
+  - name: Danuta Dzierżanowska
 ---
 
 Our first Contributor Spotlight interview is with Mukulika Pahari, our “go-to” person for Numpy documentation.

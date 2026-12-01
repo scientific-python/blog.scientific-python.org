@@ -1,20 +1,13 @@
 ---
 title: "Figures in the IPCC Special Report on Global Warming of 1.5°C (SR15)"
 date: 2020-12-31T08:32:45+01:00
-draft: false
 description: |
   Many figures in the IPCC SR15 were generated using Matplotlib.
   The data and open-source notebooks were published to increase the transparency and reproducibility of the analysis.
 tags: ["academia", "tutorials", "matplotlib"]
-displayInList: true
-authors: ["Daniel Huppmann"]
-
-resources:
-  - name: featuredImage
-    src: "IPCC-SR15-cover.jpg"
-    params:
-      description: "Cover page of the IPCC SR15"
-      showOnTop: false
+authors:
+  - name: Daniel Huppmann
+thumbnail: IPCC-SR15-cover.jpg
 ---
 
 ## Background

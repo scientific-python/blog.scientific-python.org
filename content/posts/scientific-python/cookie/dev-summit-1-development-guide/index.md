@@ -1,22 +1,19 @@
 ---
 title: "The Scientific Python Development Guide"
 date: 2023-08-26T12:00:00-05:00
-draft: false
 description: >
   Introducing the Scientific Python Development Guide!
 tags: ["tutorials", "cookie", "scientific-python", "summit"]
-displayInList: true
-authors: ["Henry Schreiner"]
-
-resources:
-  - name: featuredImage
-    src: "henriii.png"
-    params:
-      description: |
-        Henry Schreiner presenting the Development Guide and cookie project
-        template at the first Scientific Python Developer Summit.
-      showOnTop: true
+authors:
+  - name: Henry Schreiner
+thumbnail: henriii.png
 ---
+
+```{image} henriii.png
+:alt: Henry Schreiner presenting the Development Guide and cookie project template at the first Scientific Python Developer Summit.
+:width: 320px
+:align: left
+```
 
 One outcome of the
 [2023 Scientific Python Developer Summit](https://scientific-python.org/summits/developer/2023/)

@@ -1,19 +1,21 @@
 ---
 title: "Developer Summit 1"
 date: 2023-07-09T18:24:17-07:00
-draft: false
 description: "Learn about the first Scientific Python Developer Summit."
 tags: ["Summit", "Scientific-Python"]
-displayInList: true
-authors: ["Jarrod Millman", "Brigitta Sipőcz", "Mridul Seth", "Juanita Gómez"]
-
-resources:
-  - name: featuredImage
-    src: "group.png"
-    params:
-      description: "Group picture of summit attendees."
-      showOnTop: true
+authors:
+  - name: Jarrod Millman
+  - name: Brigitta Sipőcz
+  - name: Mridul Seth
+  - name: Juanita Gómez
+thumbnail: group.png
 ---
+
+```{image} group.png
+:alt: Group picture of summit attendees.
+:width: 320px
+:align: left
+```
 
 The first [Scientific Python Developer Summit](https://scientific-python.org/summits/developer/2023/) (May 22-26, 2023) brought together 34 developers at the eScience Institute at the University of Washington to develop shared infrastructure, documentation, tools, and recommendations for libraries in the Scientific Python ecosystem.
 

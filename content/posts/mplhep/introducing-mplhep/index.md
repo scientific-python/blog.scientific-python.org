@@ -1,22 +1,20 @@
 ---
 title: "mplhep: matplotlib for particle physics"
 date: 2026-05-14
-draft: false
 description: "mplhep is a Scikit-HEP package that turns matplotlib into a comfortable plotting environment for high-energy physics. It plots pre-binned histograms (and helped get plt.stairs into matplotlib), provides ratio/pull comparison panels, and ships the official styles used by ATLAS, CMS, LHCb, ALICE and DUNE."
 tags: ["mplhep", "matplotlib", "scikit-hep", "physics", "histograms"]
-displayInList: true
-authors: ["Andrzej Novak"]
-
-resources:
-  - name: featuredImage
-    src: "style-cms.png"
-    params:
-      description: "A stacked histogram with data points, rendered in mplhep's CMS style: bold experiment tag and integrated-luminosity / centre-of-mass-energy string in the figure margin."
-      showOnTop: true
-
+authors:
+  - name: Andrzej Novak
+thumbnail: style-cms.png
 summary: |
   [mplhep](https://github.com/scikit-hep/mplhep) is the matplotlib companion library for high-energy physics. It plots pre-binned histograms (and helped land `plt.stairs` upstream), builds ratio/pull comparison panels the way collider analyses expect them, and ships the official styles of ATLAS, CMS, LHCb, ALICE and DUNE.
 ---
+
+```{image} style-cms.png
+:alt: A stacked histogram with data points, rendered in mplhep's CMS style: bold experiment tag and integrated-luminosity / centre-of-mass-energy string in the figure margin.
+:width: 320px
+:align: left
+```
 
 In particle or high energy physics (HEP), by the time you draw a plot the data are almost always _already binned_. A long stretch of the analysis pipeline — [Uproot](https://uproot.readthedocs.io/), [Coffea](https://coffea-hep.readthedocs.io/), [boost-histogram](https://boost-histogram.readthedocs.io/), [hist](https://hist.readthedocs.io/) — has reduced terabytes of events into a handful of histograms that you now want to display. That single fact bends what a good plotting API for HEP needs to look like, and it is where [mplhep](https://github.com/scikit-hep/mplhep) — a thin, focused matplotlib wrapper in the [Scikit-HEP](https://scikit-hep.org/) ecosystem — sits.
 

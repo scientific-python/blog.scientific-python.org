@@ -1,14 +1,12 @@
 ---
 title: "The VF2++ algorithm"
 date: 2022-08-10
-draft: false
 description: "
 Implementing the VF2++ algorithm for the Graph Isomorphism.
 "
 tags: ["gsoc", "networkx", "vf2++"]
-displayInList: true
-authors: ["Konstantinos Petridis"]
-
+authors:
+  - name: Konstantinos Petridis
 ---
 
 The last and final post discussing the **VF2++ helpers** can be found [here](../iso-feasibility-candidates).

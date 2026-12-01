@@ -1,18 +1,18 @@
 ---
 title: "Create Ridgeplots in Matplotlib"
 date: 2020-02-15T09:50:16+01:00
-draft: false
 description: "This post details how to leverage gridspec to create ridgeplots in Matplotlib"
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Peter McKeever"]
-resources:
-  - name: featuredImage
-    src: "sample_output.png"
-    params:
-      description: "A sample ridge plot used as a feature image for this post"
-      showOnTop: true
+authors:
+  - name: Peter McKeever
+thumbnail: sample_output.png
 ---
+
+```{image} sample_output.png
+:alt: A sample ridge plot used as a feature image for this post
+:width: 320px
+:align: left
+```
 
 # Introduction
 

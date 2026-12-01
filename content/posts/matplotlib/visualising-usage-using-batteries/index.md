@@ -1,18 +1,18 @@
 ---
 title: "Battery Charts - Visualise usage rates & more"
 date: 2021-08-19T16:52:58+05:30
-draft: false
 description: A tutorial on how to show usage rates and more using batteries
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Rithwik Rajendran"]
-resources:
-  - name: featuredImage
-    src: "Liverpool_Usage_Chart.png"
-    params:
-      description: "my image description"
-      showOnTop: true
+authors:
+  - name: Rithwik Rajendran
+thumbnail: Liverpool_Usage_Chart.png
 ---
+
+```{image} Liverpool_Usage_Chart.png
+:alt: my image description
+:width: 320px
+:align: left
+```
 
 # Introduction
 

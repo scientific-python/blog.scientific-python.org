@@ -1,13 +1,15 @@
 ---
 title: "Best Practices for Using NumPy's Random Number Generators"
 date: 2024-01-26T23:22:46+02:00
-draft: false
 description: "
 Best Practices for Using NumPy's Random Number Generators
 "
 tags: [tutorials, numpy, rng]
-displayInList: true
-authors: ["Albert Thomas <albertcthomas>"]
+authors:
+  - name: Albert Thomas
+    github: albertcthomas
+    twitter: albertcthomas
+    url: https://blog.scientific-python.org/authors/albertcthomas
 ---
 
 Given the practical challenges of achieving true randomness, deterministic algorithms, known as Pseudo Random Number Generators (RNGs), are employed in science to create sequences that mimic randomness. These generators are used for simulations, experiments, and analysis where it is essential to have numbers that appear unpredictable. I want to share here what I have learned about best practices with pseudo RNGs and especially the ones available in [NumPy](https://numpy.org/).

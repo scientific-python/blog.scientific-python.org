@@ -1,17 +1,11 @@
 ---
 title: "The Python Graph Gallery: hundreds of python charts with reproducible code."
 date: 2021-07-24T14:06:57+02:00
-draft: false
 description: "The Python Graph Gallery is a website that displays hundreds of chart examples made with python. It goes from very basic to highly customized examples and is based on common viz libraries like matplotlib, seaborn or plotly."
 tags: ["tutorials", "graphs", "matplotlib"]
-displayInList: true
-authors: ["Yan Holtz"]
-resources:
-  - name: featuredImage
-    src: "home-page-overview.png"
-    params:
-      description: "An overview of the gallery homepage"
-      showOnTop: false
+authors:
+  - name: Yan Holtz
+thumbnail: home-page-overview.png
 ---
 
 Data visualization is a key step in a data science pipeline. [Python](https://www.python.org) offers great possibilities when it comes to representing some data graphically, but it can be hard and time-consuming to create the appropriate chart.

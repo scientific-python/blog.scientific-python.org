@@ -1,12 +1,12 @@
 ---
 title: "Automated tests with GPUs for your project"
 date: 2024-08-15
-draft: false
 description: "Setting up CI with a GPU to test your code"
 tags: ["scikit-learn", "ci", "gpu", "cuda"]
-displayInList: true
-authors: ["Tim Head <timhead>"]
-canonicalURL: https://betatim.github.io/posts/github-action-with-gpu/
+authors:
+  - name: Tim Head
+    github: betatim
+    url: https://blog.scientific-python.org/authors/timhead
 ---
 
 TL;DR: If you have GPU code in your project, setup a GitHub hosted GPU runner today.
@@ -170,3 +170,5 @@ by hand.
 The costs so far have been manageable and it has been worth spending the money as it removes
 a repetitive and tedious manual task from the reviewing workflow. However, it does require
 having the funds and a credit card.
+
+_This post was first published on [Tim Head's blog](https://betatim.github.io/posts/github-action-with-gpu/)._

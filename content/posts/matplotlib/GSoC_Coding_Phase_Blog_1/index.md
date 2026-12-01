@@ -1,11 +1,10 @@
 ---
 title: "GSoC Coding Phase 1 Blog 1"
 date: 2020-06-09T16:47:51+05:30
-draft: false
 tags: ["News", "GSoC", "matplotlib"]
 description: "Progress Report for the first half of the Google Summer of Code 2020 Phase 1 for the Baseline Images Problem"
-displayInList: true
-authors: ["Sidharth Bansal"]
+authors:
+  - name: Sidharth Bansal
 ---
 
 I Sidharth Bansal, was waiting for the coding period to start from the March end so that I can make my hands dirty with the code. Finally, coding period has started. Two weeks have passed. This blog contains information about the progress so far from 1 June to 14 June 2020.

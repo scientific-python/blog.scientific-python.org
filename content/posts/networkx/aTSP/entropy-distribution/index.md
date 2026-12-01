@@ -1,19 +1,19 @@
 ---
 title: "The Entropy Distribution"
 date: 2021-07-20
-draft: false
 description: "Details on implementing the entropy distribution"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 Implementing `spanning_tree_distribution` proved to have some NetworkX difficulties and one algorithmic difficulty.
 Recall that the algorithm for creating the distribution is given in the Asadpour paper as

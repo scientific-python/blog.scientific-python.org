@@ -1,19 +1,19 @@
 ---
 title: "Preliminaries for Sampling a Spanning Tree"
 date: 2021-07-21
-draft: false
 description: "A close examination of the mathematics required to sample a random spanning tree from a graph"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 In order to test the exponential distribution that I generate using `spanning_tree_distribution`, I need to be able to sample a tree from the distribution.
 The primary citation used in the Asadpour paper is _Generating Random Combinatorial Objects_ by V. G. Kulkarni (1989).

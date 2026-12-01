@@ -1,19 +1,19 @@
 ---
 title: "Sampling a Spanning Tree"
 date: 2021-07-28
-draft: false
 description: "Implementation details for sample_spanning_tree"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 The heavy lifting I did in the preliminary post certainly paid off here!
 In just one day I was able to implement `sample_spanning_tree` and its two helper functions.

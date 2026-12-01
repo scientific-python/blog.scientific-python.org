@@ -1,14 +1,12 @@
 ---
 title: "Updates on VF2++"
 date: 2022-07-06
-draft: false
 description: "
 Summary of the progress on VF2++
 "
 tags: ["gsoc", "networkx", "vf2++"]
-displayInList: true
-authors: ["Konstantinos Petridis"]
-
+authors:
+  - name: Konstantinos Petridis
 ---
 
 This post includes all the major updates since the [last post](../gsoc-2022) about VF2++. Each section
