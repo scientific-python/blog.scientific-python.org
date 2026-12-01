@@ -42,9 +42,9 @@ Recall from the Asadpour paper [1] that the Held-Karp relaxation is the followin
 
 $$
 \begin{array}{c l l}
-\text{min} & \sum_{a} c(a)x_a \\\\\\
-\text{s.t.} & x(\delta^+(U)) \geqslant 1 & \forall\ U \subset V \text{ and } U \not= \emptyset \\\\\\
-& x(\delta^+(v)) = x(\delta^-(v)) = 1 & \forall\ v \in V \\\\\\
+\text{min} & \sum_{a} c(a)x_a \\
+\text{s.t.} & x(\delta^+(U)) \geqslant 1 & \forall\ U \subset V \text{ and } U \not= \emptyset \\
+& x(\delta^+(v)) = x(\delta^-(v)) = 1 & \forall\ v \in V \\
 & x_a \geqslant 0 & \forall\ a
 \end{array}
 $$

@@ -110,7 +110,7 @@ while stack:
 ## Performance
 
 This section is dedicated to the performance comparison between **VF2** and **VF2++**. The comparison was performed in
-**random graphs** without labels, for number of nodes anywhere between the range $\(100-2000\)$. The results are depicted
+**random graphs** without labels, for number of nodes anywhere between the range $(100-2000)$. The results are depicted
 in the two following diagrams.
 
 <center><img src="times.png" alt="vf2++ and vf2 times"/></center>

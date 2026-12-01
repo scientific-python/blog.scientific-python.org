@@ -16,7 +16,7 @@ thumbnail: mjschwenne_GSoC.png
 ```
 
 There is only one thing that I need to figure out before the first coding period for GSoC starts on Monday: how to find _all_ of the minimum arborescences of a graph.
-This is the set $K(\pi)$ in the Held and Karp paper from 1970 which can be refined down to $K(\pi, d)$ or $K\_{X, Y}(\pi)$ as needed.
+This is the set $K(\pi)$ in the Held and Karp paper from 1970 which can be refined down to $K(\pi, d)$ or $K_{X, Y}(\pi)$ as needed.
 For more information as to why I need to do this, please see my last post [here](../a-closer-look-at-held-karp).
 
 This is a place where my contributions to NetworkX to implement the Asadpour algorithm [1] for the directed traveling salesman problem will be useful to the rest of the NetworkX community (I hope).
@@ -42,7 +42,7 @@ The critical ideas for creating the partitions are given on pages 221 and 222 an
 In order to achieve these conditions, they define the generation of the partitions using this definition for a minimum spanning tree
 
 $$
-s(P) = \{(i\_1, j\_1), \dots, (i\_r, j\_r), (t\_1, v\_1), \dots, (t\_{n-r-1}, v\_{n-r-1}\}
+s(P) = \{(i_1, j_1), \dots, (i_r, j_r), (t_1, v_1), \dots, (t_{n-r-1}, v_{n-r-1}\}
 $$
 
 where the $(i, j)$ edges are the included edges of the original partition and the $(t, v)$ are from the open edges of the original partition.
@@ -51,14 +51,12 @@ This will produce something to the effects of
 
 $$
 \begin{array}{l}
-P\_1 = \{(i\_1, j\_1), \dots, (i\_r, j\_r), (\overline{m\_1, p\_1}), \dots, (\overline{m\_l, p\_l}), (\overline{t\_1, v\_1})\} \\\\\\
-P\_2 = \{(i\_1, j\_1), \dots, (i\_r, j\_r), (t\_1, v\_1), (\overline{m\_1, p\_1}), \dots, (\overline{m\_l, p\_l}), (\overline{t\_2, v\_2})\} \\\\\\
-P\_3 = \{(i\_1, j\_1), \dots, (i\_r, j\_r), (t\_1, v\_1), (t\_2, v\_2), (\overline{m\_1, p\_1}), \dots, (\overline{m\_l, p\_l}), (\overline{t\_3, v\_3})\} \\\\\\
-\vdots \\\\\\
-\begin{multline\*}
-P\_{n-r-1} = \{(i\_1, j\_1), \dots, (i\_r, j\_r), (t\_1, v\_1), \dots, (t\_{n-r-2}, v\_{n-r-2}), (\overline{m\_1, p\_1}), \dots, (\overline{m\_l, p\_l}), \\\\\\
-(\overline{t\_{n-r-1}, v\_{n-r-1}})\}
-\end{multline\*} \\\\\\
+P_1 = \{(i_1, j_1), \dots, (i_r, j_r), (\overline{m_1, p_1}), \dots, (\overline{m_l, p_l}), (\overline{t_1, v_1})\} \\
+P_2 = \{(i_1, j_1), \dots, (i_r, j_r), (t_1, v_1), (\overline{m_1, p_1}), \dots, (\overline{m_l, p_l}), (\overline{t_2, v_2})\} \\
+P_3 = \{(i_1, j_1), \dots, (i_r, j_r), (t_1, v_1), (t_2, v_2), (\overline{m_1, p_1}), \dots, (\overline{m_l, p_l}), (\overline{t_3, v_3})\} \\
+\vdots \\
+P_{n-r-1} = \{(i_1, j_1), \dots, (i_r, j_r), (t_1, v_1), \dots, (t_{n-r-2}, v_{n-r-2}), (\overline{m_1, p_1}), \dots, (\overline{m_l, p_l}), \\
+\qquad (\overline{t_{n-r-1}, v_{n-r-1}})\}
 \end{array}
 $$
 
@@ -67,13 +65,13 @@ Let $s_a(P)$ be the minimum spanning arborescence of a partition $P$.
 Then
 
 $$
-s\_a(P) = \{(i\_1, j\_1), \dots, (i\_r, j\_r), (t\_1, v\_1), \dots, (t\_{n-r-1}, v\_{n-r-1}\}
+s_a(P) = \{(i_1, j_1), \dots, (i_r, j_r), (t_1, v_1), \dots, (t_{n-r-1}, v_{n-r-1}\}
 $$
 
 $s_a(P)$ is still constructed of all of the included arcs of the partition and a subset of the open arcs of that partition.
 If we partition in the same manner as the Sörensen and Janssens paper [4], then their cannot be spanning trees which both include and exclude a given edge and this conflict exists for every combination of partitions.
 
-Clearly the original arborescence, which includes all of the $(t_1, v_1), \dots, (t\_{n-r-1}, v\_{n-r-1})$ cannot be an element of any of the resulting partitions.
+Clearly the original arborescence, which includes all of the $(t_1, v_1), \dots, (t_{n-r-1}, v_{n-r-1})$ cannot be an element of any of the resulting partitions.
 
 Finally, there is the claim that the union of the resulting partitions is the original partition minus the original minimum spanning tree.
 Being honest here, this claim took a while for me to understand.

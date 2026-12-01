@@ -21,9 +21,9 @@ Normally the relaxation is written as follows.
 
 $$
 \begin{array}{c l l}
-\text{min} & \sum_{a} c(a)x_a \\\\\\
-\text{s.t.} & x(\delta^+(U)) \geqslant 1 & \forall\ U \subset V \text{ and } U \not= \emptyset \\\\\\
-& x(\delta^+(v)) = x(\delta^-(v)) = 1 & \forall\ v \in V \\\\\\
+\text{min} & \sum_{a} c(a)x_a \\
+\text{s.t.} & x(\delta^+(U)) \geqslant 1 & \forall\ U \subset V \text{ and } U \not= \emptyset \\
+& x(\delta^+(v)) = x(\delta^-(v)) = 1 & \forall\ v \in V \\
 & x_a \geqslant 0 & \forall\ a
 \end{array}
 $$
@@ -34,8 +34,8 @@ It is shown below
 
 $$
 \begin{array}{c l}
-\text{min} & Z = c^TX \\\\\\
-\text{s.t.} & AX = b \\\\\\
+\text{min} & Z = c^TX \\
+\text{s.t.} & AX = b \\
 & X \geqslant 0
 \end{array}
 $$
@@ -54,10 +54,10 @@ Where $c(a)$ is the weight of that edge in the graph.
 From here it is easy to convert the objective function into two vectors which satisfies the standard form.
 
 $$
-\begin{array}{rCl}
+\begin{array}{rcl}
 c &=& \begin{bmatrix}
 c_1 & c_2 & c_3 & \dots & c_n
-\end{bmatrix}^T \\\\\\
+\end{bmatrix}^T \\
 X &=& \begin{bmatrix}
 x_1 & x_2 & x_3 & \dots & x_n
 \end{bmatrix}^T
@@ -77,8 +77,8 @@ We know that there are about $2^{|V|}$ subsets of the vertex $V$, so this constr
 Moving to the next constraint, $x(\delta^+(v)) = x(\delta^-(v)) = 1$, we first need to split it in two.
 
 $$
-\begin{array}{rCl}
-x(\delta^+(v)) &=& 1 \\\\\\
+\begin{array}{rcl}
+x(\delta^+(v)) &=& 1 \\
 x(\delta^-(v)) &=& 1
 \end{array}
 $$

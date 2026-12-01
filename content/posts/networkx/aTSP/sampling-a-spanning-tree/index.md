@@ -47,8 +47,8 @@ Now imagine that we have three edges to contract because they are all in $U$ whi
 <center><img src="multiple-contraction.png" alt="Example subgraph with multiple edges to contract"></center>
 
 If we process this from left to right, we first contract nodes 0 and 1.
-At this point, the $\\{1, 2\\}$ no longer exists in $G$ as node 1 itself has been removed.
-However, we would still need to contract the new $\\{0, 2\\}$ edge which is equivalent to the old $\\{1, 2\\}$ edge.
+At this point, the $\{1, 2\}$ no longer exists in $G$ as node 1 itself has been removed.
+However, we would still need to contract the new $\{0, 2\}$ edge which is equivalent to the old $\{1, 2\}$ edge.
 
 My first attempt to solve this was... messy and didn't work well.
 I developed an `if-elif` chain for which endpoints of the contracting edge no longer existed in the graph and tried to use dict comprehension to force a dict to always be up to date with which vertices were equivalent to each other.
@@ -73,7 +73,7 @@ I seeded the random number generator for one of the seven edge results and start
 Recall that once we generate a uniform decimal between 0 and 1 we compare it to
 
 $$
-\lambda\_e \times \frac{K\_{G \backslash \{e\}}}{K\_G}
+\lambda_e \times \frac{K_{G \backslash \{e\}}}{K_G}
 $$
 
 where $K$ is the result of Krichhoff's Theorem on the subscripted graph.
@@ -86,10 +86,10 @@ We have three edges to contract but they form a cycle of length three.
 
 <center><img src="contraction-cycle.png" alt="Example of the contraction of a cycle in a subgraph"></center>
 
-If we contract $\\{0, 1\\}$ and then $\\{0, 2\\}$ what does that mean for $\\{1, 2\\}$?
+If we contract $\{0, 1\}$ and then $\{0, 2\}$ what does that mean for $\{1, 2\}$?
 Well, $\{1, 2\}$ would become a self loop on vertex 0 but we are deleting self loops so it cannot exist.
 It has to have a probability of 0.
-Yet in the current implementation of the function, it would have a probability of $\lambda\_{\\{1, 2\\}}$.
+Yet in the current implementation of the function, it would have a probability of $\lambda_{\{1, 2\}}$.
 So, I have to check to see if a representative edge exists for the edge we are considering in the current iteration of the main for loop.
 
 The solution to this is to return the merge-find data structure with the prepared graph for $G$ and then check that an edge with endpoints at the two representatives for the endpoints of the original edge exists.

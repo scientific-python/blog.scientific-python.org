@@ -70,7 +70,7 @@ A few issues were present, as they always were going to be.
 
 First, my largest issue came from a part of a word being in parenthesis in the Asadpour paper on page 385.
 
-> This integral circulation $f^\*$ corresponds to a directed (multi)graph $H$ which contains $\vec{T}^\*$.
+> This integral circulation $f^*$ corresponds to a directed (multi)graph $H$ which contains $\vec{T}^*$.
 
 Basically if the minimum flow is every larger than 1 along an edge, I need to add that many parallel edges in order to ensure that everything is still Eulerian.
 This became a problem quickly while developing my test cases as shown in the below example.
@@ -101,8 +101,8 @@ For example 1:
 
 $$
 \begin{array}{r l}
-\text{actual}: & 504 \\\\\\
-\text{expected}: & 304 \\\\\\
+\text{actual}: & 504 \\
+\text{expected}: & 304 \\
 \text{approx. factor}: & \frac{504}{304} \approx 1.6578 < 3.0723
 \end{array}
 $$
@@ -111,8 +111,8 @@ Example 2:
 
 $$
 \begin{array}{r l}
-\text{actual}: & 404 \\\\\\
-\text{expected}: & 304 \\\\\\
+\text{actual}: & 404 \\
+\text{expected}: & 304 \\
 \text{approx. factor}: & \frac{404}{304} \approx 1.3289 < 3.0723
 \end{array}
 $$
@@ -121,8 +121,8 @@ Example 3:
 
 $$
 \begin{array}{r l}
-\text{actual}: & 304 \\\\\\
-\text{expected}: & 304 \\\\\\
+\text{actual}: & 304 \\
+\text{expected}: & 304 \\
 \text{approx. factor}: & \frac{304}{304} = 1.0000 < 3.0723
 \end{array}
 $$

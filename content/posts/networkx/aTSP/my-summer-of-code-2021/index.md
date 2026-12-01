@@ -266,7 +266,7 @@ Where $q_e(\gamma)$ is the probability that any given edge $e$ will be in a samp
 $\delta$ is also given as
 
 $$
-\delta = \frac{q\_e(\gamma)(1-(1+\epsilon/2)z\_e)}{(1-q\_e(\gamma))(1+\epsilon/2)z\_e}
+\delta = \frac{q_e(\gamma)(1-(1+\epsilon/2)z_e)}{(1-q_e(\gamma))(1+\epsilon/2)z_e}
 $$
 
 so the Asadpour paper did almost all of the heavy lifting for this function.

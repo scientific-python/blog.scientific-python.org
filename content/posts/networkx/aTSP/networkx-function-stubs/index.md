@@ -127,23 +127,23 @@ Recall that the Held-Karp relaxation is defined as the following linear program:
 
 $$
 \begin{array}{c l l}
-\text{min} & \sum_{a} c(a)x_a \\\\\\
-\text{s.t.} & x(\delta^+(U)) \geqslant 1 & \forall\ U \subset V \text{ and } U \not= \emptyset \\\\\\
-& x(\delta^+(v)) = x(\delta^-(v)) = 1 & \forall\ v \in V \\\\\\
+\text{min} & \sum_{a} c(a)x_a \\
+\text{s.t.} & x(\delta^+(U)) \geqslant 1 & \forall\ U \subset V \text{ and } U \not= \emptyset \\
+& x(\delta^+(v)) = x(\delta^-(v)) = 1 & \forall\ v \in V \\
 & x_a \geqslant 0 & \forall\ a
 \end{array}
 $$
 
 and that it is a semi-infinite program so it is too large to be solved in conventional forms.
-The algorithm uses the solution to the Held-Karp relaxation to create a vector $z^\*$ which is a symmetrized and slightly scaled down version of the true Held-Karp solution $x^\*$.
-$z^\*$ is defined as
+The algorithm uses the solution to the Held-Karp relaxation to create a vector $z^*$ which is a symmetrized and slightly scaled down version of the true Held-Karp solution $x^*$.
+$z^*$ is defined as
 
 $$
-z^\*\_{\{u, v\}} = \frac{n - 1}{n} \left(x^\*\_{uv} + x^\*\_{vu}\right)
+z^*_{\{u, v\}} = \frac{n - 1}{n} \left(x^*_{uv} + x^*_{vu}\right)
 $$
 
 and since this is what the algorithm using to build the rest of the approximation, this should be one of the return values from `held_karp`.
-I will also return the value of the cost of $x^\*$, which is denoted as $c(x^\*)$ or $OPT\_{HK}$ in the Asadpour paper [1].
+I will also return the value of the cost of $x^*$, which is denoted as $c(x^*)$ or $OPT_{HK}$ in the Asadpour paper [1].
 
 Additionally, the separation oracle will be defined as an inner function within `held_karp`.
 At the present moment I am not sure what the exact parameters for the separation oracle, `sep_oracle`, but it should be the the point the algorithm wishes to test and will need to access the graph the algorithm is relaxing.
@@ -333,16 +333,16 @@ Fortunately, our distribution of spanning trees is for trees in a directed graph
 The definition given in the Asadpour paper [1], is
 
 $$
-L\_{i,j} = \left\\{
+L_{i,j} = \left\{
 \begin{array}{l l}
--\lambda\_e & e = (i, j) \in E \\\\\\
-\sum\_{e \in \delta(\{i\})} \lambda\_e & i = j \\\\\\
+-\lambda_e & e = (i, j) \in E \\
+\sum_{e \in \delta(\{i\})} \lambda_e & i = j \\
 0 & \text{otherwise}
 \end{array}
 \right.
 $$
 
-Where $E$ is defined as "Let $E$ be the support of graph of $z^\*$ when the direction of the arcs are disregarded" on page 5 of the Asadpour paper.
+Where $E$ is defined as "Let $E$ be the support of graph of $z^*$ when the direction of the arcs are disregarded" on page 5 of the Asadpour paper.
 Thus, I can use the existing method without having to create a new one, which will save time and effort on this GSoC project.
 
 In addition to being discussed here, these function stubs have been added to my fork of `NetworkX` on the `bothTSP` branch.

@@ -29,13 +29,13 @@ As a reminder, we use the notion of an _out-of-kilter_ vertex to find directions
 An out-of-kilter vertex is a vertex which is consistently not connected enough or connected too much in the set of minimum 1-arborescences of a graph.
 The formal definition is given on page 1151 as
 
-> Vertex $i$ is said to be _out-of-kilter high_ at the point $\pi$, if, for all $k \in K(\pi), v\_{ik} \geqq 1$;
-> similarly, vertex $i$ is _out-of-kilter low_ at the point $\pi$ if, for all $k \in K(\pi), v\_{ik} = -1$.
+> Vertex $i$ is said to be _out-of-kilter high_ at the point $\pi$, if, for all $k \in K(\pi), v_{ik} \geqq 1$;
+> similarly, vertex $i$ is _out-of-kilter low_ at the point $\pi$ if, for all $k \in K(\pi), v_{ik} = -1$.
 
-Where $v\_{ik}$ is the degree of the vertex minus two.
+Where $v_{ik}$ is the degree of the vertex minus two.
 First, I created a function called `direction_of_ascent_kilter()` which returns a direction of ascent based on whether a vertex is out-of-kilter.
 However, I did not use the method mentioned on the paper by Held and Karp, which is to find a member of $K(\pi, u_i)$ where $u_i$ is the unit vector with 1 in the $i$th location and check if vertex $i$ had a degree of 1 or more than two.
-Instead, I knew that I could find the elements of $K(\pi)$ with existing code and decided to check the value of $v\_{ik}$ for all $k \in K(\pi)$ and once it is determined that a vertex is out-of-kilter simply move on to the next vertex.
+Instead, I knew that I could find the elements of $K(\pi)$ with existing code and decided to check the value of $v_{ik}$ for all $k \in K(\pi)$ and once it is determined that a vertex is out-of-kilter simply move on to the next vertex.
 
 Once I have a mapping of all vertices to their kilter state, find one which is out-of-kilter and return the corresponding direction of ascent.
 
@@ -189,13 +189,13 @@ If we needed to, we could order the roots from minimum to maximum based on the w
 Finally, suppose that the result of considering only the set of minimum spanning arborescences results in a set of minimum 1-arborescenes which do not use the minimum root and have a total cost $c$ more than the cost of the minimum spanning arborescence plus the cost of connecting to the minimum root.
 Continue to consider spanning arborescences in increasing weight, such as the ones returned by the `ArborescenceIterator`.
 Eventually the `ArborescenceIterator` will return a spanning arborescence which has the minimum root.
-If the cost of the minimum spanning arborescence is $c\_{min}$ and the cost of this arborescence is less than $c\_{min} + c$ then a new minimum 1-arborescence has been found from a non-minimum spanning arborescence.
+If the cost of the minimum spanning arborescence is $c_{min}$ and the cost of this arborescence is less than $c_{min} + c$ then a new minimum 1-arborescence has been found from a non-minimum spanning arborescence.
 
 It is obviously impractical to consider all of the spanning arborescences in the graph, and because `ArborescenceIterator` returns arborescences in order of increasing weight, there is a weight after which it is impossible to produce a minimum 1-arborescence.
 
-Let the cost of a minimum spanning arborescence be $c\_{min}$ and the total costs of connecting the roots range from $r\_{min}$ to $r\_{max}$.
-The worst case cost of the minimum 1-arborescence is $c\_{min} + r\_{max}$ which would connect the minimum spanning arborescence to the most expensive root and the best case minimum 1-arborescence would be $c\_{min} + r\_{min}$.
-With regard to the weight of the spanning arborescence itself, once it exceeds $c\_{min} + r\_{max} - r\_{min}$ we know that even if it uses the minimum root that the total weight will be greater than worst case minimum 1-arborescence so that is the bound which we use the `ArborescenceIterator` with.
+Let the cost of a minimum spanning arborescence be $c_{min}$ and the total costs of connecting the roots range from $r_{min}$ to $r_{max}$.
+The worst case cost of the minimum 1-arborescence is $c_{min} + r_{max}$ which would connect the minimum spanning arborescence to the most expensive root and the best case minimum 1-arborescence would be $c_{min} + r_{min}$.
+With regard to the weight of the spanning arborescence itself, once it exceeds $c_{min} + r_{max} - r_{min}$ we know that even if it uses the minimum root that the total weight will be greater than worst case minimum 1-arborescence so that is the bound which we use the `ArborescenceIterator` with.
 
 After implementing this boundary for checking spanning arborescences to find minimum 1-arborescences, both methods executed successfully on the test graph.
 

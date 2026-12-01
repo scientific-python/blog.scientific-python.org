@@ -29,26 +29,26 @@ First, let's check that the preliminaries for the Kulkarni paper on page 200 mat
 > Let $\alpha_i$ be the positive weight of arc $i \in E$.
 > Defined the weight $w(B)$ of a spanning tree $B \in \mathfrak{B}$ as
 >
-> $$w(B) = \prod\_{i \in B} \alpha\_i$$
+> $$w(B) = \prod_{i \in B} \alpha_i$$
 >
 > Also define
 >
-> $$n(G) = \sum\_{B \in \mathfrak{B}} w(B)$$
+> $$n(G) = \sum_{B \in \mathfrak{B}} w(B)$$
 >
 > In this section we describe an algorithm to generate $B \in \mathfrak{B}$ so that
 >
-> $$P\\{B \text{ is generated}\\} = \frac{w(B)}{n(G)}$$
+> $$P\{B \text{ is generated}\} = \frac{w(B)}{n(G)}$$
 
 Immediately we can see that $\mathfrak{B}$ is the same as $\mathcal{T}$ from the Asadpour paper, the set of all spanning trees.
 The weight of each edge is $\alpha_i$ for Kulkarni and $\lambda_e$ to Asadpour.
 As for the product of the weights of the graph being the probability, the Asadpour paper states on page 382
 
-> Given $\lambda*e \geq 0$ for $e \in E$, a $\lambda$\*-random tree\_ $T$ of $G$ is a tree $T$ chosen from the set of all spanning trees of $G$ with probability proportional to $\prod\_{e \in T} \lambda_e$.
+> Given $\lambda*e \geq 0$ for $e \in E$, a $\lambda$\*-random tree\_ $T$ of $G$ is a tree $T$ chosen from the set of all spanning trees of $G$ with probability proportional to $\prod_{e \in T} \lambda_e$.
 
 So this is not a concern.
 Finally, $n(G)$ can be written as
 
-$$\sum\_{T \in \mathcal{T}} \prod\_{e \in T} \lambda\_e$$
+$$\sum_{T \in \mathcal{T}} \prod_{e \in T} \lambda_e$$
 
 which does appear several times throughout the Asadpour paper.
 Thus the preliminaries between the Kulkarni and Asadpour papers align.

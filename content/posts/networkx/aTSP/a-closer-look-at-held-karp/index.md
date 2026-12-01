@@ -38,10 +38,10 @@ The definition of the Held-Karp relaxation that I have been using on this blog c
 
 $$
 \begin{array}{c l l}
-\text{min} & \sum\_{a} c(a)x\_a \\\\\\
-\text{s.t.} & x(\delta^+(U)) \geqslant 1 & \forall\ U \subset V \text{ and } U \not= \emptyset \\\\\\
-& x(\delta^+(v)) = x(\delta^-(v)) = 1 & \forall\ v \in V \\\\\\
-& x\_a \geqslant 0 & \forall\ a
+\text{min} & \sum_{a} c(a)x_a \\
+\text{s.t.} & x(\delta^+(U)) \geqslant 1 & \forall\ U \subset V \text{ and } U \not= \emptyset \\
+& x(\delta^+(v)) = x(\delta^-(v)) = 1 & \forall\ v \in V \\
+& x_a \geqslant 0 & \forall\ a
 \end{array}
 $$
 
@@ -50,17 +50,17 @@ Note that Held and Karp were dealing with the symmetric TSP (STSP) while Asadpou
 
 $$
 \begin{array}{c l l}
-\text{min} & \sum\_{1 \leq i < j \leq n} c\_{i j}x\_{i j} \\\\\\
-\text{s.t.} & \sum\_{j > i} x\_{i j} + \sum\_{j < i} x\_{j i} = 2 & (i = 1, 2, \dots, n) \\\\\\
-& \sum\_{i \in S\\\\\\ j \in S\\\\\\ i < j} x\_{i j} \leq |S| - 1 & \text{for any proper subset } S \subset \{2, 3, \dots, n\} \\\\\\
-& 0 \leq x\_{i j} \leq 1 & (1 \leq i < j \leq n) \\\\\\
-& x\_{i j} \text{integer} \\\\\\
+\text{min} & \sum_{1 \leq i < j \leq n} c_{i j}x_{i j} \\
+\text{s.t.} & \sum_{j > i} x_{i j} + \sum_{j < i} x_{j i} = 2 & (i = 1, 2, \dots, n) \\
+& \sum_{i \in S\\ j \in S\\ i < j} x_{i j} \leq |S| - 1 & \text{for any proper subset } S \subset \{2, 3, \dots, n\} \\
+& 0 \leq x_{i j} \leq 1 & (1 \leq i < j \leq n) \\
+& x_{i j} \text{integer} \\
 \end{array}
 $$
 
 The last two constraints on the second linear program is correctly bounded and fits within the scope of the original problem while the first two constraints do most of the work in finding a TSP tour.
-Additionally, changing the last two constraints to be $x\_{i j} \geq 0$ _is_ the Held Karp relaxation.
-The first constraint, $\sum\_{j > i} x\_{i j} + \sum\_{j < i} x\_{j i} = 2$, ensures that for every vertex in the resulting tour there is one edge to get there and one edge to leave by.
+Additionally, changing the last two constraints to be $x_{i j} \geq 0$ _is_ the Held Karp relaxation.
+The first constraint, $\sum_{j > i} x_{i j} + \sum_{j < i} x_{j i} = 2$, ensures that for every vertex in the resulting tour there is one edge to get there and one edge to leave by.
 This matches the second constraint in the Asadpour ATSP relaxation.
 The second constraint in the Held Karp formulation is another form of the subtour elimination constraint seen in the Asadpour linear program.
 
@@ -76,14 +76,14 @@ The Column Generation technique seeks to solve linear program 2 from the Held an
 
 $$
 \begin{array}{c l}
-\text{min} & \sum\_{k} c\_ky\_k \\\\\\
-\text{s.t.} & y\_k \geq 0 \\\\\\
-& \sum\_k y\_k = 1 \\\\\\
-& \sum\_{i = 2}^{n - 1} (-v\_{i k})y\_k = 0 \\\\\\
+\text{min} & \sum_{k} c_ky_k \\
+\text{s.t.} & y_k \geq 0 \\
+& \sum_k y_k = 1 \\
+& \sum_{i = 2}^{n - 1} (-v_{i k})y_k = 0 \\
 \end{array}
 $$
 
-Where $v\_{i k}$ is the degree of vertex $i$ in 1-Tree $k$ minus two, or $v\_{i k} = d\_{i k} - 2$ and each variable $y_k$ corresponds to a 1-Tree $T^k$.
+Where $v_{i k}$ is the degree of vertex $i$ in 1-Tree $k$ minus two, or $v_{i k} = d_{i k} - 2$ and each variable $y_k$ corresponds to a 1-Tree $T^k$.
 The associated cost $c_k$ for each tree is the weight of $T^k$.
 
 The rest of this method uses a simplex algorithm to solve the linear program.
@@ -91,11 +91,11 @@ We only focus on the edges which are in each of the 1-Trees, giving each column 
 
 $$
 \begin{bmatrix}
-1 & -v\_{2k} & -v\_{3k} & \dots & -v\_{n-1,k}
+1 & -v_{2k} & -v_{3k} & \dots & -v_{n-1,k}
 \end{bmatrix}^T
 $$
 
-and the column which enters the solution in the 1-Tree for which $c_k + \theta + \sum\_{j=2}^{n-1} \pi_jv\_{j k}$ is a minimum where $\theta$ and $\pi_j$ come from the vector of 'shadow prices' given by $(\theta, \pi_2, \pi_3, \dots, \pi\_{n-1})$.
+and the column which enters the solution in the 1-Tree for which $c_k + \theta + \sum_{j=2}^{n-1} \pi_jv_{j k}$ is a minimum where $\theta$ and $\pi_j$ come from the vector of 'shadow prices' given by $(\theta, \pi_2, \pi_3, \dots, \pi_{n-1})$.
 Now the basis is $(n - 1) \times (n - 1)$ and we can find the 1-Tree to add to the basis using a minimum 1-Tree algorithm which Held and Karp say can be done in $O(n^2)$ steps.
 
 I am already [familiar](https://github.com/mjschwenne/GraphAlgorithms/blob/main/src/Simplex.py) with the simplex method, so I will not detail it's implementation here.
@@ -114,16 +114,16 @@ Technical details for the heuristic where essentially non-existent, but
 ## Ascent Method
 
 This paper from Held and Karp is about minimizing $f(\pi)$ where $f(\pi)$ is the gap between the permuted 1-Trees and a TSP tour.
-One way to do this is to maximize the dual of $f(\pi)$ which is written as $\text{max}\_{\pi}\ w(\pi)$ where
+One way to do this is to maximize the dual of $f(\pi)$ which is written as $\text{max}_{\pi}\ w(\pi)$ where
 
 $$
-w(\pi) = \text{min}\_k\ (c\_k + \sum\_{i=1}^{i=n} \pi\_iv\_{i k})
+w(\pi) = \text{min}_k\ (c_k + \sum_{i=1}^{i=n} \pi_iv_{i k})
 $$
 
-This method uses the set of indices of 1-Trees that are of minimum weight with respect to the weights $\overline{c}\_{i j} = c\_{i j} + \pi_i + \pi_j$.
+This method uses the set of indices of 1-Trees that are of minimum weight with respect to the weights $\overline{c}_{i j} = c_{i j} + \pi_i + \pi_j$.
 
 $$
-K(\pi) = \{k\ |\ w(\pi) = c\_k + \sum\_{i=1}^{i=n} \pi\_i v\_{i k}\}
+K(\pi) = \{k\ |\ w(\pi) = c_k + \sum_{i=1}^{i=n} \pi_i v_{i k}\}
 $$
 
 If $\pi$ is not a maximum point of $w$, then there will be a vector $d$ called the direction of ascent at $\pi$.
@@ -131,8 +131,8 @@ This is theorem 3 and a proof is given on page 1148.
 Let the functions $\Delta(\pi, d)$ and $K(\pi, d)$ be defined as below.
 
 $$
-\Delta(\pi, d) = \text{min}\_{k \in K(\pi)}\ \sum\_{i=1}^{i=n} d\_iv\_{i k} \\\\\\
-K(\pi, d) = \{k\ |\ k \in K(\pi) \text{ and } \sum\_{i=1}^{i=n} d\_iv\_{i k} = \Delta(\pi, d)\}
+\Delta(\pi, d) = \text{min}_{k \in K(\pi)}\ \sum_{i=1}^{i=n} d_iv_{i k} \\
+K(\pi, d) = \{k\ |\ k \in K(\pi) \text{ and } \sum_{i=1}^{i=n} d_iv_{i k} = \Delta(\pi, d)\}
 $$
 
 Now for a sufficiently small $\epsilon$, $K(\pi + \epsilon d) = K(\pi, d)$ and $w(\pi + \epsilon d) = w(\pi) + \epsilon \Delta(\pi, d)$, or the value of $w(\pi)$ increases and the growth rate of the minimum 1-Trees is at its smallest so we maintain the low weight 1-Trees and progress farther towards the optimal value.
@@ -149,8 +149,8 @@ Held and Karp did give a protocol for finding $d$ on page 1149.
 
 1. Set $d$ equal to the zero $n$-vector.
 2. Find a 1-tree $T^k$ such that $k \in K(\pi, d)$.
-3. If $\sum\_{i=1}^{i=n} d_iv\_{i k} > 0$ STOP.
-4. $d_i \leftarrow d_i + v\_{i k},$ for $i = 2, 3, \dots, n$
+3. If $\sum_{i=1}^{i=n} d_iv_{i k} > 0$ STOP.
+4. $d_i \leftarrow d_i + v_{i k},$ for $i = 2, 3, \dots, n$
 5. GO TO 2.
 
 There are two things which must be refined about this procedure in order to make it implementable in Python.
@@ -169,7 +169,7 @@ Their article states on page 1149 that
 
 > Thus, when failure to terminate is suspected, it is necessary to check whether no direction of ascent exists; by the Minkowski-Farkas lemma this is equivalent to the existence of nonnegative coefficients $\alpha_k$ such that
 >
-> $ \sum\_{k \in K(\pi)} \alpha_kv\_{i k} = 0, \quad i = 1, 2, \dots, n $
+> $\sum_{k \in K(\pi)} \alpha_kv_{i k} = 0, \quad i = 1, 2, \dots, n$
 >
 > This can be checked by linear programming.
 
@@ -178,9 +178,9 @@ The entire linear program would be written as follows
 
 $$
 \begin{array}{c l l}
-\text{max} & \sum\_k \alpha\_k \\\\\\
-\text{s.t.} & \sum\_{k \in K(\pi)} \alpha\_k v\_{i k} = 0 & \forall\ i \in \{1, 2, \dots n\} \\\\\\
-& \alpha\_k \geq 0 & \forall\ k \\\\\\
+\text{max} & \sum_k \alpha_k \\
+\text{s.t.} & \sum_{k \in K(\pi)} \alpha_k v_{i k} = 0 & \forall\ i \in \{1, 2, \dots n\} \\
+& \alpha_k \geq 0 & \forall\ k \\
 \end{array}
 $$
 
@@ -189,9 +189,9 @@ First, change the maximization to a minimization by minimizing the negative.
 
 $$
 \begin{array}{c l l}
-\text{min} & \sum\_k -\alpha\_k \\\\\\
-\text{s.t.} & \sum\_{k \in K(\pi)} \alpha\_k v\_{i k} = 0 & \forall\ i \in \{1, 2, \dots n\} \\\\\\
-& \alpha\_k \geq 0 & \forall\ k \\\\\\
+\text{min} & \sum_k -\alpha_k \\
+\text{s.t.} & \sum_{k \in K(\pi)} \alpha_k v_{i k} = 0 & \forall\ i \in \{1, 2, \dots n\} \\
+& \alpha_k \geq 0 & \forall\ k \\
 \end{array}
 $$
 
@@ -200,13 +200,13 @@ Each column in the matrix form will be for one entry of $\alpha_k$, and each row
 The one constraint is actually a collection of very similar one which could be written as
 
 $$
-\begin{array}{c l}
-\text{min} & \sum\_k -\alpha\_k \\\\\\
-\text{s.t.} & \sum\_{k \in K(\pi)} \alpha\_k v\_{1 k} = 0 \\\\\\
-& \sum\_{k \in K(\pi)} \alpha\_k v\_{2 k} = 0 \\\\\\
-& \vdots \\\\\\
-& \sum\_{k \in K(\pi)} \alpha\_k v\_{n k} = 0 \\\\\\
-& \alpha\_k \geq 0 & \forall\ k \\\\\\
+\begin{array}{c l l}
+\text{min} & \sum_k -\alpha_k \\
+\text{s.t.} & \sum_{k \in K(\pi)} \alpha_k v_{1 k} = 0 \\
+& \sum_{k \in K(\pi)} \alpha_k v_{2 k} = 0 \\
+& \vdots \\
+& \sum_{k \in K(\pi)} \alpha_k v_{n k} = 0 \\
+& \alpha_k \geq 0 & \forall\ k \\
 \end{array}
 $$
 
@@ -226,26 +226,26 @@ Theorem 4 on page 1150 states that
 
 > Let $k$ be any element of $K(\pi, d)$, where $d$ is a direction of ascent at $\pi$.
 > Then
-> $\epsilon(\pi, d) = \text{min}\{\epsilon\ |\text{ for some pair } (e, e'),\ e' \text{ is a substitute for } e \text{ in } T^k \\\\\\ \text{ and } e \text{ and } e' \text{ cross over at } \epsilon \}$
+> $\epsilon(\pi, d) = \text{min}\{\epsilon\ |\text{ for some pair } (e, e'),\ e' \text{ is a substitute for } e \text{ in } T^k \\ \text{ and } e \text{ and } e' \text{ cross over at } \epsilon \}$
 
 The first step then is to determine if $e$ and $e'$ are substitutes.
 $e'$ is a substitute if for a 1-Tree $T^k$, $(T^k - \{e\}) \cup \{e'\}$ is also a 1-Tree.
-The edges $e = \{r, s\}$ and $e' = \{i, j\}$ cross over at $\epsilon$ if the pairs $(\overline{c}\_{i j}, d_i + d_j)$ and $(\overline{c}\_{r s}, d_r + d_s)$ are different but
+The edges $e = \{r, s\}$ and $e' = \{i, j\}$ cross over at $\epsilon$ if the pairs $(\overline{c}_{i j}, d_i + d_j)$ and $(\overline{c}_{r s}, d_r + d_s)$ are different but
 
 $$
-\overline{c}\_{i j} + \epsilon(d\_i + d\_j) = \overline{c}\_{r s} + \epsilon(d\_r + d\_s)
+\overline{c}_{i j} + \epsilon(d_i + d_j) = \overline{c}_{r s} + \epsilon(d_r + d_s)
 $$
 
 From that equation, we can derive a formula for $\epsilon$.
 
 $$
 \begin{array}{r c l}
-\overline{c}\_{i j} + \epsilon(d\_i + d\_j) &=& \overline{c}\_{r s} + \epsilon(d\_r + d\_s) \\\\\\
-\epsilon(d\_i + d\_j) &=& \overline{c}\_{r s} + \epsilon(d\_r + d\_s) - \overline{c}\_{i j} \\\\\\
-\epsilon(d\_i + d\_j) - \epsilon(d\_r + d\_s) &=& \overline{c}\_{r s} - \overline{c}\_{i j} \\\\\\
-\epsilon\left((d\_i + d\_j) - (d\_r + d\_s)\right) &=& \overline{c}\_{r s} - \overline{c}\_{i j} \\\\\\
-\epsilon(d\_i + d\_j - d\_r - d\_s) &=& \overline{c}\_{r s} - \overline{c}\_{i j} \\\\\\
-\epsilon &=& \displaystyle \frac{\overline{c}\_{r s} - \overline{c}\_{i j}}{d\_i + d\_j - d\_r - d\_s}
+\overline{c}_{i j} + \epsilon(d_i + d_j) &=& \overline{c}_{r s} + \epsilon(d_r + d_s) \\
+\epsilon(d_i + d_j) &=& \overline{c}_{r s} + \epsilon(d_r + d_s) - \overline{c}_{i j} \\
+\epsilon(d_i + d_j) - \epsilon(d_r + d_s) &=& \overline{c}_{r s} - \overline{c}_{i j} \\
+\epsilon\left((d_i + d_j) - (d_r + d_s)\right) &=& \overline{c}_{r s} - \overline{c}_{i j} \\
+\epsilon(d_i + d_j - d_r - d_s) &=& \overline{c}_{r s} - \overline{c}_{i j} \\
+\epsilon &=& \displaystyle \frac{\overline{c}_{r s} - \overline{c}_{i j}}{d_i + d_j - d_r - d_s}
 \end{array}
 $$
 
@@ -295,16 +295,16 @@ The branch and bound method utilizes the concept that a vertex can be out-of-kil
 A vertex $i$ is out-of-kilter high if
 
 $$
-\forall\ k \in K(\pi),\ v\_{i k} \geq 1
+\forall\ k \in K(\pi),\ v_{i k} \geq 1
 $$
 
 Similarly, vertex $i$ is out-of-kilter low if
 
 $$
-\forall\ k \in K(\pi),\ v\_{i k} = -1
+\forall\ k \in K(\pi),\ v_{i k} = -1
 $$
 
-Remember that $v\_{i k}$ is the degree of the vertex minus 2.
+Remember that $v_{i k}$ is the degree of the vertex minus 2.
 We know that all the vertices have a degree of at least one, otherwise the 1-Tree $T^k$ would not be connected.
 An out-of-kilter high vertex has a degree of 3 or higher in every minimum 1-Tree and an out-of-kilter low vertex has a degree of only one in all of the minimum 1-Trees.
 Our goal is a minimum 1-Tree where every vertex has a degree of 2.
@@ -316,10 +316,10 @@ $u_i$ is the direction of ascent if vertex $i$ is out-of-kilter high and $-u_i$ 
 Corollaries 3 and 4 from page 1151 also show that finding $\epsilon(\pi, d)$ is simpler when a vertex is out-of-kilter as well.
 
 > _Corollary 3._ Assume vertex $i$ is out-of-kilter low and let $k$ be an element of $K(\pi, -u_i)$.
-> Then $\epsilon(\pi, -u_i) = \text{min} (\overline{c}\_{i j} - \overline{c}\_{r s})$ such that $\{i, j\}$ is a substitute for $\{r, s\}$ in $T^k$ and $i \not\in \{r, s\}$.
+> Then $\epsilon(\pi, -u_i) = \text{min} (\overline{c}_{i j} - \overline{c}_{r s})$ such that $\{i, j\}$ is a substitute for $\{r, s\}$ in $T^k$ and $i \not\in \{r, s\}$.
 
 > _Corollary 4._ Assume vertex $r$ is out-of-kilter high.
-> Then $\epsilon(\pi, u_r) = \text{min} (\overline{c}\_{i j} - \overline{c}\_{r s})$ such that $\{i, j\}$ is a substitute for $\{r, s\}$ in $T^k$ and $r \not\in \{i, j\}$.
+> Then $\epsilon(\pi, u_r) = \text{min} (\overline{c}_{i j} - \overline{c}_{r s})$ such that $\{i, j\}$ is a substitute for $\{r, s\}$ in $T^k$ and $r \not\in \{i, j\}$.
 
 These corollaries can be implemented with a modified version of the pseudocode listing above for finding $\epsilon$ in the ascent method section.
 
@@ -329,20 +329,20 @@ This is the cause of a major slow down in the convergence of the ascent method t
 Before we can discuss implementation details, there are still some more primaries to be reviewed.
 Let $X$ and $Y$ be disjoint sets of edges in the graph.
 Then let $\mathsf{T}(X, Y)$ denote the set of 1-Trees which include all edges in $X$ but none of the edges in $Y$.
-Finally, define $w\_{X, Y}(\pi)$ and $K\_{X, Y}(\pi)$ as follows.
+Finally, define $w_{X, Y}(\pi)$ and $K_{X, Y}(\pi)$ as follows.
 
 $$
-w\_{X, Y}(\pi) = \text{min}\_{k \in \mathsf{T}(X, Y)} (c\_k + \sum\_{i=1}^{i=n} \pi\_i v\_{i k}) \\\\\\
-K\_{X, Y}(\pi) = \{k\ |\ c\_k + \sum \pi\_i v\_{i k} = w\_{X, Y}(\pi)\}
+w_{X, Y}(\pi) = \text{min}_{k \in \mathsf{T}(X, Y)} (c_k + \sum_{i=1}^{i=n} \pi_i v_{i k}) \\
+K_{X, Y}(\pi) = \{k\ |\ c_k + \sum \pi_i v_{i k} = w_{X, Y}(\pi)\}
 $$
 
 From these functions, a revised definition of out-of-kilter high and low arise, allowing a vertex to be out-of-kilter relative to $X$ and $Y$.
 
 During the completion of the branch and bound method, the branches are tracking in a list where each entry has the following format.
 
-$$[X, Y, \pi, w\_{X, Y}(\pi)]$$
+$$[X, Y, \pi, w_{X, Y}(\pi)]$$
 
-Where $X$ and $Y$ are the disjoint sets discussed earlier, $\pi$ is the vector we are using to perturb the edge weights and $w\_{X, Y}(\pi)$ is the _bound_ of the entry.
+Where $X$ and $Y$ are the disjoint sets discussed earlier, $\pi$ is the vector we are using to perturb the edge weights and $w_{X, Y}(\pi)$ is the _bound_ of the entry.
 
 At each iteration of the method, we consider the list entry with the minimum bound and try to find an out-of-kilter vertex.
 If we find one, we apply one iteration of the ascent method using the simplified unit vector as the direction of ascent.
@@ -351,13 +351,13 @@ Perhaps the documentation for the Asadpour implementation in NetworkX should sta
 
 If there is not an out-of-kilter vertex, we still need to find the direction of ascent in order to determine if we are at the maximum of $w(\pi)$.
 If the direction of ascent exists, we branch.
-If there is no direction of ascent, we search for a tour among $K\_{X, Y}(\pi)$ and if none is found, we also branch.
+If there is no direction of ascent, we search for a tour among $K_{X, Y}(\pi)$ and if none is found, we also branch.
 
 The branching process is as follows.
-From entry $[X, Y, \pi, w\_{X, Y}(\pi)]$ an edge $e \not\in X \cup Y$ is chosen (Held and Karp do not give any criteria to branch on, so I believe the choose can be arbitrary) and the parent entry is replaced with two other entries of the forms
+From entry $[X, Y, \pi, w_{X, Y}(\pi)]$ an edge $e \not\in X \cup Y$ is chosen (Held and Karp do not give any criteria to branch on, so I believe the choose can be arbitrary) and the parent entry is replaced with two other entries of the forms
 
 $$
-[X \cup \{e\}, Y^\*, \pi, w\_{X \cup \{e\}, Y^\*}(\pi)] \quad \text{and} \quad [X^\*, Y \cup \{e\}, \pi, w\_{X^\*, Y \cup \{e\}}(\pi)]
+[X \cup \{e\}, Y^*, \pi, w_{X \cup \{e\}, Y^*}(\pi)] \quad \text{and} \quad [X^*, Y \cup \{e\}, \pi, w_{X^*, Y \cup \{e\}}(\pi)]
 $$
 
 An example of the branch and bound method is given on pages 1153 through 1156 in the Held and Karp paper.
@@ -365,15 +365,15 @@ An example of the branch and bound method is given on pages 1153 through 1156 in
 In order to implement this method, we need to be able to determine in addition to modifying some of the details of the ascent method.
 
 - If a vertex is either out-of-kilter in either direction with respect to $X$ and $Y$.
-- Search $K\_{X, Y}(\pi)$ for a tour.
+- Search $K_{X, Y}(\pi)$ for a tour.
 
 The Held and Karp paper states that in order to find an out-of-kilter vertex, all we need to do is test the unit vectors.
-If for arbitrary member $k$ of $K(\pi, u_i)$, $v\_{i k} \geq 1$ and the appropriate inverse holds for out-of-kilter low.
+If for arbitrary member $k$ of $K(\pi, u_i)$, $v_{i k} \geq 1$ and the appropriate inverse holds for out-of-kilter low.
 From this process we can find out-of-kilter vertices by sequentially checking the $u_i$'s in an $O(n^2)$ procedure.
 
-Searching $K\_{X, Y}(\pi)$ for a tour would be easy if we can enumerate that set minimum 1-Trees.
+Searching $K_{X, Y}(\pi)$ for a tour would be easy if we can enumerate that set minimum 1-Trees.
 While I know how find one of the minimum 1-Trees, or a member of $K(\pi)$, I am not sure how to find elements in $K(\pi, d)$ or even all of the members of $K(\pi)$.
-Using the properties in the Held and Karp paper, I do know how to refine $K(\pi)$ into $K(\pi, d)$ and $K(\pi)$ into $K\_{X, Y}(\pi)$.
+Using the properties in the Held and Karp paper, I do know how to refine $K(\pi)$ into $K(\pi, d)$ and $K(\pi)$ into $K_{X, Y}(\pi)$.
 This will have to a blog post for another time.
 
 The most promising research paper I have been able to find on this problem is [this](https://www.scielo.br/j/pope/a/XHswBwRwJyrfL88dmMwYNWp/?lang=en&format=pdf) 2005 paper by Sörensen and Janssens titled _An Algorithm to Generate all Spanning Trees of a Graph in Order of Increasing Cost_.
