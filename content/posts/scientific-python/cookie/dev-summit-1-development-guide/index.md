@@ -26,8 +26,6 @@ checking][mypy], [docs][], [task runners][], [CI][gha_basic], [tests][pytest],
 and much more! There also are sections of [tutorials][], [principles][], and
 some common [patterns][].
 
-<!--more-->
-
 This guide (along with cookie & repo-review) started in [Scikit-HEP][] in 2020.
 During the summit, it was merged with the [NSLS-II][] guidelines, which provided
 the basis for the [principles][] section. I'd like to thank and acknowledge Dan
@@ -174,14 +172,12 @@ Finally, [sp-repo-review][] contains the previous repo-review plugins with check
   checkmark that respects skips (based on the excellent contrition to
   pypa/build).
 
-<!-- prettier-ignore-start -->
-{{< figure
-  src="cibw_example.png"
-  caption="Running sp-repo-review on cibuildwheel"
-  alt="Image of sp-repo-review showing checks"
-  width="60%"
->}}
-<!-- prettier-ignore-end -->
+:::{figure} cibw_example.png
+:alt: Image of sp-repo-review showing checks
+:width: 60%
+
+Running sp-repo-review on cibuildwheel
+:::
 
 ## Using the guide
 
