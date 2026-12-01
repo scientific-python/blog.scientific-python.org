@@ -2,7 +2,7 @@
 title: "Developer Summit 2"
 date: 2024-09-29
 description: "Summary of the 2024 Scientific Python Developer summit."
-tags: ["Summit", "Scientific-Python"]
+tags: ["summit", "scientific-python"]
 authors:
   - name: Stéfan van der Walt
     github: stefanv

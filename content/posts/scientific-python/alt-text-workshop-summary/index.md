@@ -1,7 +1,7 @@
 ---
 title: "Team up! Alt text and cross-project community"
 date: 2022-05-19
-tags: ["Scientific-Python", "event", "accessibility"]
+tags: ["scientific-python", "event", "accessibility"]
 description: "Learn more about alt text on the blog and how you can contribute."
 authors:
   - name: Mars Lee

@@ -3,8 +3,8 @@ title: "Scientific Python awarded CZI grant to improve communications infrastruc
 date: 2022-11-08
 tags:
   [
-    "Scientific-Python",
-    "CZI",
+    "scientific-python",
+    "czi",
     "funding",
     "accessibility",
     "common-infrastructure",

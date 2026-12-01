@@ -2,7 +2,7 @@
 title: "Newly released open access book"
 date: 2021-11-15T14:26:51+01:00
 description: "New open access book released"
-tags: ["News", "matplotlib"]
+tags: ["news", "matplotlib"]
 authors:
   - name: Nicolas P. Rougier
 thumbnail: book-cover.png

@@ -1,7 +1,7 @@
 ---
 title: "GSoC'21: Quarter Progress"
 date: 2021-08-03T18:48:00+05:30
-tags: ["News", "GSoC", "matplotlib"]
+tags: ["news", "gsoc", "matplotlib"]
 description: "Quarter Progress with Google Summer of Code 2021 project under NumFOCUS: Aitik Gupta"
 authors:
   - name: Aitik Gupta

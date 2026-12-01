@@ -2,7 +2,7 @@
 title: "Elliott Sales de Andrade hired as Matplotlib Software Research Engineering Fellow"
 date: 2020-03-20T15:51:00-04:00
 description: "We have hired Elliott Sales de Andrade as the Matplotlib Software Research Engineering Fellow supported by the Chan Zuckerberg Initiative Essential Open Source Software for Science"
-tags: ["News", "matplotlib"]
+tags: ["news", "matplotlib"]
 authors:
   - name: Thomas A Caswell
   - name: Hannah Aizenman

@@ -1,7 +1,7 @@
 ---
 title: "Sidharth Bansal joined as GSoC'20 intern"
 date: 2020-05-06T21:47:36+05:30
-tags: ["News", "GSoC", "matplotlib"]
+tags: ["news", "gsoc", "matplotlib"]
 description: "Introductory post about Sidharth Bansal, Google Summer of Code 2020 Intern for Baseline Image Problem Project under Numfocus"
 authors:
   - name: Sidharth Bansal

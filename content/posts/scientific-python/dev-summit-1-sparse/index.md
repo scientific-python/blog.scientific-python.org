@@ -4,7 +4,7 @@ date: 2023-07-09T10:07:40-04:00
 description: "
 Sparse Arrays at the May Developer Summit in Seattle
 "
-tags: ["Summit", "Scientific-Python", "scipy.sparse", "Sparse"]
+tags: ["summit", "scientific-python", "scipy.sparse", "sparse"]
 authors:
   - name: Dan Schult
   - name: Stéfan van der Walt

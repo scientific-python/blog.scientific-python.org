@@ -1,7 +1,7 @@
 ---
 title: "GSoC Coding Phase 1 Blog 1"
 date: 2020-06-09T16:47:51+05:30
-tags: ["News", "GSoC", "matplotlib"]
+tags: ["news", "gsoc", "matplotlib"]
 description: "Progress Report for the first half of the Google Summer of Code 2020 Phase 1 for the Baseline Images Problem"
 authors:
   - name: Sidharth Bansal

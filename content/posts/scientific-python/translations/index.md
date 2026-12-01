@@ -1,7 +1,7 @@
 ---
 title: "Translations for Scientific Python projects"
 date: 2024-08-13
-tags: ["Scientific-Python", "translations", "inclusion", "CZI"]
+tags: ["scientific-python", "translations", "inclusion", "czi"]
 description: "Setting up and managing translations for Scientific Python projects."
 authors:
   - name: Melissa Mendonça

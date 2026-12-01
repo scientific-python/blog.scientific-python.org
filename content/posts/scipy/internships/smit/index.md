@@ -2,7 +2,7 @@
 title: "SciPy Internship: 2021-2022"
 date: 2022-06-04
 description: "Internship Experience"
-tags: ["SciPy", "internship", "meson-build", "uarray"]
+tags: ["scipy", "internship", "meson-build", "uarray"]
 authors:
   - name: Smit Lunagariya
 ---

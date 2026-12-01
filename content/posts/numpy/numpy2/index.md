@@ -8,7 +8,7 @@ for future development. We discuss the motivation behind breaking changes
 and how those impact users, as well as some of the history of the 2.0
 development process.
 "
-tags: ["News", "numpy"]
+tags: ["news", "numpy"]
 authors:
   - name: NumPy Developers
 ---

@@ -4,7 +4,7 @@ date: 2025-07-08
 description: "
 Introducing PyTrees for Scientific Python. We discuss what PyTrees are, how they're useful in the realm of scientific Python, and how to work _efficiently_ with them.
 "
-tags: ["PyTrees", "Functional Programming", "Tree-like data manipulation"]
+tags: ["pytrees", "functional-programming", "tree-like-data-manipulation"]
 authors:
   - name: Peter Fackeldey
   - name: Mihai Maruseac

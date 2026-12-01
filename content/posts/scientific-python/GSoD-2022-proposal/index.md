@@ -1,7 +1,7 @@
 ---
 title: "Scientific Python GSoD 2022 Proposal"
 date: 2022-03-25
-tags: ["GSoD", "Scientific-Python", "proposal"]
+tags: ["gsod", "scientific-python", "proposal"]
 description: "Create educational content for the Scientific Python Blog"
 authors:
   - name: Jarrod Millman

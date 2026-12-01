@@ -2,7 +2,7 @@
 title: "Developer Summit 1"
 date: 2023-07-09T18:24:17-07:00
 description: "Learn about the first Scientific Python Developer Summit."
-tags: ["Summit", "Scientific-Python"]
+tags: ["summit", "scientific-python"]
 authors:
   - name: Jarrod Millman
   - name: Brigitta Sipőcz
