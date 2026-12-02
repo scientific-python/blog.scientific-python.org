@@ -11,6 +11,22 @@ project:
     # Provides the `listing` directive that renders the post list on the front page.
     # Lists are combined across `extends`, so this adds to the theme's plugins.
     - https://github.com/myst-contrib/myst-listing/releases/download/v0.1.17/plugin.mjs
+  error_rules:
+    # author name is a handle
+    - rule: valid-page-frontmatter
+      paths:
+        - posts/networkx/aTSP/*/index.md
+    # too large to convert to WebP
+    - rule: image-format-optimizes
+      paths:
+        - _build/site/public/julia_set-*.gif
+        - _build/site/public/bunny-*.jpg
+        - _build/site/public/group-*.png
+        - _build/site/public/09c4ecc1aac288a0e0d1f38e4fce039d.gif
+    # remote GIF in posts/matplotlib/pypalettes, served without an image type
+    - rule: image-downloads
+      paths:
+        - 537e36408079cafa54005f6ba1292b2f
   toc:
     - file: index.md
     # Everything below is built so that the front page can link to it, but is
