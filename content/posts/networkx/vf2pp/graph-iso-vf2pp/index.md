@@ -177,10 +177,19 @@ Immediately we have drastically reduced the number of checks performed and calls
 
 Let's demonstrate our **VF2++** solver on a real graph. We are going to use the graph from the Graph Isomorphism wikipedia.
 
-<p float="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Graph_isomorphism_a.svg" width="200" height="200">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Graph_isomorphism_b.svg" width="395" height="250">
-</p>
+::::{grid} 2
+
+:::{image} graph-isomorphism-a.svg
+:alt: The first graph from the Wikipedia article on graph isomorphism
+:height: 200px
+:::
+
+:::{image} graph-isomorphism-b.svg
+:alt: The second graph from the Wikipedia article on graph isomorphism
+:height: 250px
+:::
+
+::::
 
 Let's start by constructing the graphs from the image above. We'll call
 the graph on the left `G` and the graph on the left `H`:
