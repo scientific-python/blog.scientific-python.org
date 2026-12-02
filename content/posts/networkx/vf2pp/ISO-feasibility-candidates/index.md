@@ -9,7 +9,7 @@ authors:
   - name: Konstantinos Petridis
 ---
 
-The previous post can be found [here](../node-ordering-ti-updating), be sure to check it out so you
+The previous post can be found [here](../node-ordering-Ti-updating/index.md), be sure to check it out so you
 can
 follow the process step by step. Since then, another two very significant features of the algorithm have been
 implemented and tested: **node pair candidate selection** and **feasibility checks**.

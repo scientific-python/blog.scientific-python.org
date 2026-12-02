@@ -88,7 +88,7 @@ The very first (and crucial!) step is to get to a point where we have multiple f
 - [PR: [with findfont diff] Parsing all families in font_manager](https://github.com/matplotlib/matplotlib/pull/20496), or
 - [PR: [without findfont diff] Parsing all families in font_manager](https://github.com/matplotlib/matplotlib/pull/20549)
 
-Quoting one of my [previous](../gsoc_2021_prequarter/) blogs:
+Quoting one of my [previous](../GSoC_2021_PreQuarter/index.md) blogs:
 
 > Don’t break, a lot at stake!
 

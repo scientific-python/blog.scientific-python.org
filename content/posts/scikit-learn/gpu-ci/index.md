@@ -29,6 +29,8 @@ to give you some additional information and details about the setup we now use.
 - [Workflow configuration](#workflow-configuration)
 - [Bonus material](#bonus-material)
 
+(larger-runners-with-gpus)=
+
 ## Larger runners with GPUs
 
 All workflows for your GitHub project are executed on a
@@ -56,6 +58,8 @@ setup, so I will not cover it in this blog post.
 Name your runner group `cuda-gpu-runner-group` to match the name used in the examples
 below.
 
+(vm-image-contents)=
+
 ## VM Image contents
 
 The GPU runner uses a disk image provided by NVIDIA. This means that there are
@@ -70,6 +74,8 @@ a conda installation, but the file permissions do not allow the workflow user
 to modify the existing environment or create new environments. As a result
 for scikit-learn we install conda a second time via miniforge. The conda environment is
 created from a lockfile, so we do not need to run the dependency solver.
+
+(workflow-configuration)=
 
 ## Workflow configuration
 
@@ -142,6 +148,8 @@ jobs:
 
 This snippet is from the [label remover workflow](https://github.com/scikit-learn/scikit-learn/blob/9d39f57399d6f1f7d8e8d4351dbc3e9244b98d28/.github/workflows/cuda-label-remover.yml)
 we use in scikit-learn.
+
+(bonus-material)=
 
 ## Bonus Material
 

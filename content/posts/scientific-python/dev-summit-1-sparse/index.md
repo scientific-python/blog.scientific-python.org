@@ -11,7 +11,7 @@ authors:
     github: stefanv
     url: https://blog.scientific-python.org/authors/stefanv
 summary: |
-    The first [Scientific Python Developer Summit](https://blog.scientific-python.org/scientific-python/dev-summit-1/) provided an opportunity
+    The first [Scientific Python Developer Summit](../dev-summit-1/index.md) provided an opportunity
     for core developers from the scientific Python ecosystem to come together to:
 
     1. improve joint infrastructure
@@ -24,7 +24,7 @@ summary: |
 ---
 
 (May 22-26, 2023, Seattle WA) --
-The first [Scientific Python Developer Summit](https://blog.scientific-python.org/scientific-python/dev-summit-1/) provided an opportunity
+The first [Scientific Python Developer Summit](../dev-summit-1/index.md) provided an opportunity
 for core developers from the scientific Python ecosystem to come together to:
 
 1. improve joint infrastructure

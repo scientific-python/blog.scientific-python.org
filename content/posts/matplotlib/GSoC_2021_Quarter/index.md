@@ -33,7 +33,7 @@ So if you don't have a font to render your Chinese characters, go ahead and inst
 
 ### Parse the fonts
 
-This is where things get interesting, and what my [previous writeup](../gsoc_2021_prequarter/) was all about..
+This is where things get interesting, and what my [previous writeup](../GSoC_2021_PreQuarter/index.md) was all about..
 
 > Parsing the whole family to get multiple fonts for given font properties
 
@@ -42,7 +42,7 @@ This is where things get interesting, and what my [previous writeup](../gsoc_202
 To give you an idea about how things used to work for Matplotlib:
 
 1. A single font was chosen _at draw time_
-   (fixed: re [previous writeup](../gsoc_2021_prequarter/))
+   (fixed: re [previous writeup](../GSoC_2021_PreQuarter/index.md))
 2. Every character displayed in your document was rendered by only that font
    (partially fixed: re <ins>_this writeup_</ins>)
 

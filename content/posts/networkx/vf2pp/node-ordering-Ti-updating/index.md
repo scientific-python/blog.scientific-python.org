@@ -9,7 +9,7 @@ authors:
   - name: Konstantinos Petridis
 ---
 
-This post includes all the major updates since the [last post](../gsoc-2022) about VF2++. Each section
+This post includes all the major updates since the [last post](../GSoC-2022/index.md) about VF2++. Each section
 is dedicated to a different sub-problem and presents the progress on it so far. General progress, milestones and related
 issues can be [found here](https://github.com/kpetridis24/networkx/milestone/1).
 

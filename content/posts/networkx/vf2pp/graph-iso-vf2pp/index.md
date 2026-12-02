@@ -9,7 +9,7 @@ authors:
   - name: Konstantinos Petridis
 ---
 
-The last and final post discussing the **VF2++ helpers** can be found [here](../iso-feasibility-candidates).
+The last and final post discussing the **VF2++ helpers** can be found [here](../ISO-feasibility-candidates/index.md).
 Now that we've figured out how to solve all the sub-problems that **VF2++** consists of, we are ready to combine our
 implemented functionalities to create the final solver for the **Graph Isomorphism** problem.
 

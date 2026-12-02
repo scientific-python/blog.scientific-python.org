@@ -36,7 +36,7 @@ Meson build support including all the above work was merged into SciPy's `main` 
 
 ## Making cleaner public namespaces
 
-#### What's the issue?
+### What's the issue?
 
 _"A basic API design principle is: a public object should only be available from one namespace. Having any function in two or more places is just extra technical debt, and with things like dispatching on an API or another library implementing a mirror API, the cost goes up."_
 
@@ -49,7 +49,7 @@ True
 The [API reference docs](http://scipy.github.io/devdocs/reference/index.html#api-definition) of SciPy define the public API. However, SciPy still had some submodules that were _accidentally_ somewhat public by missing an underscore at the start of their name.
 I worked on [cleaning the pubic namespaces](https://github.com/scipy/scipy/issues/14360) for about a couple of months by carefully adding underscores to the `.py` files that were not meant to be public and added depecrated warnings if anyone tries to access them.
 
-#### The solution:
+### The solution:
 
 ```pycon
 >>> from scipy import ndimage
@@ -76,7 +76,7 @@ At the same time, in order to show a working prototype, I also added `uarray` ba
 
 The pull requests contain links to Colab notebooks which show these features in action.
 
-#### What does usage of such a backend look like?
+### What does usage of such a backend look like?
 
 ```py
 import scipy
