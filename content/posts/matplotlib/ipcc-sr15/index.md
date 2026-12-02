@@ -12,12 +12,11 @@ thumbnail: IPCC-SR15-cover.jpg
 
 ## Background
 
-<figure style="float: right; ">
-  <a href="https://www.ipcc.ch/sr15">
-  <img src="IPCC-SR15-cover.jpg" style="width: 180px; "/>
-  <figcaption style="text-align: center; color: grey; font-size: small">
-  Cover of the IPCC SR15</figcaption></a>
-</figure>
+:::{figure} IPCC-SR15-cover.jpg
+:width: 180px
+
+[Cover of the IPCC SR15](https://www.ipcc.ch/sr15)
+:::
 
 The IPCC's _Special Report on Global Warming of 1.5°C_ (SR15), published in October 2018,
 presented the latest research on anthropogenic climate change.
@@ -58,22 +57,20 @@ and enable reuse for subsequent research.
 The notebooks are available in [rendered format](https://data.ene.iiasa.ac.at/sr15_scenario_analysis)
 and on [GitHub](https://github.com/iiasa/ipcc_sr15_scenario_analysis).
 
-<figure style="width: 600px ">
-  <img src="sr15-fig2.4.png" style="width: 600px; "/>
-  <figcaption style="text-align: center; color: grey; font-size: small">
-  Figure 2.4 of the IPCC SR15, showing the range of assumptions of socioeconomic drivers<br />
-  across the IAMC 1.5°C Scenario Ensemble<br />
-  Drawn with Matplotlib, source code available <a href="https://data.ene.iiasa.ac.at/sr15_scenario_analysis/assessment/sr15_2.3.1_range_of_assumptions.html">here</a>
-  </figcaption>
-</figure>
+:::{figure} sr15-fig2.4.png
+:width: 600px
 
-<figure style="width: 600px ">
-  <img src="sr15-fig2.15.png" style="width: 600px; "/>
-  <figcaption style="text-align: center; color: grey; font-size: small">
-  Figure 2.15 of the IPCC SR15, showing the primary energy development in illustrative pathways<br />
-  Drawn with Matplotlib, source code available <a href="https://data.ene.iiasa.ac.at/sr15_scenario_analysis/assessment/sr15_2.4.2.1_primary_energy_marker-scenarios.html">here</a>
-  </figcaption>
-</figure>
+Figure 2.4 of the IPCC SR15, showing the range of assumptions of socioeconomic drivers
+across the IAMC 1.5°C Scenario Ensemble.
+Drawn with Matplotlib, source code available [here](https://data.ene.iiasa.ac.at/sr15_scenario_analysis/assessment/sr15_2.3.1_range_of_assumptions.html)
+:::
+
+:::{figure} sr15-fig2.15.png
+:width: 600px
+
+Figure 2.15 of the IPCC SR15, showing the primary energy development in illustrative pathways.
+Drawn with Matplotlib, source code available [here](https://data.ene.iiasa.ac.at/sr15_scenario_analysis/assessment/sr15_2.4.2.1_primary_energy_marker-scenarios.html)
+:::
 
 ## A package for scenario analysis & visualization
 
