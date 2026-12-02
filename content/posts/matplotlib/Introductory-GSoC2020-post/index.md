@@ -9,6 +9,7 @@ thumbnail: GSoC.png
 ---
 
 ```{image} GSoC.png
+:alt: Google Summer of Code banner
 :width: 320px
 :align: left
 ```

@@ -9,6 +9,7 @@ thumbnail: AitikGupta_GSoC.png
 ---
 
 ```{image} AitikGupta_GSoC.png
+:alt: Google Summer of Code logo above the Matplotlib and NumFOCUS logos
 :width: 320px
 :align: left
 ```
@@ -46,7 +47,7 @@ At this point when I look back at those fumbled PRs, I feel like they were impor
 
 **Fun Fact: Because of one of these initial contributions, I got a shiny little badge [[Mars 2020 Helicopter Contributor](https://github.com/readme/nasa-ingenuity-helicopter)] on GitHub!**
 
-<img src="https://github.githubassets.com/images/modules/profile/badge--mars-64.png" style="width: 25%">
+<img src="https://github.githubassets.com/images/modules/profile/badge--mars-64.png" alt="GitHub badge showing a helicopter above the surface of Mars" style="width: 25%">
 
 ## Getting started with Matplotlib
 

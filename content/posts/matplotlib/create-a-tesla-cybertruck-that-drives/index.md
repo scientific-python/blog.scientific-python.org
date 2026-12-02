@@ -23,7 +23,7 @@ My name is [Ted Petrou][0], founder of [Dunder Data][1], and in this tutorial yo
 
 Before going into detail, let's jump to the results. Here is the completed recreation of the Tesla Cybertruck that drives off the screen.
 
-![](tesla_animate.mp4)
+![Animation of a Tesla Cybertruck driving across the figure](tesla_animate.mp4)
 
 ## Tutorial
 
@@ -409,7 +409,7 @@ Finally, we can save the animation as an mp4 file (you must have ffmpeg installe
 animation.save("tesla_animate.mp4", fps=30, bitrate=3000)
 ```
 
-![](tesla_animate.mp4)
+![Animation of a Tesla Cybertruck driving across the figure](tesla_animate.mp4)
 
 ## Continue Animating
 

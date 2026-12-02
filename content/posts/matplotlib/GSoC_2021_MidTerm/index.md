@@ -9,6 +9,7 @@ thumbnail: AitikGupta_GSoC.png
 ---
 
 ```{image} AitikGupta_GSoC.png
+:alt: Google Summer of Code logo above the Matplotlib and NumFOCUS logos
 :width: 320px
 :align: left
 ```

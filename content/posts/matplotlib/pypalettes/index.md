@@ -118,7 +118,7 @@ plt.show()
 
 <center>
 
-![](map.png)
+![World map with countries shaded in browns and greys from a PyPalettes palette.](map.png)
 
 </center>
 

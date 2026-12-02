@@ -82,4 +82,4 @@ The package is a wrapper for [pandas](https://pandas.pydata.org) and Matplotlib
 geared for several data formats commonly used in energy modelling.
 [Read the docs!](https://pyam-iamc.readthedocs.io)
 
-<a href="https://pyam-iamc.readthedocs.io"><img src="pyam-header.png"></a>
+<a href="https://pyam-iamc.readthedocs.io"><img src="pyam-header.png" alt="pyam: analysis and visualization of integrated assessment scenarios"></a>

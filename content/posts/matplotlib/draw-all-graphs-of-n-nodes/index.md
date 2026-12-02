@@ -9,6 +9,7 @@ thumbnail: thumbnail.png
 ---
 
 ```{image} thumbnail.png
+:alt: A grid of many small drawings of graphs, each with a different arrangement of nodes and edges
 :width: 320px
 :align: left
 ```

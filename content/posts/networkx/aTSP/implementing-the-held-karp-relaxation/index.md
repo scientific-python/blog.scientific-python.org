@@ -174,7 +174,7 @@ This was very enlightening.
 The 1-arborescences of weight 212 were the ones that my branch and bound method was using in the second iteration, but not the true minimum ones.
 Graphically, those six 1-arborescences look like this:
 
-<center><img src="true-minimum-arborescences.png" alt-"The true set of minimum arborescenes in the example graph"/></center>
+<center><img src="true-minimum-arborescences.png" alt="The true set of minimum arborescenes in the example graph"/></center>
 
 And suddenly that mapping between the 1-trees and 1-arborescences is back!
 But why can minimum 1-arborescences come from non-minimum spanning arborescences?

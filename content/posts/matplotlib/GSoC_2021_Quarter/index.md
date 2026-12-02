@@ -9,6 +9,7 @@ thumbnail: AitikGupta_GSoC.png
 ---
 
 ```{image} AitikGupta_GSoC.png
+:alt: Four-panel meme of a man dancing. The panels are captioned FreeType 2, font, uhh, and FT2Font.
 :width: 320px
 :align: left
 ```
