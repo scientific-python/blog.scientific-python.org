@@ -65,7 +65,9 @@ The following papers are where all of these algorithms originate form and they w
 
 [5] V. G. Kulkarni, _Generating random combinatorial objects_, Journal of algorithms, 11 (1990), p. 185–207.
 
-## [`SpanningTreeIterator`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.tree.mst.SpanningTreeIterator.html)
+## `SpanningTreeIterator`
+
+[Documentation of `SpanningTreeIterator`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.tree.mst.SpanningTreeIterator.html)
 
 The `SpanningTreeIterator` was the first contribution I completed as part of my GSoC project.
 This class takes a graph and returns every spanning tree in it in order of increasing cost, which makes it a direct implementation of [4].
@@ -108,7 +110,9 @@ I have not changed the commit messages here, so that you may be assumed by my tr
 
 [Implement suggestions from boothby](https://github.com/mjschwenne/networkx/commit/aef90dfcbb8b8424c6ed887311b4825559d0a398)
 
-## [`ArborescenceIterator`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.tree.branchings.ArborescenceIterator.html)
+## `ArborescenceIterator`
+
+[Documentation of `ArborescenceIterator`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.tree.branchings.ArborescenceIterator.html)
 
 The `ArborescenceIterator` is a modified version of the algorithm discussed in [4] so that it iterates over the spanning arborescences.
 
@@ -354,7 +358,9 @@ Unfortunately, the test would still fail 1% of the time until I added the `@py_r
 
 [Review suggestions from dshult](https://github.com/mjschwenne/networkx/commit/5f97de07821e49cc9ba4f9996ec6d1495eb268b7) - _Implemented code review suggestions from one of my mentors_
 
-## [`asadpour_atsp`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.approximation.traveling_salesman.asadpour_atsp.html)
+## `asadpour_atsp`
+
+[Documentation of `asadpour_atsp`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.approximation.traveling_salesman.asadpour_atsp.html)
 
 This function was the last piece of the puzzle, connecting all of the others together and producing the final result!
 

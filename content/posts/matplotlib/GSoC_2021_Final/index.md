@@ -185,4 +185,4 @@ Farewell, reader! :')
   Consider contributing to Matplotlib (Open Source in general) ❤️
 </p>
 
-#### NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-final/).
+**NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-final/).**

@@ -158,4 +158,4 @@ Things work just fine for the Agg backend, but to generate a PDF/PS/SVG with mul
     </figure>
 </p>
 
-#### NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-quarter/).
+**NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-quarter/).**

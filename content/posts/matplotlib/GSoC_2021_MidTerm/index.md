@@ -98,4 +98,4 @@ This is still an ongoing problem that we need to tackle over the coming weeks, h
 
 Again, thanks a ton for spending time reading these blogs. :D
 
-### NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-mid/).
+**NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-mid/).**
