@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs';
+import { relative } from 'node:path';
 
 // keep in step with tools/listing_pages.py
 function tagSlug(tag) {
@@ -40,11 +41,31 @@ export function joined(nodes, separator) {
   return nodes.flatMap((node, i) => (i ? [{ type: 'text', value: separator }, node] : [node]));
 }
 
+export function postPath(vfile) {
+  const source = relative(process.cwd(), vfile.path).split('\\').join('/');
+  return source.match(/^(posts\/.+)\/index\.md$/)?.[1];
+}
+
 function frontmatterText(path) {
   return readFileSync(path, 'utf-8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
 }
 
 const unquote = (value) => value.trim().replace(/^(["'])(.*)\1$/, '$2');
+
+// transforms get no frontmatter, so read simple YAML lists by hand
+export function frontmatterList(path, key) {
+  const text = frontmatterText(path);
+  const inline = text.match(new RegExp(`^${key}:\\s*\\[([^\\]]*)\\]`, 'm'));
+  if (inline) return inline[1].split(',').map(unquote).filter(Boolean);
+  const block = text.match(new RegExp(`^${key}:[ \\t]*\\r?\\n((?:[ \\t]*-[ \\t]+.*\\r?\\n?)+)`, 'm'));
+  if (block) {
+    return block[1]
+      .split('\n')
+      .map((line) => unquote(line.replace(/^[ \t]*-[ \t]+/, '')))
+      .filter(Boolean);
+  }
+  return [];
+}
 
 export function authorPages() {
   const pages = new Map();
