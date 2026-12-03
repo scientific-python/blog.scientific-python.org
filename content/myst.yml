@@ -8,9 +8,9 @@ project:
   title: Scientific Python Blog
   description: Posts from the Scientific Python community
   plugins:
-    # Provides the `listing` directive that renders the post list on the front page.
-    # Lists are combined across `extends`, so this adds to the theme's plugins.
     - https://github.com/myst-contrib/myst-listing/releases/download/v0.1.17/plugin.mjs
+    # must come after myst-listing
+    - post-list.mjs
   error_rules:
     # author name is a handle
     - rule: valid-page-frontmatter
