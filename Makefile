@@ -1,6 +1,8 @@
 .PHONY: help prepare teams teams-clean html serve myst-html myst-serve clean
 .DEFAULT_GOAL := help
 
+PYTHON ?= python3
+
 # Add help text after each target name starting with '\#\#'
 help:   ## show this help
 	@echo -e "Help for this makefile\n"
@@ -14,18 +16,18 @@ prepare:
 
 TEAMS_DIR = content/about
 TEAMS = blog-editor-in-chief blog-editors blog-reviewers
-TEAMS_QUERY = python themes/scientific-python-hugo-theme/tools/team_query.py
+TEAMS_QUERY = $(PYTHON) content/tools/team_query.py
 
-$(TEAMS_DIR)/%.toml:
-	$(TEAMS_QUERY) --org scientific-python --team "$*"  >  $(TEAMS_DIR)/$*.toml
+$(TEAMS_DIR)/%.json:
+	$(TEAMS_QUERY) --org scientific-python --team "$*" --output $(TEAMS_DIR)/$*.json
 
 teams-clean:
 	for team in $(TEAMS); do \
-	  rm -f $(TEAMS_DIR)/$${team}.toml ;\
+	  rm -f $(TEAMS_DIR)/$${team}.json ;\
 	done
 
 teams: ## generates team gallery pages
-teams: | teams-clean $(patsubst %,$(TEAMS_DIR)/%.toml,$(TEAMS))
+teams: | teams-clean $(patsubst %,$(TEAMS_DIR)/%.json,$(TEAMS))
 
 html: ## Build site in `./public`
 html: prepare
