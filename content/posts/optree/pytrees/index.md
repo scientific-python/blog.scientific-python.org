@@ -2,7 +2,7 @@
 title: "Pytrees for Scientific Python"
 date: 2025-07-08
 description: "
-Introducing PyTrees for Scientific Python. We discuss what PyTrees are, how they're useful in the realm of scientific Python, and how to work _efficiently_ with them.
+Introducing PyTrees for Scientific Python. We discuss what PyTrees are, how they're useful in the realm of scientific Python, and how to work efficiently with them.
 "
 tags: ["pytrees", "functional-programming", "tree-like-data-manipulation"]
 authors:
