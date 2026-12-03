@@ -24,3 +24,5 @@ Learn how you can help the community grow and become a member of the team.
 :display: posts
 :limit: 8
 ```
+
+[Browse all posts](posts.md)
