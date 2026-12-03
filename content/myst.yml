@@ -8,6 +8,8 @@ project:
   title: Scientific Python Blog
   description: Posts from the Scientific Python community
   plugins:
+    - type: executable
+      path: tools/listing_pages.py
     - https://github.com/myst-contrib/myst-listing/releases/download/v0.1.17/plugin.mjs
     # must come after myst-listing
     - post-list.mjs
@@ -42,6 +44,12 @@ project:
     - pattern: posts/**/index.md
       hidden: true
       searchable: true
+    # written by tools/listing_pages.py
+    - file: authors.md
+      children:
+        - pattern: authors/*.md
+    - pattern: tags/*.md
+      hidden: true
 
 site:
   title: Scientific Python Blog

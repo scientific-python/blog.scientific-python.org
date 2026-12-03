@@ -45,4 +45,4 @@ myst-serve:
 
 clean: ## Remove built files
 clean:
-	rm -rf public content/_build
+	rm -rf public content/_build content/tags content/authors

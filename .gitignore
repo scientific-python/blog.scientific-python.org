@@ -6,6 +6,10 @@ public/
 # MyST build outputs
 _build/
 
+# Written by content/tools/listing_pages.py
+content/tags/
+content/authors/
+
 .idea
 .vscode
 .DS_Store
