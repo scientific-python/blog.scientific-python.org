@@ -82,15 +82,12 @@ project:
         - pattern: authors/*.md
     - pattern: tags/*.md
       hidden: true
-    # still in Hugo form
-    - file: about/submit.md
-      hidden: true
-    - file: about/review.md
-      hidden: true
-    - file: about/governance.md
-      hidden: true
-    - file: about/roadmap.md
-      hidden: true
+    - file: about/index.md
+      children:
+        - file: about/submit.md
+        - file: about/review.md
+        - file: about/governance.md
+        - file: about/roadmap.md
 
 site:
   title: Scientific Python Blog

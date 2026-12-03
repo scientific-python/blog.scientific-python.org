@@ -22,16 +22,25 @@ Community members must adhere to our
 ## People
 
 For more information, see our
-[governance and decision making process](/about/governance).
+[governance and decision making process](governance.md).
 
 ### Blog Reviewers
 
-{{< grid file="blog-reviewers.toml" columns="2 3 4 5" />}}
+:::{team-grid}
+:file: blog-reviewers.json
+:columns: 2 3 4 5
+:::
 
 ### Blog Editors
 
-{{< grid file="blog-editors.toml" columns="2 3 4 5" />}}
+:::{team-grid}
+:file: blog-editors.json
+:columns: 2 3 4 5
+:::
 
 ### Blog Editor-in-Chief
 
-{{< grid file="blog-editor-in-chief.toml" columns="2 3 4 5" />}}
+:::{team-grid}
+:file: blog-editor-in-chief.json
+:columns: 2 3 4 5
+:::

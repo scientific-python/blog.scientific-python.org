@@ -2,6 +2,8 @@
 title: "Submitting a Post"
 ---
 
+(scope)=
+
 ## Scope
 
 We publish quality blog posts covering packages part of the Scientific Python
