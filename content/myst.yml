@@ -1,7 +1,9 @@
 version: 1
-# Inherit shared Scientific Python theme (template, footer, plugins, CSS).
-# Vendored from scientific-python/scientific-python-myst-theme via copier.
-extends: config/scientific-python.yml
+extends:
+  # Inherit shared Scientific Python theme (template, footer, plugins, CSS).
+  # Vendored from scientific-python/scientific-python-myst-theme via copier.
+  - config/scientific-python.yml
+  - config/redirects.yml
 
 project:
   id: 70761770-224c-4fc5-a608-521d3bbbf77c # fixed UUID; MyST regenerates on each build without this, breaking caching
