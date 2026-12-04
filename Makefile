@@ -39,7 +39,7 @@ serve: prepare
 
 myst-html: ## Build MyST site in `./content/_build/html`
 myst-html:
-	(cd content && myst build --html)
+	(cd content && myst build --html && $(PYTHON) tools/atom_feed.py)
 
 myst-serve: ## Serve MyST site, typically on http://localhost:3000
 myst-serve:

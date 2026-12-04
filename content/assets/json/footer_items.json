@@ -14,6 +14,7 @@
     "mastodon": "https://fosstodon.org/@scientific_python",
     "bluesky": "https://bsky.app/profile/scientific-python.org",
     "discourse": "https://discuss.scientific-python.org/",
-    "discord": "https://discord.com/invite/vur45CbwMz"
+    "discord": "https://discord.com/invite/vur45CbwMz",
+    "rss-feed": "/atom.xml"
   }
 }
