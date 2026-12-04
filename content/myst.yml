@@ -107,5 +107,7 @@ site:
     logo: assets/images/logo.svg
     logo_text: Scientific Python Blog
     favicon: assets/images/favicon.ico
+    # TODO: needs the Plausible script URL of this site, see https://mystmd.org/guide/analytics
+    # analytics_plausible: https://views.scientific-python.org/js/pa-XXXXX.js
     # template, folders, hide_*, and style inherited from
     # config/scientific-python.yml (style: assets/css/scientific-python.css).
