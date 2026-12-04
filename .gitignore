@@ -1,7 +1,4 @@
-.hugo*
 *~
-resources/
-public/
 
 # MyST build outputs
 _build/
