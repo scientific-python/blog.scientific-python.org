@@ -16,6 +16,7 @@ project:
     # must come after myst-listing
     - post-list.mjs
     - post-tags.mjs
+    - post-comments.mjs
   error_rules:
     # author name is a handle
     - rule: valid-page-frontmatter
