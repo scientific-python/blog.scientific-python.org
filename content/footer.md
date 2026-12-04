@@ -14,7 +14,9 @@
 <!-- logo -->
 
 :::::{grid-item}
+% TODO: open issue in scientific-python/scientific-python-myst-theme
 :::{image} assets/images/logo.svg
+:alt: Scientific Python logo
 :width: 60px
 :class: footer-logo
 :::

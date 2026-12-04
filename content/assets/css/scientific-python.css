@@ -224,3 +224,9 @@ h4 {
     contain: inline-size;
   }
 }
+
+/* Blog-specific: theme colour fails WCAG contrast in dark mode */
+/* TODO: open issue in jupyter-book/myst-theme */
+.dark .hljs-doctag {
+  color: #57a64a;
+}
