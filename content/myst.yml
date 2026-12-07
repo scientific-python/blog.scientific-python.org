@@ -1,0 +1,46 @@
+version: 1
+# Inherit shared Scientific Python theme (template, footer, plugins, CSS).
+# Vendored from scientific-python/scientific-python-myst-theme via copier.
+extends: config/scientific-python.yml
+
+project:
+  id: 70761770-224c-4fc5-a608-521d3bbbf77c # fixed UUID; MyST regenerates on each build without this, breaking caching
+  title: Scientific Python Blog
+  description: Posts from the Scientific Python community
+  plugins:
+    # Provides the `listing` directive that renders the post list on the front page.
+    # Lists are combined across `extends`, so this adds to the theme's plugins.
+    - https://github.com/myst-contrib/myst-listing/releases/download/v0.1.17/plugin.mjs
+  toc:
+    - file: index.md
+    # Everything below is built so that the front page can link to it, but is
+    # kept out of the navigation. These pages are still in their Hugo form.
+    - file: about/submit.md
+      hidden: true
+    - file: about/review.md
+      hidden: true
+    - file: about/governance.md
+      hidden: true
+    - file: about/roadmap.md
+      hidden: true
+    - pattern: posts/**/index.md
+      hidden: true
+      searchable: true
+
+site:
+  title: Scientific Python Blog
+  nav:
+    - title: Home
+      url: https://scientific-python.org/
+    - title: Blog
+      url: https://blog.scientific-python.org/
+    - title: Learn
+      url: https://learn.scientific-python.org/
+    - title: Tools
+      url: https://tools.scientific-python.org
+  options:
+    logo: assets/images/logo.svg
+    logo_text: Scientific Python Blog
+    favicon: assets/images/favicon.ico
+    # template, folders, hide_*, and style inherited from
+    # config/scientific-python.yml (style: assets/css/scientific-python.css).

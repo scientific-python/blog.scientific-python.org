@@ -1,0 +1,226 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  min-height: 0;
+  flex: 1 0 auto;
+}
+
+.article.content {
+  /* Override 100vh from myst-theme:styles/typography.css so content div
+   * doesn't grow <main> to push the footer offscreen.
+   */
+  min-height: 0;
+
+  @media (min-width: 1024px) {
+    grid-template-columns:
+      /* bracketed names are vertical-line landmarks defined by JupyterBook's Myst theme
+         (https://github.com/jupyter-book/myst-theme/blob/main/styles/grid-system.css)
+         which we inherit / extend.
+       */
+      [screen-start]
+      calc(max(2rem, 50% - 720px) + 1.25rem)
+      /* ↑↑↑ left edge: same as right edge; extra 1.25 aligns content w/ navbar logo. */
+      [screen-inset-start page-start page-inset-start body-outset-start body-start body-inset-start middle-start gutter-left-start gutter-left-end gutter-right-start]
+      1fr
+      [gutter-right-end middle-end body-inset-end body-end body-outset-end]
+      20.5rem
+      /* ↑↑↑ page TOC aligns near the navbar search box's left edge. */
+      [page-inset-end page-end screen-inset-end]
+      max(2rem, 50% - 720px)
+      /* ↑↑↑ right edge: min 2rem padding, limit content to 1440 px */
+      [screen-end];
+  }
+}
+
+.footer {
+  /* Make footer "sticky" to page bottom (also the above flex rules), per
+   * the flexbox strategy described here:
+   *    https://css-tricks.com/couple-takes-sticky-footer/#aa-there-is-flexbox
+   * and here:
+   *    https://philipwalton.github.io/solved-by-flexbox/demos/sticky-footer/
+   * This solution does not require hardcoding a fixed footer height in the
+   * style rules.
+   */
+  flex-shrink: 0;
+  background: #013243;
+  color: white;
+  padding-left: 2rem;
+  padding-right: 2rem;
+
+  /* Outer content grid */
+  & .outer-grid {
+    /* logo, project description, link columns, social icons;
+     * all but the description are "auto" for better whitespace distribution */
+    grid-template-columns: auto 1fr auto auto;
+    column-gap: 4rem;
+    align-items: center;
+    margin: 0rem 4rem;
+
+    & li {
+      list-style: none;
+    }
+  }
+
+  /* Tighten spacing on mid-size screens to give the columns more room */
+  @media (max-width: 1279px) {
+    & .outer-grid {
+      column-gap: 3rem;
+      margin: 0rem 1rem;
+    }
+  }
+
+  /* Stack everything vertically below the theme's large breakpoint */
+  @media (max-width: 1023px) {
+    & .outer-grid {
+      grid-template-columns: 1fr;
+      justify-self: start;
+      text-align: left;
+      & .copyright {
+        text-align: center;
+      }
+      margin: 0;
+    }
+
+    /* One centered, wrapping row of icons instead of a 2-column grid */
+    & .footer-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  /* Heading colours */
+  & a,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: white;
+  }
+
+  & h1 {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+  & .footer-links {
+    column-gap: 1.5rem;
+    display: grid;
+    line-height: normal;
+
+    /* above 1024px the footer components are no longer stacked, so use 2 cols unless
+     * there are lots of links.
+     * `max-content` hugs the link text, so columns get variable width / no dead space
+     * (handles case where longest link in one col is much longer than in other cols).
+     */
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(2, max-content);
+      &:has(> :nth-child(7)) {
+        grid-template-columns: repeat(3, max-content);
+      }
+    }
+    /* Below 1024px footer components are stacked, so use a variable number of cols. */
+    grid-template-columns: repeat(4, max-content);
+    justify-content: center;
+    @media (max-width: 767px) {
+      grid-template-columns: repeat(3, max-content);
+    }
+    @media (max-width: 639px) {
+      grid-template-columns: repeat(2, max-content);
+    }
+    @media (max-width: 479px) {
+      grid-template-columns: none;
+    }
+
+    & a {
+      color: white;
+      text-decoration-color: white;
+      display: inline-block;
+      white-space: nowrap;
+
+      /* MyST renders external links as
+       * <a class="whitespace-nowrap"><span class="link-text whitespace-normal">.
+       * Override the span so multi-word labels stay on one line. */
+      & .link-text {
+        white-space: nowrap;
+      }
+    }
+  }
+
+  & .footer-icons {
+    column-gap: 3rem;
+    row-gap: 1rem;
+
+    /* One row, or two rows if there are 5+ icons, with as many columns as
+     * the icons need (adapts to the number of icons, and keeps them from
+     * overflowing their column) */
+    @media (min-width: 1024px) {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+
+      &:has(> :nth-child(5)) {
+        grid-template-rows: repeat(2, auto);
+      }
+    }
+
+    & img {
+      filter: invert(100%);
+      margin-bottom: 0.1rem;
+      margin-top: 0.1rem;
+      min-width: 1.75rem;
+      width: 1.75rem;
+    }
+  }
+}
+
+.footer-logo {
+  min-width: 60px;
+}
+
+/* Hide download button */
+.myst-fm-downloads-button {
+  display: none;
+}
+
+/* Set site title bold */
+.myst-home-link {
+  font-weight: bold;
+}
+
+/* Unsure where this CSS came from, but keeping it for now */
+/* --- Make layout feel less "book-ish" and closer to a website --- */
+.bd-main .bd-content .bd-article-container {
+  max-width: 900px; /* keep readable, less wide than default "docs" feel */
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.01em;
+}
+
+/* Slightly tighten the top spacing so it feels more like a marketing/docs site */
+.bd-header {
+  box-shadow: none;
+}
+
+/* If the left sidebar feels too dominant, reduce its visual weight */
+.bd-sidebar-primary {
+  border-right: 0;
+}
+
+.copyright {
+  font-size: smaller;
+
+  /* Don't widen the socials column to fit the copyright text; wrap to the icons' width
+   * instead (only when not stacked, so it can stay on one line on narrow screens) */
+  @media (min-width: 1024px) {
+    contain: inline-size;
+  }
+}
