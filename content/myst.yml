@@ -1,7 +1,9 @@
 version: 1
-# Inherit shared Scientific Python theme (template, footer, plugins, CSS).
-# Vendored from scientific-python/scientific-python-myst-theme via copier.
-extends: config/scientific-python.yml
+extends:
+  # Inherit shared Scientific Python theme (template, footer, plugins, CSS).
+  # Vendored from scientific-python/scientific-python-myst-theme via copier.
+  - config/scientific-python.yml
+  - config/redirects.yml
 
 project:
   id: 70761770-224c-4fc5-a608-521d3bbbf77c # fixed UUID; MyST regenerates on each build without this, breaking caching
@@ -14,6 +16,7 @@ project:
     # must come after myst-listing
     - post-list.mjs
     - post-tags.mjs
+    - post-comments.mjs
   error_rules:
     # author name is a handle
     - rule: valid-page-frontmatter
@@ -104,5 +107,7 @@ site:
     logo: assets/images/logo.svg
     logo_text: Scientific Python Blog
     favicon: assets/images/favicon.ico
+    # TODO: needs the Plausible script URL of this site, see https://mystmd.org/guide/analytics
+    # analytics_plausible: https://views.scientific-python.org/js/pa-XXXXX.js
     # template, folders, hide_*, and style inherited from
     # config/scientific-python.yml (style: assets/css/scientific-python.css).

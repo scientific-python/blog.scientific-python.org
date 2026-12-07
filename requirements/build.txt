@@ -1,2 +1,4 @@
+beautifulsoup4==4.15.0
+feedgen==1.0.0
 mystmd==1.15.0
 pyyaml==6.0.3
