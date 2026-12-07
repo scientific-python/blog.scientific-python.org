@@ -1,25 +1,22 @@
 [build.environment]
   PYTHON_VERSION = "3.13"
-  HUGO_VERSION = "0.141.0"
-  DART_SASS_VERSION = "1.83.4"
-  DART_SASS_URL = "https://github.com/sass/dart-sass/releases/download/"
+  NODE_VERSION = "24"
 
 [build]
   base = "/"
-  publish = "public"
-  command = """\
-    export DART_SASS_TARBALL="dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" && \
-    curl -LJO ${DART_SASS_URL}/${DART_SASS_VERSION}/${DART_SASS_TARBALL} && \
-    tar -xf ${DART_SASS_TARBALL} && \
-    rm ${DART_SASS_TARBALL} && \
-    export PATH=/opt/build/repo/dart-sass:$PATH && \
-    make html \\
-    """
-  # https://answers.netlify.com/t/build-canceled-due-to-no-content-change-when-using-submodule/25445/2
-  ignore = "false"
+  publish = "content/_build/html"
+  command = "pip install -r requirements/build.txt && make html"
 
 [[plugins]]
   package = "netlify-plugin-checklinks"
 
   [plugins.inputs]
-  skipPatterns = ['https://fonts.gstatic.com', 'https://fonts.googleapis.com']
+  skipPatterns = [
+      'https://fonts.gstatic.com',
+      'https://fonts.googleapis.com',
+      "https://unpkg.com",
+      "https://cdn.jsdelivr.net",
+      '/build/',
+  ]
+  # false positives on links to headings on other pages
+  todoPatterns = ['fragment-redirect']

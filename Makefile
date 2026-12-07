@@ -1,4 +1,4 @@
-.PHONY: help prepare teams teams-clean html serve myst-html myst-serve clean
+.PHONY: help prepare teams teams-clean html serve clean
 .DEFAULT_GOAL := help
 
 PYTHON ?= python3
@@ -10,9 +10,8 @@ help:   ## show this help
 	@grep -h "##" $(MAKEFILE_LIST) | grep -v grep | sed -e 's/\(.*\):.*##\(.*\)/    \1: \2/'
 
 prepare:
-	git submodule update --init --recursive
 	pre-commit install || echo "Install 'pre-commit' in a Python environment with: 'pip install pre-commit'"
-	hugo version || echo "Install Hugo from: https://gohugo.io"
+	myst --version || echo "Install MyST with: 'pip install -r requirements/build.txt'"
 
 TEAMS_DIR = content/about
 TEAMS = blog-editor-in-chief blog-editors blog-reviewers
@@ -29,22 +28,14 @@ teams-clean:
 teams: ## generates team gallery pages
 teams: | teams-clean $(patsubst %,$(TEAMS_DIR)/%.json,$(TEAMS))
 
-html: ## Build site in `./public`
+html: ## Build site in `./content/_build/html`
 html: prepare
-	hugo
-
-serve: ## Serve site, typically on http://localhost:1313
-serve: prepare
-	@hugo --printI18nWarnings server
-
-myst-html: ## Build MyST site in `./content/_build/html`
-myst-html:
 	(cd content && myst build --html && $(PYTHON) tools/atom_feed.py)
 
-myst-serve: ## Serve MyST site, typically on http://localhost:3000
-myst-serve:
+serve: ## Serve site, typically on http://localhost:3000
+serve: prepare
 	(cd content && myst start)
 
 clean: ## Remove built files
 clean:
-	rm -rf public content/_build content/tags content/authors
+	rm -rf content/_build content/tags content/authors

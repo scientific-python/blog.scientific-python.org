@@ -1,7 +1,5 @@
-.hugo*
 *~
-resources/
-public/
+__pycache__/
 
 # MyST build outputs
 _build/

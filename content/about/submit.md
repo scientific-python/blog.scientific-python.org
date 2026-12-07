@@ -176,7 +176,7 @@ so use it to format your post. MyST adds
 To preview your new post, open a terminal and type:
 
 ```bash
-make myst-serve
+make serve
 ```
 
 Then open the browser and visit [http://localhost:3000](http://localhost:3000)
