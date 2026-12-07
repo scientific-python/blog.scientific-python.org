@@ -3,15 +3,10 @@ title: "PyPalettes: all the colors you'll ever need"
 description: "Matplotlib is the go-to library for data visualization in Python. While it offers quality built-in colormaps like viridis and inferno, the limited selection can make Matplotlib charts look similar. To address this, I developed pypalettes, a Python library with over 2,500 high-quality, pre-made color palettes, based on Paletteer. The library includes a web app for browsing and previewing all of them."
 date: 2025-04-01
 tags: ["matplotlib", "color", "colormap"]
-displayInList: true
-authors: ["Joseph Barbier", "Yan Holtz"]
-draft: false
-resources:
-  - name: featuredImage
-    src: "preview.png"
-    params:
-      description: "pypalettes library"
-      showOnTop: false
+authors:
+  - name: Joseph Barbier
+  - name: Yan Holtz
+thumbnail: preview.png
 summary: |
   [PyPalettes](https://github.com/JosephBARBIERDARNAL/pypalettes) is a new Python library designed to simplify the use of color palettes in Python charts.
 ---
@@ -123,7 +118,7 @@ plt.show()
 
 <center>
 
-![](map.png)
+![World map with countries shaded in browns and greys from a PyPalettes palette.](map.png)
 
 </center>
 

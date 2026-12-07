@@ -1,11 +1,10 @@
 ---
 title: "SciPy Internship: 2021-2022"
 date: 2022-06-04
-draft: false
 description: "Internship Experience"
-tags: ["SciPy", "internship", "meson-build", "uarray"]
-displayInList: true
-authors: ["Smit Lunagariya"]
+tags: ["scipy", "internship", "meson-build", "uarray"]
+authors:
+  - name: Smit Lunagariya
 ---
 
 I was [selected as an intern](https://mail.python.org/archives/list/scipy-dev@python.org/message/4S43BYHDQIPQENNJ6EMQY5QZDZK3ZT5I/) to work on SciPy build system. In this blog post, I will be describing my journey of this 10-months long internship at SciPy. I worked on a variety of topics starting from migrating the SciPy build system to [Meson](https://mesonbuild.com/index.html), cleaning up the public API namespaces and adding [Uarray](https://uarray.org/en/latest/) support to SciPy submodules.
@@ -37,7 +36,7 @@ Meson build support including all the above work was merged into SciPy's `main` 
 
 ## Making cleaner public namespaces
 
-#### What's the issue?
+### What's the issue?
 
 _"A basic API design principle is: a public object should only be available from one namespace. Having any function in two or more places is just extra technical debt, and with things like dispatching on an API or another library implementing a mirror API, the cost goes up."_
 
@@ -50,7 +49,7 @@ True
 The [API reference docs](http://scipy.github.io/devdocs/reference/index.html#api-definition) of SciPy define the public API. However, SciPy still had some submodules that were _accidentally_ somewhat public by missing an underscore at the start of their name.
 I worked on [cleaning the pubic namespaces](https://github.com/scipy/scipy/issues/14360) for about a couple of months by carefully adding underscores to the `.py` files that were not meant to be public and added depecrated warnings if anyone tries to access them.
 
-#### The solution:
+### The solution:
 
 ```pycon
 >>> from scipy import ndimage
@@ -77,7 +76,7 @@ At the same time, in order to show a working prototype, I also added `uarray` ba
 
 The pull requests contain links to Colab notebooks which show these features in action.
 
-#### What does usage of such a backend look like?
+### What does usage of such a backend look like?
 
 ```py
 import scipy

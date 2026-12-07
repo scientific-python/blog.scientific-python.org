@@ -1,21 +1,20 @@
 ---
 title: "Outreachy Part I: My experience as a first-time contributor in Open-Source"
 date: 2023-02-26T22:15:58-03:00
-draft: false
 description: "
 Some tips to help you during the contribution phase.
 "
 tags: ["outreachy", "networkx", "first-time-contributor"]
-displayInList: true
-authors: ["Paula Pérez Bianchi"]
-
-resources:
-- name: featuredImage
-  src: "outreachy.png"
-  params:
-    description: "Outreachy logo"
-    showOnTop: true
+authors:
+  - name: Paula Pérez Bianchi
+thumbnail: outreachy.png
 ---
+
+```{image} outreachy.png
+:alt: Outreachy logo
+:width: 320px
+:align: left
+```
 
 ## What's Outreachy?
 
@@ -42,4 +41,4 @@ If this is your first time contributing to an open-source project you may feel o
 
 I hope this information helps you to start your Open-Source journey! The NetworkX team is waiting for your great contributions!
 
-If you are interested in my experience during the internship you can find the second part of this blog [here](../internship).
+If you are interested in my experience during the internship you can find the second part of this blog [here](../internship/index.md).

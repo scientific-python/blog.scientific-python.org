@@ -1,22 +1,21 @@
 ---
 title: "A quick tour of QMC with SciPy"
 date: 2022-04-04
-draft: false
 tags: ["scipy", "tutorial", "random-numbers"]
 description: "
 Do you need to use random numbers? Use Quasi-Monte Carlo (QMC) methods instead.
 QMC, what is it? Why you should care? And how to use it?
 "
-displayInList: true
-authors: ["Pamphile Roy"]
-
-resources:
-  - name: featuredImage
-    src: "conv_mc_sobol.png"
-    params:
-      description: "Convergence of the integration error with MC and QMC."
-      showOnTop: true
+authors:
+  - name: Pamphile Roy
+thumbnail: conv_mc_sobol.png
 ---
+
+```{image} conv_mc_sobol.png
+:alt: Convergence of the integration error with MC and QMC.
+:width: 320px
+:align: left
+```
 
 At the end of this article, my goal is to convince you that: if you need to
 use random numbers, you _should_ consider using

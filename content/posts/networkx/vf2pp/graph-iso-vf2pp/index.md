@@ -1,17 +1,15 @@
 ---
 title: "The VF2++ algorithm"
 date: 2022-08-10
-draft: false
 description: "
 Implementing the VF2++ algorithm for the Graph Isomorphism.
 "
 tags: ["gsoc", "networkx", "vf2++"]
-displayInList: true
-authors: ["Konstantinos Petridis"]
-
+authors:
+  - name: Konstantinos Petridis
 ---
 
-The last and final post discussing the **VF2++ helpers** can be found [here](../iso-feasibility-candidates).
+The last and final post discussing the **VF2++ helpers** can be found [here](../ISO-feasibility-candidates/index.md).
 Now that we've figured out how to solve all the sub-problems that **VF2++** consists of, we are ready to combine our
 implemented functionalities to create the final solver for the **Graph Isomorphism** problem.
 
@@ -112,7 +110,7 @@ while stack:
 ## Performance
 
 This section is dedicated to the performance comparison between **VF2** and **VF2++**. The comparison was performed in
-**random graphs** without labels, for number of nodes anywhere between the range $\(100-2000\)$. The results are depicted
+**random graphs** without labels, for number of nodes anywhere between the range $(100-2000)$. The results are depicted
 in the two following diagrams.
 
 <center><img src="times.png" alt="vf2++ and vf2 times"/></center>
@@ -179,10 +177,19 @@ Immediately we have drastically reduced the number of checks performed and calls
 
 Let's demonstrate our **VF2++** solver on a real graph. We are going to use the graph from the Graph Isomorphism wikipedia.
 
-<p float="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Graph_isomorphism_a.svg" width="200" height="200">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Graph_isomorphism_b.svg" width="395" height="250">
-</p>
+::::{grid} 2
+
+:::{image} graph-isomorphism-a.svg
+:alt: The first graph from the Wikipedia article on graph isomorphism
+:height: 200px
+:::
+
+:::{image} graph-isomorphism-b.svg
+:alt: The second graph from the Wikipedia article on graph isomorphism
+:height: 250px
+:::
+
+::::
 
 Let's start by constructing the graphs from the image above. We'll call
 the graph on the left `G` and the graph on the left `H`:

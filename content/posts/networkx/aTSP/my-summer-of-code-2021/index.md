@@ -1,19 +1,19 @@
 ---
 title: "My Summer of Code 2021"
 date: 2021-08-16
-draft: false
 description: "Review of my entire summer implementing the Asadpour ATSP Algorithm"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 Welcome! This post is not going to be discussing technical implementation details or theortical work for my Google Summer of Code project, but rather serve as a summary and recap for the work that I did this summer.
 
@@ -65,7 +65,9 @@ The following papers are where all of these algorithms originate form and they w
 
 [5] V. G. Kulkarni, _Generating random combinatorial objects_, Journal of algorithms, 11 (1990), p. 185–207.
 
-## [`SpanningTreeIterator`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.tree.mst.SpanningTreeIterator.html)
+## `SpanningTreeIterator`
+
+[Documentation of `SpanningTreeIterator`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.tree.mst.SpanningTreeIterator.html)
 
 The `SpanningTreeIterator` was the first contribution I completed as part of my GSoC project.
 This class takes a graph and returns every spanning tree in it in order of increasing cost, which makes it a direct implementation of [4].
@@ -81,9 +83,9 @@ This class I'm sure will be useful to the other users of NetworkX and provided a
 
 **Blog Posts about `SpanningTreeIterator`**
 
-5 Jun 2021 - [Finding All Minimum Arborescences](../finding-all-minimum-arborescences)
+5 Jun 2021 - [Finding All Minimum Arborescences](../finding-all-minimum-arborescences/index.md)
 
-10 Jun 2021 - [Implementing The Iterators](../implementing-the-iterators)
+10 Jun 2021 - [Implementing The Iterators](../implementing-the-iterators/index.md)
 
 **Commits about `SpanningTreeIterator`**
 
@@ -108,7 +110,9 @@ I have not changed the commit messages here, so that you may be assumed by my tr
 
 [Implement suggestions from boothby](https://github.com/mjschwenne/networkx/commit/aef90dfcbb8b8424c6ed887311b4825559d0a398)
 
-## [`ArborescenceIterator`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.tree.branchings.ArborescenceIterator.html)
+## `ArborescenceIterator`
+
+[Documentation of `ArborescenceIterator`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.tree.branchings.ArborescenceIterator.html)
 
 The `ArborescenceIterator` is a modified version of the algorithm discussed in [4] so that it iterates over the spanning arborescences.
 
@@ -124,9 +128,9 @@ This was used as part of the branch and bound method, but is no longer a part of
 
 **Blog Posts about `ArborescenceIterator`**
 
-5 Jun 2021 - [Finding All Minimum Arborescences](../finding-all-minimum-arborescences)
+5 Jun 2021 - [Finding All Minimum Arborescences](../finding-all-minimum-arborescences/index.md)
 
-10 Jun 2021 - [Implementing The Iterators](../implementing-the-iterators)
+10 Jun 2021 - [Implementing The Iterators](../implementing-the-iterators/index.md)
 
 **Commits about `ArborescenceIterator`**
 
@@ -190,21 +194,21 @@ All of this is detailed in the (many) blog posts I wrote on this topic, which ar
 
 My first two posts were about the `scipy` solution and the ellipsoid algorithm.
 
-11 Apr 2021 - [Held Karp Relaxation](../held-karp-relaxation)
+11 Apr 2021 - [Held Karp Relaxation](../held-karp-relaxation/index.md)
 
-8 May 2021 - [Held Karp Separation Oracle](../held-karp-separation-oracle)
+8 May 2021 - [Held Karp Separation Oracle](../held-karp-separation-oracle/index.md)
 
 This next post discusses the merits of each algorithm presenting in the original Held and Karp paper [3].
 
-3 Jun 2021 - [A Closer Look At Held Karp](../a-closer-look-at-held-karp)
+3 Jun 2021 - [A Closer Look At Held Karp](../a-closer-look-at-held-karp/index.md)
 
 And finally, the last three Held Karp related posts are about the debugging of the algorithms I did implement.
 
-22 Jun 2021 - [Understanding The Ascent Method](../understanding-the-ascent-method)
+22 Jun 2021 - [Understanding The Ascent Method](../understanding-the-ascent-method/index.md)
 
-28 Jun 2021 - [Implementing The Held Karp Relaxation](../implementing-the-held-karp-relaxation)
+28 Jun 2021 - [Implementing The Held Karp Relaxation](../implementing-the-held-karp-relaxation/index.md)
 
-7 Jul 2021 - [Finalizing Held Karp](../finalizing-held-karp)
+7 Jul 2021 - [Finalizing Held Karp](../finalizing-held-karp/index.md)
 
 **Commits about the Held Karp relaxation**
 
@@ -266,7 +270,7 @@ Where $q_e(\gamma)$ is the probability that any given edge $e$ will be in a samp
 $\delta$ is also given as
 
 $$
-\delta = \frac{q\_e(\gamma)(1-(1+\epsilon/2)z\_e)}{(1-q\_e(\gamma))(1+\epsilon/2)z\_e}
+\delta = \frac{q_e(\gamma)(1-(1+\epsilon/2)z_e)}{(1-q_e(\gamma))(1+\epsilon/2)z_e}
 $$
 
 so the Asadpour paper did almost all of the heavy lifting for this function.
@@ -278,9 +282,9 @@ Multiplying my original value of $q_e(\gamma)$ by $\exp(\gamma_e)$ proved to be 
 
 **Blog posts about `spanning_tree_distribution`**
 
-13 Jul 2021 - [Entropy Distribution Setup](../entropy-distribution-setup)
+13 Jul 2021 - [Entropy Distribution Setup](../entropy-distribution-setup/index.md)
 
-20 Jul 2021 - [The Entropy Distribution](../entropy-distribution)
+20 Jul 2021 - [The Entropy Distribution](../entropy-distribution/index.md)
 
 **Commits about `spanning_tree_distribution`**
 
@@ -336,9 +340,9 @@ Unfortunately, the test would still fail 1% of the time until I added the `@py_r
 
 **Blog posts about `sample_spanning_tree`**
 
-21 Jul 2021 - [Preliminaries For Sampling A Spanning Tree](../preliminaries-for-sampling-a-spanning-tree)
+21 Jul 2021 - [Preliminaries For Sampling A Spanning Tree](../preliminaries-for-sampling-a-spanning-tree/index.md)
 
-28 Jul 2021 - [Sampling A Spanning Tree](../sampling-a-spanning-tree)
+28 Jul 2021 - [Sampling A Spanning Tree](../sampling-a-spanning-tree/index.md)
 
 **Commits about `sample_spanning_tree`**
 
@@ -354,7 +358,9 @@ Unfortunately, the test would still fail 1% of the time until I added the `@py_r
 
 [Review suggestions from dshult](https://github.com/mjschwenne/networkx/commit/5f97de07821e49cc9ba4f9996ec6d1495eb268b7) - _Implemented code review suggestions from one of my mentors_
 
-## [`asadpour_atsp`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.approximation.traveling_salesman.asadpour_atsp.html)
+## `asadpour_atsp`
+
+[Documentation of `asadpour_atsp`](https://networkx.org/documentation/networkx-2.7.1/reference/algorithms/generated/networkx.algorithms.approximation.traveling_salesman.asadpour_atsp.html)
 
 This function was the last piece of the puzzle, connecting all of the others together and producing the final result!
 
@@ -373,9 +379,9 @@ A brief overview of the whole algorithm is given below:
 
 **Blog posts about `asadpour_atsp`**
 
-29 Jul 2021 - [Looking At The Big Picture](../looking-at-the-big-picture)
+29 Jul 2021 - [Looking At The Big Picture](../looking-at-the-big-picture/index.md)
 
-10 Aug 2021 - [Completing The Asadpour Algorithm](../completing-the-asadpour-algorithm)
+10 Aug 2021 - [Completing The Asadpour Algorithm](../completing-the-asadpour-algorithm/index.md)
 
 **Commits about `asadpour_atsp`**
 

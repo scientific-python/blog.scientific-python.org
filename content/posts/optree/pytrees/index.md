@@ -1,13 +1,14 @@
 ---
 title: "Pytrees for Scientific Python"
 date: 2025-07-08
-draft: false
 description: "
 Introducing PyTrees for Scientific Python. We discuss what PyTrees are, how they're useful in the realm of scientific Python, and how to work _efficiently_ with them.
 "
-tags: ["PyTrees", "Functional Programming", "Tree-like data manipulation"]
-displayInList: true
-authors: ["Peter Fackeldey", "Mihai Maruseac", "Matthew Feickert"]
+tags: ["pytrees", "functional-programming", "tree-like-data-manipulation"]
+authors:
+  - name: Peter Fackeldey
+  - name: Mihai Maruseac
+  - name: Matthew Feickert
 summary: |
   This blog introduces PyTrees &mdash; nested Python data structures (such as lists, dicts, and tuples) with numerical leaf values &mdash; designed to simplify working with complex, hierarchically organized data.
   While such structures are often cumbersome to manipulate, PyTrees make them more manageable by allowing them to be flattened into a list of leaves along with a reusable structure blueprint in a _generic_ way.

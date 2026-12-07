@@ -1,19 +1,19 @@
 ---
 title: "Entropy Distribution Setup"
 date: 2021-07-13
-draft: false
 description: "Preliminaries for the entropy distribution over spanning trees"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 Finally moving on from the Held Karp relaxation, we arrive at the second step of the Asadpour asymmetric traveling salesman problem algorithm.
 Referencing the Algorithm 1 from the Asadpour paper, we are now _finally_ on step two.
@@ -28,18 +28,18 @@ Referencing the Algorithm 1 from the Asadpour paper, we are now _finally_ on ste
 >
 > **Output:** $O(\log n / \log \log n)$-approximation of the asymmetric traveling salesman problem instance described by $V$ and $c$.
 >
-> 1. Solve the Held-Karp LP relaxation of the ATSP instance to get an optimum extreme point solution $x^\*$.
->    Define $z^\*$ as in (5), making it a symmetrized and scaled down version of $x^\*$.
->    Vector $z^\*$ can be viewed as a point in the spanning tree polytope of the undirected graph on the support of $x^\*$ that one obtains after disregarding the directions of arcs (See Section 3.)
-> 2. Let $E$ be the support graph of $z^\*$ when the direction of the arcs are disregarded.
->    Find weights $\{\tilde{\gamma}\}\_{e \in E}$ such that the exponential distribution on the spanning trees, $\tilde{p}(T) \propto \exp(\sum\_{e \in T} \tilde{\gamma}\_e)$ (approximately) preserves the marginals imposed by $z^\*$, i.e. for any edge $e \in E$,
->    $$\sum\_{T \in \mathcal{T} : T \ni e} \tilde{p}(T) \leq (1 + \epsilon) z^\*\_e$$
+> 1. Solve the Held-Karp LP relaxation of the ATSP instance to get an optimum extreme point solution $x^*$.
+>    Define $z^*$ as in (5), making it a symmetrized and scaled down version of $x^*$.
+>    Vector $z^*$ can be viewed as a point in the spanning tree polytope of the undirected graph on the support of $x^*$ that one obtains after disregarding the directions of arcs (See Section 3.)
+> 2. Let $E$ be the support graph of $z^*$ when the direction of the arcs are disregarded.
+>    Find weights $\{\tilde{\gamma}\}_{e \in E}$ such that the exponential distribution on the spanning trees, $\tilde{p}(T) \propto \exp(\sum_{e \in T} \tilde{\gamma}_e)$ (approximately) preserves the marginals imposed by $z^*$, i.e. for any edge $e \in E$,
+>    $$\sum_{T \in \mathcal{T} : T \ni e} \tilde{p}(T) \leq (1 + \epsilon) z^*_e$$
 >    for a small enough value of $\epsilon$.
 >    (In this paper we show that $\epsilon = 0.2$ suffices for our purpose. See Section 7 and 8 for a description of how to compute such a distribution.)
-> 3. Sample $2\lceil \log n \rceil$ spanning trees $T_1, \dots, T\_{2\lceil \log n \rceil}$ from $\tilde{p}(.)$.
+> 3. Sample $2\lceil \log n \rceil$ spanning trees $T_1, \dots, T_{2\lceil \log n \rceil}$ from $\tilde{p}(.)$.
 >    For each of these trees, orient all its edges so as to minimize its cost with respect to our (asymmetric) cost function $c$.
->    Let $T^\*$ be the tree whose resulting cost is minimal among all of the sampled trees.
-> 4. Find a minimum cost integral circulation that contains the oriented tree $\vec{T}^\*$.
+>    Let $T^*$ be the tree whose resulting cost is minimal among all of the sampled trees.
+> 4. Find a minimum cost integral circulation that contains the oriented tree $\vec{T}^*$.
 >    Shortcut this circulation to a tour and output it. (See Section 4.)
 >
 > ---
@@ -61,17 +61,17 @@ Finding $\delta$ is very easy, the formula is given in the Asadpour paper
 (Although I did not realize this at the time that I wrote my GSoC proposal and re-derived the equation for delta. Fortunately my formula matches the one in the paper.)
 
 $$
-\delta = \ln \frac{q\_e(\gamma)(1 - (1 + \epsilon / 2)z\_e)}{(1 - q\_e(\gamma))(1 + \epsilon / 2) z\_e}
+\delta = \ln \frac{q_e(\gamma)(1 - (1 + \epsilon / 2)z_e)}{(1 - q_e(\gamma))(1 + \epsilon / 2) z_e}
 $$
 
 Notice that the formula for $\delta$ is reliant on $q_e(\gamma)$.
 The paper defines $q_e(\gamma)$ as
 
 $$
-q\_e(\gamma) = \frac{\sum\_{T \ni e} \exp(\gamma(T))}{\sum\_{T \in \mathcal{T}} \exp(\gamma(T))}
+q_e(\gamma) = \frac{\sum_{T \ni e} \exp(\gamma(T))}{\sum_{T \in \mathcal{T}} \exp(\gamma(T))}
 $$
 
-where $\gamma(T) = \sum\_{f \in T} \gamma_f$.
+where $\gamma(T) = \sum_{f \in T} \gamma_f$.
 
 The first thing that I noticed is that in the denominator the summation is over all spanning trees for in the graph, which for the complete graphs we will be working with is exponential so a `brute force' approach here is useless.
 Fortunately, Asadpour and team realized we can use Kirchhoff's matrix tree theorem to our advantage.
@@ -84,10 +84,10 @@ The details of using Kirchhoff's theorem are given in section 5.3.
 We will be using a weighted laplacian $L$ defined by
 
 $$
-L\_{i, j} = \left\\{
+L_{i, j} = \left\{
 \begin{array}{l l}
--\lambda\_e & e = (i, j) \in E \\\\\\
-\sum\_{e \in \delta(\{i\})} \lambda\_e & i = j \\\\\\
+-\lambda_e & e = (i, j) \in E \\
+\sum_{e \in \delta(\{i\})} \lambda_e & i = j \\
 0 & \text{otherwise}
 \end{array}
 \right.
@@ -98,7 +98,7 @@ where $\lambda_e = \exp(\gamma_e)$.
 Now, we know that applying Krichhoff's theorem to $L$ will return
 
 $$
-\sum\_{t \in \mathcal{T}} \prod\_{e \in T} \lambda\_e
+\sum_{t \in \mathcal{T}} \prod_{e \in T} \lambda_e
 $$
 
 but which part of $q_e(\gamma)$ is that?
@@ -107,39 +107,39 @@ If we apply $\lambda_e = \exp(\gamma_e)$, we find that
 
 $$
 \begin{array}{r c l}
-\sum\_{T \in \mathcal{T}} \prod\_{e \in T} \lambda\_e &=& \sum\_{T \in \mathcal{T}} \prod\_{e \in T} \exp(\gamma\_e) \\\\\\
-&& \sum\_{T \in \mathcal{T}} \exp\left(\sum\_{e \in T} \gamma\_e\right) \\\\\\
-&& \sum\_{T \in \mathcal{T}} \exp(\gamma(T)) \\\\\\
+\sum_{T \in \mathcal{T}} \prod_{e \in T} \lambda_e &=& \sum_{T \in \mathcal{T}} \prod_{e \in T} \exp(\gamma_e) \\
+&& \sum_{T \in \mathcal{T}} \exp\left(\sum_{e \in T} \gamma_e\right) \\
+&& \sum_{T \in \mathcal{T}} \exp(\gamma(T)) \\
 \end{array}
 $$
 
 So moving from the first row to the second row is a confusing step, but essentially we are exploiting the properties of exponents.
-Recall that $\exp(x) = e^x$, so could have written it as $\prod\_{e \in T} e^{\gamma_e}$ but this introduces ambiguity as we would have multiple meanings of $e$.
-Now, for all values of $e$, $e_1, e_2, \dots, e\_{n-1}$ in the spanning tree $T$ that product can be expanded as
+Recall that $\exp(x) = e^x$, so could have written it as $\prod_{e \in T} e^{\gamma_e}$ but this introduces ambiguity as we would have multiple meanings of $e$.
+Now, for all values of $e$, $e_1, e_2, \dots, e_{n-1}$ in the spanning tree $T$ that product can be expanded as
 
 $$
-\prod\_{e \in T} e^{\gamma\_e} = e^{\gamma\_{e\_1}} \times e^{\gamma\_{e\_2}} \times \dots \times e^{\gamma\_{e\_{n-1}}}
+\prod_{e \in T} e^{\gamma_e} = e^{\gamma_{e_1}} \times e^{\gamma_{e_2}} \times \dots \times e^{\gamma_{e_{n-1}}}
 $$
 
 Each exponential factor has the same base, so we can collapse that into
 
 $$
-e^{\gamma\_{e\_1} + \gamma\_{e\_2} + \dots + \gamma\_{e\_{n-1}}}
+e^{\gamma_{e_1} + \gamma_{e_2} + \dots + \gamma_{e_{n-1}}}
 $$
 
 which is also
 
 $$
-e^{\sum\_{e \in T} \gamma\_e}
+e^{\sum_{e \in T} \gamma_e}
 $$
 
-but we know that $\sum\_{e \in T} \gamma_e$ is $\gamma(T)$, so it becomes
+but we know that $\sum_{e \in T} \gamma_e$ is $\gamma(T)$, so it becomes
 
 $$
 e^{\gamma(T)} = \exp(\gamma(T))
 $$
 
-Once we put that back into the summation we arrive at the denominator in $q_e(\gamma)$, $\sum\_{T \in \mathcal{T}} \exp(\gamma(T))$.
+Once we put that back into the summation we arrive at the denominator in $q_e(\gamma)$, $\sum_{T \in \mathcal{T}} \exp(\gamma(T))$.
 
 Next, we need to find the numerator for $q_e(\gamma)$.
 Just as before, a `brute force' approach would be exponential in complexity, so we have to find a better way.
@@ -222,7 +222,7 @@ Once both functions are complete, I can sample a large number of spanning trees 
 An alternative test would be to use the marginals in the distribution and have to manually check that
 
 $$
-\sum\_{T \in \mathcal{T} : T \ni e} p(T) \leq (1 + \epsilon) z^\*\_e,\ \forall\ e \in E
+\sum_{T \in \mathcal{T} : T \ni e} p(T) \leq (1 + \epsilon) z^*_e,\ \forall\ e \in E
 $$
 
 where $p(T)$ is the experimental data from the sampled trees.

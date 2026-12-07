@@ -1,18 +1,18 @@
 ---
 title: "Pyplot vs Object Oriented Interface"
 date: 2020-05-27T20:21:30+05:30
-draft: false
 description: "This post describes the difference between the pyplot and object oriented interface to make plots."
 tags: ["matplotlib"]
-authors: ["Tejas Sanap"]
-displayInList: true
-resources:
-  - name: featuredImage
-    src: "figure/distance-and-velocity-different-axes-finished.png"
-    params:
-      description: "Finished graph"
-      showOnTop: true
+authors:
+  - name: Tejas Sanap
+thumbnail: figure/distance-and-velocity-different-axes-finished.png
 ---
+
+```{image} figure/distance-and-velocity-different-axes-finished.png
+:alt: Finished graph
+:width: 320px
+:align: left
+```
 
 ## Generating the data points
 

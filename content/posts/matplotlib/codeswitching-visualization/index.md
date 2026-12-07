@@ -3,15 +3,9 @@ title: "Visualizing Code-Switching with Step Charts"
 date: 2020-09-26T19:41:21-07:00
 description: "Learn how to easily create step charts through examining the multilingualism of pop group WayV"
 tags: ["tutorials", "graphs", "matplotlib"]
-authors: ["J (a.k.a. WayV Subs & Translations)"]
-displayInList: true
-draft: false
-
-resources:
-  - name: featuredImage
-    src: "Image1.png"
-    params:
-      showOnTop: false
+authors:
+  - name: J (a.k.a. WayV Subs & Translations)
+thumbnail: Image1.png
 ---
 
 ![Frequency of Code-Switching 200403 WayV Instagram Live, a step chart. The figure shows a plot of 'cumulative number of times of code-switching' against the 'duration of Instagram Live (in seconds)'. There are four members in the livestream: Yangyang (represented with a dark red line), Hendery (represented with a pink line), Ten (represented with a light blue line), Kun (represented with a dark blue line).](Image1.png)

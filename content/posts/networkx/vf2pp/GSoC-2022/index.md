@@ -1,22 +1,14 @@
 ---
 title: "GSoC 2022: NetworkX VF2++ Implementation"
 date: 2022-06-09
-draft: false
 description: "
 This is the first blog of my GSoC-2022 journey. It includes general information about me, and a superficial
 description of the project.
 "
 tags: ["gsoc", "networkx", "vf2++"]
-displayInList: true
-authors: ["Konstantinos Petridis"]
-
-resources:
-- name: featuredImage
-  src: "GSoC_networkx_logo.png"
-  params:
-  description: "Google Summer of Code Logo with NetworkX logo"
-  showOnTop: true
-
+authors:
+  - name: Konstantinos Petridis
+thumbnail: GSoC_networkx_logo.png
 ---
 
 ## Intro

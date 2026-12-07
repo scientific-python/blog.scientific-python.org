@@ -1,16 +1,15 @@
 ---
 title: "Outreachy Part II: Internship Guide "
 date: 2023-02-26T22:16:12-03:00
-draft: false
 description: "
 My experience during the Outreachy intership at NetworkX.
 "
 tags: ["outreachy", "networkx", "first-time-contributor"]
-displayInList: true
-authors: ["Paula Pérez Bianchi"]
+authors:
+  - name: Paula Pérez Bianchi
 ---
 
-This is the second part of a blog series where I talk about my experience during my Outreachy internship at NetworkX. If you haven’t read the first part you can find it [here](../contribution-phase).
+This is the second part of a blog series where I talk about my experience during my Outreachy internship at NetworkX. If you haven’t read the first part you can find it [here](../contribution-phase/index.md).
 
 As you advance through the contribution phase you may wonder how your internship is gonna be in case you get selected. Here is my experience as a **NetworkX** intern and some tips that could help you through the internship.
 

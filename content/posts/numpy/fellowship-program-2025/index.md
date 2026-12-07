@@ -1,15 +1,14 @@
 ---
 title: "NumPy's Second Developer in Residence: Joren Hammudoglu"
 date: 2025-01-01
-draft: false
 description: |
   Introducing NumPy's second developer in residence, Joren Hammudoglu.
 tags: ["numpy", "developer-in-residence"]
-displayInList: true
-authors: ["Ralf Gommers"]
+authors:
+  - name: Ralf Gommers
 ---
 
-The NumPy team is excited to announce the appointment of Joren Hammudoglu (@jorenham) as the second NumPy Developer in Residence. For the second time, the project is in a position to use its project funds to pay for a full year of maintainer time through the NumPy Fellowship Program.
+The NumPy team is excited to announce the appointment of Joren Hammudoglu ([@jorenham](https://github.com/jorenham)) as the second NumPy Developer in Residence. For the second time, the project is in a position to use its project funds to pay for a full year of maintainer time through the NumPy Fellowship Program.
 
 Joren has been the driving force behind the improvements in NumPy's support for static typing since he started contributing in mid-2024. He has authored a lot of the improvements — from the annotations themselves to CI support and working towards fundamental design improvements like ndarray shape typing — and helps guide and integrate the work of other NumPy contributors in this area, and engages with upstream projects like MyPy and Pyright and the typing standards/PEP process to help move static typing support for the ecosystem as a whole forward. He also contributes widely to static typing support in the ecosystem, as the author of `scipy-stubs`, `numtype` and more.
 

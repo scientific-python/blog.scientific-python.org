@@ -1,18 +1,18 @@
 ---
 title: "Create Ridgeplots in Matplotlib"
 date: 2020-02-15T09:50:16+01:00
-draft: false
 description: "This post details how to leverage gridspec to create ridgeplots in Matplotlib"
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Peter McKeever"]
-resources:
-  - name: featuredImage
-    src: "sample_output.png"
-    params:
-      description: "A sample ridge plot used as a feature image for this post"
-      showOnTop: true
+authors:
+  - name: Peter McKeever
+thumbnail: sample_output.png
 ---
+
+```{image} sample_output.png
+:alt: A sample ridge plot used as a feature image for this post
+:width: 320px
+:align: left
+```
 
 # Introduction
 
@@ -28,7 +28,9 @@ This post will outline how we can leverage [gridspec](https://matplotlib.org/3.1
   - [Complete Snippet](#snippet)
  -->
 
-### Packages <a id="packages"></a>
+(packages)=
+
+## Packages
 
 ```
 import pandas as pd
@@ -40,7 +42,9 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as grid_spec
 ```
 
-### Data <a id="data"></a>
+(data)=
+
+## Data
 
 I'll be using some mock data I created. You can grab the dataset from GitHub [here](https://github.com/petermckeever/mock-data/blob/master/datasets/mock-european-test-results.csv) if you want to play along. The data looks at aptitude test scores broken down by country, age, and sex.
 
@@ -57,7 +61,9 @@ data = pd.read_csv("mock-european-test-results.csv")
 | Germany        | 20  | male   | 0.25  |
 | ...            |     |        |       |
 
-### GridSpec <a id="gs1"></a>
+(gs1)=
+
+## GridSpec
 
 GridSpec is a Matplotlib module that allows us easy creation of subplots. We can control the number of subplots, the positions, the height, width, and spacing between each. As a basic example, let's create a quick template. The key parameters we'll be focusing on are `nrows`, `ncols`, and `width_ratios`.
 
@@ -91,9 +97,11 @@ plt.show()
 
 ![This is a chart with 3 subplot labeled ax, ax1, and ax2. It was created using GridSpec.](basic_template.png)
 
-I won't get into more detail about what everything does here. If you are interested in learning more about figures, axes, and gridspec, Akash Palrecha has [written a very nice guide here](../an-inquiry-into-matplotlib-figures/).
+I won't get into more detail about what everything does here. If you are interested in learning more about figures, axes, and gridspec, Akash Palrecha has [written a very nice guide here](../An-Inquiry-into-Matplotlib-Figures/index.md).
 
-### Kernel Density Estimation <a id="kde"></a>
+(kde)=
+
+## Kernel Density Estimation
 
 We have a couple of options here. The easiest by far is to stick with the pipes built into pandas. All that's needed is to select the column and add `plot.kde`. This defaults to a Scott bandwidth method, but you can choose a Silverman method, or add your own. Let's use GridSpec again to plot the distribution for each country. First we'll grab the unique country names and create a list of colors.
 
@@ -150,7 +158,9 @@ Following this we can use `ax_objs[-1]` to access the last created axes object t
 
 Next, we create the kde plot. We declare this as a variable so we can retrieve the x and y values to use in the `fill_between` that follows.
 
-### Overlapping Axes Objects <a id="gs2"></a>
+(gs2)=
+
+## Overlapping Axes Objects
 
 Once again using GridSpec, we can adjust the spacing between each of the subplots. We can do this by adding one line outside of the loop before `plt.tight_layout()`The exact value will depend on your distribution so feel free to play around with the exact value:
 
@@ -189,7 +199,9 @@ ax_objs[-1].text(-0.02,0,country,fontweight="bold",fontsize=14,ha="center")
 
 As an alternative to the above, we can use the `KernelDensity` module from `sklearn.neighbors` to create our distribution. This gives us a bit more control over our bandwidth. The method here is taken from Jake VanderPlas's fantastic _Python Data Science Handbook_, you can read his full excerpt [here](https://jakevdp.github.io/PythonDataScienceHandbook/05.13-kernel-density-estimation.html). We can reuse most of the above code, but need to make a couple of changes. Rather than repeat myself, I'll add the full snippet here and you can see the changes and minor additions (added title, label to xaxis).
 
-### Complete Plot Snippet <a id="snippet"></a>
+(snippet)=
+
+## Complete Plot Snippet
 
 ```
 countries = [x for x in np.unique(data.country)]

@@ -1,16 +1,12 @@
 ---
 title: "Team up! Alt text and cross-project community"
 date: 2022-05-19
-draft: false
-tags: ["Scientific-Python", "event", "accessibility"]
+tags: ["scientific-python", "event", "accessibility"]
 description: "Learn more about alt text on the blog and how you can contribute."
-displayInList: true
-authors: ["Mars Lee", "Isabela Presedo-Floyd"]
-resources:
-  - name: featuredImage
-    src: "alt-text-header.png"
-    params:
-      showOnTop: false
+authors:
+  - name: Mars Lee
+  - name: Isabela Presedo-Floyd
+thumbnail: alt-text-header.png
 ---
 
 ![Icons of the accessibility symbol, a paper tag labeled 'Alt', and a photograph.](alt-text-header.png)

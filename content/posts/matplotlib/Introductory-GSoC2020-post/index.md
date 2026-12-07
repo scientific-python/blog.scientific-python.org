@@ -1,18 +1,18 @@
 ---
 title: "Sidharth Bansal joined as GSoC'20 intern"
 date: 2020-05-06T21:47:36+05:30
-draft: false
-tags: ["News", "GSoC", "matplotlib"]
+tags: ["news", "gsoc", "matplotlib"]
 description: "Introductory post about Sidharth Bansal, Google Summer of Code 2020 Intern for Baseline Image Problem Project under Numfocus"
-displayInList: true
-authors: ["Sidharth Bansal"]
-
-resources:
-  - name: featuredImage
-    src: "GSoC.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Sidharth Bansal
+thumbnail: GSoC.png
 ---
+
+```{image} GSoC.png
+:alt: Google Summer of Code banner
+:width: 320px
+:align: left
+```
 
 When I, Sidharth Bansal, heard I got selected in Google Summer of Code(GSOC) 2020 with Matplotlib under Numfocus, I was jumping and dancing. In this post, I talk about my past experiences, how I got selected for GSOC with Matplotlib, and my project details.
 I am grateful to the community :)

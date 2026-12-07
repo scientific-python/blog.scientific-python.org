@@ -1,17 +1,11 @@
 ---
 title: "Creating the Warming Stripes in Matplotlib"
 date: 2019-11-11T09:21:28+01:00
-draft: false
 description: "Ed Hawkins made this impressively simple plot to show how global temperatures have risen since 1880. Here is how to recreate it using Matplotlib."
 tags: ["tutorials", "academia", "matplotlib"]
-displayInList: true
-authors: ["Maximilian Nöthe"]
-
-resources:
-  - name: featuredImage
-    src: "thumbnail.png"
-    params:
-      showOnTop: false
+authors:
+  - name: Maximilian Nöthe
+thumbnail: thumbnail.png
 ---
 
 ![A horizontal bar divided into stripes with colors ranging from white to shades of blue and shades of red. There is a clear tendency of shades of blue on the left side of the bar, and shades of red on the right side of the bar.](warming-stripes.png)

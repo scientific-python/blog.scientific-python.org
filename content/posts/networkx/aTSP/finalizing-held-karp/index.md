@@ -1,22 +1,22 @@
 ---
 title: "Finalizing the Held-Karp Relaxation"
 date: 2021-07-07
-draft: false
 description: "Picking which method to use for the final implementation of the Asadpour algorithm in NetworkX"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
 
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
+
 This _should_ be my final post about the Held-Karp relaxation!
-Since my last post titled [Implementing The Held Karp Relaxation](../implementing-the-held-karp-relaxation), I have been testing both the ascent method as well as the branch and bound method.
+Since my last post titled [Implementing The Held Karp Relaxation](../implementing-the-held-karp-relaxation/index.md), I have been testing both the ascent method as well as the branch and bound method.
 
 My first test was to use a truly asymmetric graph rather than a directed graph where the cost in each direction happened to be the same.
 In order to create such a test, I needed to know the solution to any such proposed graphs.

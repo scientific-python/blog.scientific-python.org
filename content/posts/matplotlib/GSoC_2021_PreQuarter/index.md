@@ -1,22 +1,22 @@
 ---
 title: "GSoC'21: Pre-Quarter Progress"
 date: 2021-07-19T07:32:05+05:30
-draft: false
-tags: ["News", "GSoC", "matplotlib"]
+tags: ["news", "gsoc", "matplotlib"]
 description: "Pre-Quarter Progress with Google Summer of Code 2021 project under NumFOCUS: Aitik Gupta"
-displayInList: true
-authors: ["Aitik Gupta"]
-
-resources:
-  - name: featuredImage
-    src: "AitikGupta_GSoC.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Aitik Gupta
+thumbnail: AitikGupta_GSoC.png
 ---
+
+```{image} AitikGupta_GSoC.png
+:alt: Google Summer of Code logo above the Matplotlib and NumFOCUS logos
+:width: 320px
+:align: left
+```
 
 **“<ins>Well? Did you get it working?!</ins>”**
 
-Before I answer that question, if you're missing the context, check out my [previous blog](../gsoc_2021_midterm/)'s last few lines.. promise it won't take you more than 30 seconds to get the whole problem!
+Before I answer that question, if you're missing the context, check out my [previous blog](../GSoC_2021_MidTerm/index.md)'s last few lines.. promise it won't take you more than 30 seconds to get the whole problem!
 
 With this short writeup, I intend to talk about _what_ we did and _why_ we did, what we did. XD
 
@@ -52,7 +52,7 @@ You might be tempted to say:
 
 Logically, yes. `ttconv` was designed to work with a file-path and not a file-object (buffer), and modifying a codebase **written in 1998** turned out to be a larger pain than we anticipated.
 
-#### It came to a point where one of my mentors decided to implement everything in Python!
+### It came to a point where one of my mentors decided to implement everything in Python!
 
 He even did, but <ins>the efforts</ins> to get it to production / or to fix `ttconv` embedding were ⋙ to just get on with the second method. That damn ostrich really helped us get out of that debugging hell. 🙃
 
@@ -104,4 +104,4 @@ We still need to migrate the library's internal implementation from **font-first
 But that's for later, for now:
 ![Bernie Sanders with text that read 'I am once again thanking you for reading.'](https://user-images.githubusercontent.com/43996118/126441988-5a2067fd-055e-44e5-86e9-4dddf47abc9d.png)
 
-#### NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-pre-quarter/).
+**NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-pre-quarter/).**

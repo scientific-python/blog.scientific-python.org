@@ -1,18 +1,18 @@
 ---
 title: "Create a Tesla Cybertruck That Drives"
 date: 2020-01-12T13:35:34-05:00
-draft: false
 description: "Learn how to create a Tesla Cybertruck with Matplotlib that drives via animation."
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Ted Petrou"]
-resources:
-  - name: featuredImage
-    src: "output_18_0.png"
-    params:
-      description: "Completed Tesla Cybertruck in Matplotlib"
-      showOnTop: true
+authors:
+  - name: Ted Petrou
+thumbnail: output_18_0.png
 ---
+
+```{image} output_18_0.png
+:alt: Completed Tesla Cybertruck in Matplotlib
+:width: 320px
+:align: left
+```
 
 My name is [Ted Petrou][0], founder of [Dunder Data][1], and in this tutorial you will learn how to create the new [Tesla Cybertruck][2] using Matplotlib. I was inspired by the image below which was originally created by [Lynn Fisher][3] (without Matplotlib).
 
@@ -23,9 +23,7 @@ My name is [Ted Petrou][0], founder of [Dunder Data][1], and in this tutorial yo
 
 Before going into detail, let's jump to the results. Here is the completed recreation of the Tesla Cybertruck that drives off the screen.
 
-<video width="700" height="500" controls>
-  <source src="tesla_animate.mp4" type="video/mp4">
-</video>
+![Animation of a Tesla Cybertruck driving across the figure](tesla_animate.mp4)
 
 ## Tutorial
 
@@ -411,9 +409,7 @@ Finally, we can save the animation as an mp4 file (you must have ffmpeg installe
 animation.save("tesla_animate.mp4", fps=30, bitrate=3000)
 ```
 
-<video width="700" height="500" controls>
-  <source src="tesla_animate.mp4" type="video/mp4">
-</video>
+![Animation of a Tesla Cybertruck driving across the figure](tesla_animate.mp4)
 
 ## Continue Animating
 

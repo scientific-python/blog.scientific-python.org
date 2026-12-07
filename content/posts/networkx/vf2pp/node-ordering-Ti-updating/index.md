@@ -1,17 +1,15 @@
 ---
 title: "Updates on VF2++"
 date: 2022-07-06
-draft: false
 description: "
 Summary of the progress on VF2++
 "
 tags: ["gsoc", "networkx", "vf2++"]
-displayInList: true
-authors: ["Konstantinos Petridis"]
-
+authors:
+  - name: Konstantinos Petridis
 ---
 
-This post includes all the major updates since the [last post](../gsoc-2022) about VF2++. Each section
+This post includes all the major updates since the [last post](../GSoC-2022/index.md) about VF2++. Each section
 is dedicated to a different sub-problem and presents the progress on it so far. General progress, milestones and related
 issues can be [found here](https://github.com/kpetridis24/networkx/milestone/1).
 
@@ -32,11 +30,11 @@ by the following pseudocode.
 > 1. **Set** $M = \varnothing$.
 > 2. **Set** $\bar{V1}$ : nodes not in order yet
 > 3. **while** $\bar{V1}$ not empty **do**
->    - $rareNodes=\[$nodes from $V_1$ with the rarest labels$\]$
->    - $maxNode=argmax_{degree}\(rareNodes\)$
+>    - $rareNodes=[$nodes from $V_1$ with the rarest labels$]$
+>    - $maxNode=argmax_{degree}(rareNodes)$
 >    - $T=$ BFSTree with $maxNode$ as root
 >    - **for** every level in $T$ **do**
->      - $V_d=\[$nodes of the $d^{th}$ level$\]$
+>      - $V_d=[$nodes of the $d^{th}$ level$]$
 >      - $\bar{V_1} \setminus V_d$
 >      - $ProcessLevel(V_d)$
 > 4. Output $M$: the matching order of the nodes.
@@ -48,9 +46,9 @@ by the following pseudocode.
 > ---
 >
 > 1. **while** $V_d$ not empty **do**
->    - $S=\[$nodes from $V_d$ with the most neighbors in M$\]$
->    - $maxNodes=argmax_{degree}\(S\)$
->    - $rarestNode=\[$node from $maxNodes$ with the rarest label$\]$
+>    - $S=[$nodes from $V_d$ with the most neighbors in M$]$
+>    - $maxNodes=argmax_{degree}(S)$
+>    - $rarestNode=[$node from $maxNodes$ with the rarest label$]$
 >    - $V_d \setminus m$
 >    - Append m to M
 
@@ -58,14 +56,14 @@ by the following pseudocode.
 
 According to the VF2++ paper notation:
 
-$$T_1=\(u\in V_1 \setminus m: \exists \tilde{u} \in m: (u,\tilde{u}\in E_1)\)$$
+$$T_1=(u\in V_1 \setminus m: \exists \tilde{u} \in m: (u,\tilde{u}\in E_1))$$
 
 where $V_1$ and $E_1$ contain all the nodes and edges of the first graph respectively, and $m$ is a dictionary, mapping
 every node of the first graph to a node of the second graph. Now if we interpret the above equation, we conclude that
 $T_1$ contains uncovered neighbors of covered nodes. In simple terms, it includes all the nodes that do not belong in
 the mapping $m$ yet, but are neighbors of nodes that are in the mapping. In addition,
 
-$$\tilde{T_1}=\(V_1 \setminus m \setminus T_1\)$$
+$$\tilde{T_1}=(V_1 \setminus m \setminus T_1)$$
 
 The following figure is meant to provide some visual explanation of what exactly $T_i$ is.
 
@@ -120,7 +118,7 @@ the average node degree of the graphs is $D$, then the time complexity of this f
 
 $$O(2N_mD + 2N) = O(N_mD + N)$$
 
-in which we have excluded the lookup times in $T_i$, $mapping$ and $reverse\\_mapping$ as they are all $O(1)$. Our
+in which we have excluded the lookup times in $T_i$, $mapping$ and $reverse\_mapping$ as they are all $O(1)$. Our
 incremental method works like this:
 
 ```python

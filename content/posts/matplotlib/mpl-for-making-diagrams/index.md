@@ -1,19 +1,18 @@
 ---
 title: "Matplotlib for Making Diagrams"
 date: 2020-02-19T12:57:07-05:00
-draft: false
 description: "How to use Matplotlib to make diagrams."
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Brandon Rohrer"]
-
-resources:
-  - name: featuredImage
-    src: "causal.png"
-    params:
-      description: "A causal model diagram"
-      showOnTop: true
+authors:
+  - name: Brandon Rohrer
+thumbnail: causal.png
 ---
+
+```{image} causal.png
+:alt: A causal model diagram
+:width: 320px
+:align: left
+```
 
 # Matplotlib for diagrams
 

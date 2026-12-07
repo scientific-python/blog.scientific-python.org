@@ -1,18 +1,18 @@
 ---
 title: "How to create custom tables"
 date: 2022-03-11T11:10:06Z
-draft: false
 description: "A tutorial on how to create custom tables in Matplotlib which allow for flexible design and customization."
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Tim Bayer"]
-resources:
-  - name: featuredImage
-    src: "header.jpeg"
-    params:
-      description: "header pic"
-      showOnTop: true
+authors:
+  - name: Tim Bayer
+thumbnail: header.jpeg
 ---
+
+```{image} header.jpeg
+:alt: header pic
+:width: 320px
+:align: left
+```
 
 # Introduction
 

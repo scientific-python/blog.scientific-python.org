@@ -1,18 +1,17 @@
 ---
 title: "GSoC Coding Phase 2 Blog 2"
 date: 2020-07-23T19:47:51+05:30
-draft: false
-tags: ["News", "GSoC", "matplotlib"]
+tags: ["news", "gsoc", "matplotlib"]
 description: "Progress Report for the second half of the Google Summer of Code 2020 Phase 2 for the Baseline Images Problem"
-displayInList: true
-authors: ["Sidharth Bansal"]
+authors:
+  - name: Sidharth Bansal
 ---
 
 Google Summer of Code 2020's second evaluation is about to complete. Now we are about to start with the final coding phase. This post discusses about the progress so far in the last two weeks of the second coding period from 13 July to 26 July 2020.
 
 ## Modular approach towards removal of matplotlib baseline images
 
-We have divided the work in two parts as discussed in the [previous blog](../gsoc_coding_phase_blog_3/). The first part is the generation of the baseline images discussed below. The second part is the modification of the baseline images. The modification part will be implemented in the last phase of the Google Summer of Code 2020.
+We have divided the work in two parts as discussed in the [previous blog](../GSoC_Coding_Phase_Blog_3/index.md). The first part is the generation of the baseline images discussed below. The second part is the modification of the baseline images. The modification part will be implemented in the last phase of the Google Summer of Code 2020.
 
 ## Generation of the matplotlib baseline images
 

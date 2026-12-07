@@ -1,19 +1,19 @@
 ---
 title: "Understanding the Ascent Method"
 date: 2021-06-22
-draft: false
 description: "A deep dive into the ascent method for the Held-Karp relaxation"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 It has been far longer than I would have preferred since I wrote a blog post.
 As I expected in my original GSoC proposal, the Held-Karp relaxation is proving to be quite difficult to implement.
@@ -22,15 +22,15 @@ My mentors and I agreed that the branch and bound method discussed in Held and K
 For the last week and a half I have been implementing and debugging the ascent method and wanted to take some time to reflect on what I have learned.
 
 I will start by saying that as of the writing of this post, my version of the ascent method is not giving what I expect to be the optimal solution.
-For my testing, I took the graph which Held and Karp use in their example of the branch and bound method, a weighted $\mathcal{K}\_6$, and converted to a directed but symmetric version given in the following adjacency matrix.
+For my testing, I took the graph which Held and Karp use in their example of the branch and bound method, a weighted $\mathcal{K}_6$, and converted to a directed but symmetric version given in the following adjacency matrix.
 
 $$
 \begin{bmatrix}
-0 & 97 & 60 & 73 & 17 & 52 \\\\\\
-97 & 0 & 41 & 52 & 90 & 30 \\\\\\
-60 & 41 & 0 & 21 & 35 & 41 \\\\\\
-73 & 52 & 21 & 0 & 95 & 46 \\\\\\
-17 & 90 & 35 & 95 & 0 & 81 \\\\\\
+0 & 97 & 60 & 73 & 17 & 52 \\
+97 & 0 & 41 & 52 & 90 & 30 \\
+60 & 41 & 0 & 21 & 35 & 41 \\
+73 & 52 & 21 & 0 & 95 & 46 \\
+17 & 90 & 35 & 95 & 0 & 81 \\
 52 & 30 & 41 & 46 & 81 & 0
 \end{bmatrix}
 $$
@@ -165,15 +165,15 @@ This was the one function which has pseudocode in the Held and Karp paper:
 
 > 1. Set $d$ equal to the zero $n$-vector.
 > 2. Find a 1-tree $T^k$ such that $k \in K(\pi, d)$. [A method of executing Step 2 follows from the results of Section 6 (the greedy algorithm).]
-> 3. If $\sum\_{i=1}^{i=n} d_i v\_{i k} > 0$, STOP.
-> 4. $d_i \rightarrow d_i + v\_{i k}$, for $i = 2, 3, \dots, n$
+> 3. If $\sum_{i=1}^{i=n} d_i v_{i k} > 0$, STOP.
+> 4. $d_i \rightarrow d_i + v_{i k}$, for $i = 2, 3, \dots, n$
 > 5. GO TO 2.
 
 Using this as a guide, the implementation of this function was simple until I got to the terminating condition, which is a linear program discussed on page 1149 as
 
 > Thus, when failure to terminate is suspected, it is necessary to check whether no direction of ascent exists; by the Minkowski-Farkas lemma this is equivalent to the existence of nonnegative coefficients $\alpha_k$ such that
 >
-> $ \sum\_{k \in K(\pi)} \alpha_kv\_{i k} = 0, \quad i = 1, 2, \dots, n $
+> $\sum_{k \in K(\pi)} \alpha_kv_{i k} = 0, \quad i = 1, 2, \dots, n$
 >
 > This can be checked by linear programming.
 
@@ -181,7 +181,7 @@ While I was able to implement this without much issue, one _very_ important cons
 That constraint is
 
 $$
-\sum\_{k \in K(\pi)} \alpha\_k = 1
+\sum_{k \in K(\pi)} \alpha_k = 1
 $$
 
 Once I spent several hours trying to debug the original linear program and noticed the missing constraint. The linear program started to behave correctly, terminating the program when a tour is found.
@@ -201,18 +201,18 @@ For the example graph, I found that the following edge pairs are substitutes whe
 
 $$
 \begin{array}{l}
-(0, 1) \rightarrow (2, 1) \text{ valid: } \epsilon = 56 \\\\\\
-(0, 2) \rightarrow (4, 2) \text{ valid: } \epsilon = 25 \\\\\\
-(0, 3) \rightarrow (2, 3) \text{ valid: } \epsilon = 52 \\\\\\
-(0, 5) \rightarrow (1, 5) \text{ valid: } \epsilon = \frac{30 - 52}{0 - 0} \text{, not valid} \\\\\\
-(1, 3) \rightarrow (2, 3) \text{ valid: } \epsilon = 15.5 \\\\\\
-(2, 5) \rightarrow (1, 5) \text{ valid: } \epsilon = 5.5 \\\\\\
-(3, 1) \rightarrow (2, 1) \text{ valid: } \epsilon = 5.5 \\\\\\
-(3, 5) \rightarrow (1, 5) \text{ valid: } \epsilon = \frac{30 - 46}{-1 + 1} \text{, not valid} \\\\\\
-(4, 1) \rightarrow (2, 1) \text{ valid: } \epsilon = \frac{41 - 90}{1 - 1} \text{, not valid} \\\\\\
-(4, 3) \rightarrow (2, 3) \text{ valid: } \epsilon = \frac{30 - 95}{1 - 1} \text{, not valid} \\\\\\
-(4, 5) \rightarrow (1, 5) \text{ valid: } \epsilon = -25.5 \text{, not valid (negative }\epsilon) \\\\\\
-(5, 3) \rightarrow (2, 3) \text{ valid: } \epsilon = 25 \\\\\\
+(0, 1) \rightarrow (2, 1) \text{ valid: } \epsilon = 56 \\
+(0, 2) \rightarrow (4, 2) \text{ valid: } \epsilon = 25 \\
+(0, 3) \rightarrow (2, 3) \text{ valid: } \epsilon = 52 \\
+(0, 5) \rightarrow (1, 5) \text{ valid: } \epsilon = \frac{30 - 52}{0 - 0} \text{, not valid} \\
+(1, 3) \rightarrow (2, 3) \text{ valid: } \epsilon = 15.5 \\
+(2, 5) \rightarrow (1, 5) \text{ valid: } \epsilon = 5.5 \\
+(3, 1) \rightarrow (2, 1) \text{ valid: } \epsilon = 5.5 \\
+(3, 5) \rightarrow (1, 5) \text{ valid: } \epsilon = \frac{30 - 46}{-1 + 1} \text{, not valid} \\
+(4, 1) \rightarrow (2, 1) \text{ valid: } \epsilon = \frac{41 - 90}{1 - 1} \text{, not valid} \\
+(4, 3) \rightarrow (2, 3) \text{ valid: } \epsilon = \frac{30 - 95}{1 - 1} \text{, not valid} \\
+(4, 5) \rightarrow (1, 5) \text{ valid: } \epsilon = -25.5 \text{, not valid (negative }\epsilon) \\
+(5, 3) \rightarrow (2, 3) \text{ valid: } \epsilon = 25 \\
 \end{array}
 $$
 
@@ -220,14 +220,14 @@ I missed the following substitutes which the program did find.
 
 $$
 \begin{array}{l}
-(1, 0) \rightarrow (4, 0) \text{ valid: } \epsilon = 80 \\\\\\
-(1, 4) \rightarrow (0, 4) \text{ valid: } \epsilon = 73 \\\\\\
-(2, 0) \rightarrow (4, 0) \text{ valid: } \epsilon = \frac{17 - 60}{1 - 1} \text{, not valid} \\\\\\
-(2, 4) \rightarrow (0, 4) \text{ valid: } \epsilon = -18 \text{, not valid (negative }\epsilon) \\\\\\
-(3, 0) \rightarrow (4, 0) \text{ valid: } \epsilon = 28 \\\\\\
-(3, 4) \rightarrow (0, 4) \text{ valid: } \epsilon = 78 \\\\\\
-(5, 0) \rightarrow (4, 0) \text{ valid: } \epsilon = 35 \\\\\\
-(5, 4) \rightarrow (0, 4) \text{ valid: } \epsilon = \frac{17 - 81}{0 - 0} \text{, not valid} \\\\\\
+(1, 0) \rightarrow (4, 0) \text{ valid: } \epsilon = 80 \\
+(1, 4) \rightarrow (0, 4) \text{ valid: } \epsilon = 73 \\
+(2, 0) \rightarrow (4, 0) \text{ valid: } \epsilon = \frac{17 - 60}{1 - 1} \text{, not valid} \\
+(2, 4) \rightarrow (0, 4) \text{ valid: } \epsilon = -18 \text{, not valid (negative }\epsilon) \\
+(3, 0) \rightarrow (4, 0) \text{ valid: } \epsilon = 28 \\
+(3, 4) \rightarrow (0, 4) \text{ valid: } \epsilon = 78 \\
+(5, 0) \rightarrow (4, 0) \text{ valid: } \epsilon = 35 \\
+(5, 4) \rightarrow (0, 4) \text{ valid: } \epsilon = \frac{17 - 81}{0 - 0} \text{, not valid} \\
 \end{array}
 $$
 

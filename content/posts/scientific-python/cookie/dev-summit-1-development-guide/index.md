@@ -1,22 +1,19 @@
 ---
 title: "The Scientific Python Development Guide"
 date: 2023-08-26T12:00:00-05:00
-draft: false
 description: >
   Introducing the Scientific Python Development Guide!
 tags: ["tutorials", "cookie", "scientific-python", "summit"]
-displayInList: true
-authors: ["Henry Schreiner"]
-
-resources:
-  - name: featuredImage
-    src: "henriii.png"
-    params:
-      description: |
-        Henry Schreiner presenting the Development Guide and cookie project
-        template at the first Scientific Python Developer Summit.
-      showOnTop: true
+authors:
+  - name: Henry Schreiner
+thumbnail: henriii.png
 ---
+
+```{image} henriii.png
+:alt: Henry Schreiner presenting the Development Guide and cookie project template at the first Scientific Python Developer Summit.
+:width: 320px
+:align: left
+```
 
 One outcome of the
 [2023 Scientific Python Developer Summit](https://scientific-python.org/summits/developer/2023/)
@@ -28,8 +25,6 @@ with checks linked to the guide. The guide covers topics like [modern][],
 checking][mypy], [docs][], [task runners][], [CI][gha_basic], [tests][pytest],
 and much more! There also are sections of [tutorials][], [principles][], and
 some common [patterns][].
-
-<!--more-->
 
 This guide (along with cookie & repo-review) started in [Scikit-HEP][] in 2020.
 During the summit, it was merged with the [NSLS-II][] guidelines, which provided
@@ -177,14 +172,12 @@ Finally, [sp-repo-review][] contains the previous repo-review plugins with check
   checkmark that respects skips (based on the excellent contrition to
   pypa/build).
 
-<!-- prettier-ignore-start -->
-{{< figure
-  src="cibw_example.png"
-  caption="Running sp-repo-review on cibuildwheel"
-  alt="Image of sp-repo-review showing checks"
-  width="60%"
->}}
-<!-- prettier-ignore-end -->
+:::{figure} cibw_example.png
+:alt: Image of sp-repo-review showing checks
+:width: 60%
+
+Running sp-repo-review on cibuildwheel
+:::
 
 ## Using the guide
 

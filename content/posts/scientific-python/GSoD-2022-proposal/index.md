@@ -1,11 +1,10 @@
 ---
 title: "Scientific Python GSoD 2022 Proposal"
 date: 2022-03-25
-draft: false
-tags: ["GSoD", "Scientific-Python", "proposal"]
+tags: ["gsod", "scientific-python", "proposal"]
 description: "Create educational content for the Scientific Python Blog"
-displayInList: true
-authors: ["Jarrod Millman"]
+authors:
+  - name: Jarrod Millman
 ---
 
 ## Create educational content for the Scientific Python Blog
@@ -85,64 +84,20 @@ five technical writers, reviewing existing material, developing blog post ideas 
 the project mentors and blog editorial board, writing and revising the
 blog posts, as well as providing feedback on the submission and review process.
 
-<!-- prettier-ignore-start -->
-{{< yamlToTable >}}
-headers:
-  - Dates
-  - Action Items
-
-format:
-  - align: left
-  - align: right
-
-rows:
-  - columns:
-    - May
-    - Onboarding
-
-  - columns:
-    - June
-    - Review existing documentation
-
-  - columns:
-    - July
-    - Update contributor guide
-
-  - columns:
-    - August--October
-    - Create and edit content
-
-  - columns:
-    - November
-    - Project completion
-{{< /yamlToTable >}}
-<!-- prettier-ignore-end -->
+| Dates           |                  Action Items |
+| :-------------- | ----------------------------: |
+| May             |                    Onboarding |
+| June            | Review existing documentation |
+| July            |      Update contributor guide |
+| August--October |       Create and edit content |
+| November        |            Project completion |
 
 ## Project budget
 
-<!-- prettier-ignore-start -->
-{{< yamlToTable >}}
-headers:
-  - Budget item
-  - Amount
-  - Running Total
-  - Notes/justifications
-
-rows:
-  - columns:
-    - Technical writers (5)
-    - $15,000.00
-    - $15,000.00
-    - $3,000 / writer
-
-  - columns:
-    - TOTAL
-    -
-    - $15,000.00
-    -
-
-{{< /yamlToTable >}}
-<!-- prettier-ignore-end -->
+| Budget item           | Amount     | Running Total | Notes/justifications |
+| --------------------- | ---------- | ------------- | -------------------- |
+| Technical writers (5) | $15,000.00 | $15,000.00    | $3,000 / writer      |
+| TOTAL                 |            | $15,000.00    |                      |
 
 ### Additional information
 

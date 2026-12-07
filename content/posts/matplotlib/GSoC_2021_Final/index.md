@@ -1,18 +1,18 @@
 ---
 title: "GSoC'21: Final Report"
 date: 2021-08-17T17:36:40+05:30
-draft: false
-tags: ["News", "GSoC", "matplotlib"]
+tags: ["news", "gsoc", "matplotlib"]
 description: "Google Summer of Code 2021: Final Report - Aitik Gupta"
-displayInList: true
-authors: ["Aitik Gupta"]
-
-resources:
-  - name: featuredImage
-    src: "AitikGupta_GSoC.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Aitik Gupta
+thumbnail: AitikGupta_GSoC.png
 ---
+
+```{image} AitikGupta_GSoC.png
+:alt: Google Summer of Code logo above the Matplotlib and NumFOCUS logos
+:width: 320px
+:align: left
+```
 
 **<ins>Matplotlib: Revisiting Text/Font Handling</ins>**
 
@@ -89,7 +89,7 @@ The very first (and crucial!) step is to get to a point where we have multiple f
 - [PR: [with findfont diff] Parsing all families in font_manager](https://github.com/matplotlib/matplotlib/pull/20496), or
 - [PR: [without findfont diff] Parsing all families in font_manager](https://github.com/matplotlib/matplotlib/pull/20549)
 
-Quoting one of my [previous](../gsoc_2021_prequarter/) blogs:
+Quoting one of my [previous](../GSoC_2021_PreQuarter/index.md) blogs:
 
 > Don’t break, a lot at stake!
 
@@ -185,4 +185,4 @@ Farewell, reader! :')
   Consider contributing to Matplotlib (Open Source in general) ❤️
 </p>
 
-#### NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-final/).
+**NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-final/).**

@@ -1,18 +1,18 @@
 ---
 title: "GSoC'21: Mid-Term Progress"
 date: 2021-07-02T08:32:05+05:30
-draft: false
-tags: ["News", "GSoC", "matplotlib"]
+tags: ["news", "gsoc", "matplotlib"]
 description: "Mid-Term Progress with Google Summer of Code 2021 project under NumFOCUS: Aitik Gupta"
-displayInList: true
-authors: ["Aitik Gupta"]
-
-resources:
-  - name: featuredImage
-    src: "AitikGupta_GSoC.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Aitik Gupta
+thumbnail: AitikGupta_GSoC.png
 ---
+
+```{image} AitikGupta_GSoC.png
+:alt: Google Summer of Code logo above the Matplotlib and NumFOCUS logos
+:width: 320px
+:align: left
+```
 
 **"<ins>Aitik, how is your GSoC going?</ins>"**
 
@@ -36,7 +36,7 @@ Taking an excerpt from one of the paragraphs I wrote [here](https://github.com/m
 
 Now this may seem straightforward, right?
 
-#### Wrong.
+### Wrong.
 
 The glyph programs can call their own subprograms, for example, characters like `ä` could be composed by calling subprograms for `a` and `¨`; or `→` could be composed by a program that changes the display matrix and calls the subprogram for `←`.
 
@@ -62,7 +62,7 @@ Over the time, there were a lot of issues with it which were either hard to fix,
 
 One major utility which is still used is `convert_ttf_to_ps`, which takes a _font path_ as input and converts it into a Type 3 or Type 42 PostScript font, which can be embedded within PS/EPS output documents. The guide I wrote ([link](https://matplotlib.org/stable/users/fonts.html)) contains decent descriptions, the differences between these type of fonts, etc.
 
-#### So we need to convert that _font path_ input to a _font buffer_ input.
+### So we need to convert that _font path_ input to a _font buffer_ input.
 
 Why do we need to? Type 42 subsetting isn't really supported by ttconv, so we use a new dependency called fontTools, whose 'full-time job' is to subset Type 42 fonts for us (among other things).
 
@@ -98,4 +98,4 @@ This is still an ongoing problem that we need to tackle over the coming weeks, h
 
 Again, thanks a ton for spending time reading these blogs. :D
 
-#### NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-mid/).
+**NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-mid/).**

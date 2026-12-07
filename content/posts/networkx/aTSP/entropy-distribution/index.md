@@ -1,19 +1,19 @@
 ---
 title: "The Entropy Distribution"
 date: 2021-07-20
-draft: false
 description: "Details on implementing the entropy distribution"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 Implementing `spanning_tree_distribution` proved to have some NetworkX difficulties and one algorithmic difficulty.
 Recall that the algorithm for creating the distribution is given in the Asadpour paper as
@@ -24,7 +24,7 @@ Recall that the algorithm for creating the distribution is given in the Asadpour
 >    - Set $\gamma \leftarrow \gamma'$.
 > 3. Output $\tilde{\gamma} := \gamma$.
 
-Now, the procedure that I laid out in my last blog titled [Entropy Distribution Setup](../entropy-distribution-setup) worked well for the while loop portion.
+Now, the procedure that I laid out in my last blog titled [Entropy Distribution Setup](../entropy-distribution-setup/index.md) worked well for the while loop portion.
 All of my difficulties with the NetworkX API happened in the `q` inner function.
 
 After I programmed the function, I of course needed to run it and at first I was just printing the `gamma` dict out so that I could see what the values for each edge were.
@@ -45,7 +45,7 @@ The sections of the Asadpour paper which talk about using Krichhoff's theorem al
 in $E$.
 A few hints pointed to the fact that I needed to only consider the edges in $E$, the first being the algorithm overview which states
 
-> Find weights $\{\tilde{\gamma}\}\_{e \in E}$
+> Find weights $\{\tilde{\gamma}\}_{e \in E}$
 
 In particular the $e \in E$ statement says that I do not need to consider the edges which are not in $E$.
 Secondly, Lemma 7.2 starts by stating
@@ -115,7 +115,7 @@ My brute force script says that it appears in 40 of the 75 spanning trees of the
 <center><img src="test-graph-z-e.png" alt="probabilities over the example graph"/></center>
 
 Yet `q` was saying that the edge was in 24 of 75 spanning trees.
-Since the denominator was correct, I decided to focus on the numerator which is the number of spanning trees in $G\ \backslash\ \\{(0, 1)\\}$.
+Since the denominator was correct, I decided to focus on the numerator which is the number of spanning trees in $G\ \backslash\ \{(0, 1)\}$.
 That graph would be the following.
 
 <center><img src="contracted-graph.png" alt="contracting on the least likely edge"/></center>
@@ -136,7 +136,7 @@ But the test was erroring out with a `ValueError` when I tried to compute $\delt
 During my investigation of this problem, I noticed that after computing $\delta$ and subtracting it from $\gamma_e$, it did not have the desired effect on $q_e$.
 Recall that we define $\delta$ so that $\gamma_e - \delta$ yields a $q_e$ of $(1 + \epsilon / 2) z_e$.
 In other words, the effect of $\delta$ is to decrease an edge probability which is too high, but in my current implementation it was having the opposite effect.
-The value of $q\_{(0, 1)}$ was going from 0.5333 to just over 0.6.
+The value of $q_{(0, 1)}$ was going from 0.5333 to just over 0.6.
 If I let this trend continue, the program would eventually hit one of those cases where $q_e \geq 1$ and crash the program.
 
 Here I can use edge $(0, 1)$ as an example to show the problem.
@@ -144,50 +144,50 @@ The original Laplacian matrix for $G$ with $\gamma = \vec{0}$ is
 
 $$
 \begin{bmatrix}
-3 & -1 & -1 & 0 & 0 & -1 \\\\\\
--1 & 3 & -1 & 0 & -1 & 0 \\\\\\
--1 & -1 & 3 & -1 & 0 & 0 \\\\\\
-0 & 0 & -1 & 3 & -1 & -1 \\\\\\
-0 & -1 & 0 & -1 & 3 & -1 \\\\\\
+3 & -1 & -1 & 0 & 0 & -1 \\
+-1 & 3 & -1 & 0 & -1 & 0 \\
+-1 & -1 & 3 & -1 & 0 & 0 \\
+0 & 0 & -1 & 3 & -1 & -1 \\
+0 & -1 & 0 & -1 & 3 & -1 \\
 -1 & 0 & 0 & -1 & -1 & 3
 \end{bmatrix}
 $$
 
-and the Laplacian for $G\ \backslash\ \\{(0, 1)\\}$ is
+and the Laplacian for $G\ \backslash\ \{(0, 1)\}$ is
 
 $$
 \begin{bmatrix}
-4 & -2 & -1 & -1 & 0 \\\\\\
--2 & 3 & 0 & 0 & -1 \\\\\\
--1 & 0 & 3 & -1 & -1 \\\\\\
--1 & 0 & -1 & 3 & -1 \\\\\\
+4 & -2 & -1 & -1 & 0 \\
+-2 & 3 & 0 & 0 & -1 \\
+-1 & 0 & 3 & -1 & -1 \\
+-1 & 0 & -1 & 3 & -1 \\
 0 & -1 & -1 & -1 & 3
 \end{bmatrix}
 $$
 
 The determinant of the first cofactor is how we get the $40 / 75$.
-Now consider the Laplacian matrices after we updated $\gamma\_{(0, 1)}$ for the first time.
+Now consider the Laplacian matrices after we updated $\gamma_{(0, 1)}$ for the first time.
 The one for $G$ becomes
 
 $$
 \begin{bmatrix}
-2.74 & -0.74 & -1 & 0 & 0 & -1 \\\\\\
--0.74 & 2.74 & -1 & 0 & -1 & 0 \\\\\\
--1 & -1 & 3 & -1 & 0 & 0 \\\\\\
-0 & 0 & -1 & 3 & -1 & -1 \\\\\\
-0 & -1 & 0 & -1 & 3 & -1 \\\\\\
+2.74 & -0.74 & -1 & 0 & 0 & -1 \\
+-0.74 & 2.74 & -1 & 0 & -1 & 0 \\
+-1 & -1 & 3 & -1 & 0 & 0 \\
+0 & 0 & -1 & 3 & -1 & -1 \\
+0 & -1 & 0 & -1 & 3 & -1 \\
 -1 & 0 & 0 & -1 & -1 & 3
 \end{bmatrix}
 $$
 
 and its first cofactor determinant is reduced from 75 to 61.6.
-What do we expect the value of the matrix for $G\ \backslash\ \\{(0, 1)\\}$ to be?
+What do we expect the value of the matrix for $G\ \backslash\ \{(0, 1)\}$ to be?
 Well, we know that the final value of $q_e$ needs to be $(1 + \epsilon / 2) z_e$ or $1.1 \times 0.41\overline{6}$ which is $0.458\overline{3}$.
 So
 
 $$
 \begin{array}{r c l}
-\displaystyle\frac{x}{61.6} &=& 0.458\overline{3} \\\\\\
+\displaystyle\frac{x}{61.6} &=& 0.458\overline{3} \\
 x &=& 28.2\overline{3}
 \end{array}
 $$
@@ -197,10 +197,10 @@ However, the contracted Laplacian for $(0, 1)$ after the value of $\gamma_e$ is 
 
 $$
 \begin{bmatrix}
-4 & -2 & -1 & -1 & 0 \\\\\\
--2 & 3 & 0 & 0 & -1 \\\\\\
--1 & 0 & 3 & -1 & -1 \\\\\\
--1 & 0 & -1 & 3 & -1 \\\\\\
+4 & -2 & -1 & -1 & 0 \\
+-2 & 3 & 0 & 0 & -1 \\
+-1 & 0 & 3 & -1 & -1 \\
+-1 & 0 & -1 & 3 & -1 \\
 0 & -1 & -1 & -1 & 3
 \end{bmatrix}
 $$
@@ -208,17 +208,17 @@ $$
 the **same as before!**
 The only edge with a different $\gamma_e$ than before is $(0, 1)$, but since it is the contracted edge it is no longer in the graph any more and thus cannot affect the value of the first cofactor's determinant!
 
-But if we change the algorithm to add $\delta$ to $\gamma_e$ rather than subtract it, the determinant of the first cofactor for $G\ \backslash\ \\{e\\}$’s Laplacian will not change but the determinant for the Laplacian of $G$'s first cofactor will increase.
+But if we change the algorithm to add $\delta$ to $\gamma_e$ rather than subtract it, the determinant of the first cofactor for $G\ \backslash\ \{e\}$’s Laplacian will not change but the determinant for the Laplacian of $G$'s first cofactor will increase.
 This reduces the overall probability of picking $e$ in a spanning tree.
-And, if we happen to use the same formula for $\delta$ as before for our example of $(0, 1)$ then $q\_{(0, 1)}$ becomes $0.449307$.
+And, if we happen to use the same formula for $\delta$ as before for our example of $(0, 1)$ then $q_{(0, 1)}$ becomes $0.449307$.
 Recall our target value of $0.458\overline{3}$.
 This answer has a $-1.96\%$ error.
 
 $$
 \begin{array}{r c l}
-\text{error} &=& \frac{0.449307 - 0.458333}{0.458333} \times 100 \\\\\\
-&=& \frac{-0.009026}{0.458333} \times 100 \\\\\\
-&=& -0.019693 \times 100 \\\\\\
+\text{error} &=& \frac{0.449307 - 0.458333}{0.458333} \times 100 \\
+&=& \frac{-0.009026}{0.458333} \times 100 \\
+&=& -0.019693 \times 100 \\
 &=& -1.9693\%
 \end{array}
 $$
@@ -233,57 +233,57 @@ That being said, the original problem that I found was still an issue.
 
 Going back to the notion that we a graph on which every spanning tree maps to every spanning tree which contains the desired edge, this is still the key idea which lets us use Krichhoff's Tree Matrix Theorem.
 And, contracting the edge will still give a graph in which every spanning tree can be mapped to a corresponding spanning tree which includes $e$.
-However, the weight of those spanning trees in $G \backslash \\{e\\}$ do not quite map between the two graphs.
+However, the weight of those spanning trees in $G \backslash \{e\}$ do not quite map between the two graphs.
 
 Recall that we are dealing with a multiplicative weight function, so the final weight of a tree is the product of all the $\lambda$'s on its edges.
 
 $$
-c(T) = \prod\_{e \in E} \lambda\_e
+c(T) = \prod_{e \in E} \lambda_e
 $$
 
 The above statement can be expanded into
 
 $$
-c(T) = \lambda\_1 \times \lambda\_2 \times \dots \times \lambda\_{|E|}
+c(T) = \lambda_1 \times \lambda_2 \times \dots \times \lambda_{|E|}
 $$
 
 with some arbitrary ordering of the edges $1, 2, \dots |E|$.
 Because the ordering of the edges is arbitrary and due to the associative property of multiplication, we can assume without loss of generality that the desired edge $e$ is the last one in the sequence.
 
-Any spanning tree in $G \backslash \\{e\\}$ cannot include that last $\lambda$ in it because that edge does not exist in the graph.
-Therefore in order to convert the weight from a tree in $G \backslash \\{e\\}$ we need to multiply $\lambda_e$ back into the weight of the contracted tree.
+Any spanning tree in $G \backslash \{e\}$ cannot include that last $\lambda$ in it because that edge does not exist in the graph.
+Therefore in order to convert the weight from a tree in $G \backslash \{e\}$ we need to multiply $\lambda_e$ back into the weight of the contracted tree.
 So, we can now state that
 
 $$
-c(T \in \mathcal{T}: T \ni e) = \lambda\_e \prod\_{f \in E} \lambda\_f\ \forall\ T \in G \backslash \\{e\\}
+c(T \in \mathcal{T}: T \ni e) = \lambda_e \prod_{f \in E} \lambda_f\ \forall\ T \in G \backslash \{e\}
 $$
 
-or that for all trees in $G \backslash \\{e\\}$, the cost of the corresponding tree in $G$ is the product of its edge $\lambda$'s times the weight of the desired edge.
+or that for all trees in $G \backslash \{e\}$, the cost of the corresponding tree in $G$ is the product of its edge $\lambda$'s times the weight of the desired edge.
 Now recall that $q_e(\gamma)$ is
 
 $$
-\frac{\sum\_{T \ni e} \exp(\gamma(T))}{\sum\_{T \in \mathcal{T}} \exp(\gamma(T))}
+\frac{\sum_{T \ni e} \exp(\gamma(T))}{\sum_{T \in \mathcal{T}} \exp(\gamma(T))}
 $$
 
 In particular we are dealing with the numerator of the above fraction and using $\lambda_e = \exp(\gamma_e)$ we can rewrite it as
 
 $$
-\sum\_{T \ni e} \exp(\gamma(T)) = \sum\_{T \ni e} \prod\_{e \in T} \lambda\_e
+\sum_{T \ni e} \exp(\gamma(T)) = \sum_{T \ni e} \prod_{e \in T} \lambda_e
 $$
 
 Since we now know that we are missing the $\lambda_e$ term, we can add it into the expression.
 
 $$
-\sum\_{T \ni e} \lambda\_e \times \prod\_{f \in T, f \not= e} \lambda\_f
+\sum_{T \ni e} \lambda_e \times \prod_{f \in T, f \not= e} \lambda_f
 $$
 
 Using the rules of summation, we can pull the $\lambda_e$ factor out of the summation to get
 
 $$
-\lambda\_e \times \sum\_{T \ni e} \prod\_{f \in T, f \not= e} \lambda\_f
+\lambda_e \times \sum_{T \ni e} \prod_{f \in T, f \not= e} \lambda_f
 $$
 
-And since we use that applying Krichhoff's Theorem to $G \backslash \\{e\\}$ will yield everything except the factor of $\lambda_e$, we can just multiply it back manually.
+And since we use that applying Krichhoff's Theorem to $G \backslash \{e\}$ will yield everything except the factor of $\lambda_e$, we can just multiply it back manually.
 This would let the peusdo code for `q` become
 
 ```

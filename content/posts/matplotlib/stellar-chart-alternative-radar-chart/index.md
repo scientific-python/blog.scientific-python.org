@@ -1,17 +1,11 @@
 ---
 title: "Stellar Chart, a Type of Chart to Be on Your Radar"
 date: 2021-01-10T20:29:40Z
-draft: false
 description: "Learn how to create a simple stellar chart, an alternative to the radar chart."
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["João Palmeiro"]
-resources:
-  - name: featuredImage
-    src: "stellar_chart.png"
-    params:
-      description: "example of a stellar chart"
-      showOnTop: false
+authors:
+  - name: João Palmeiro
+thumbnail: stellar_chart.png
 ---
 
 In May 2020, Alexandre Morin-Chassé published a blog post about the **stellar chart**. This type of chart is an (approximately) direct alternative to the **radar chart** (also known as web, spider, star, or cobweb chart) — you can read more about this chart [here](https://medium.com/nightingale/the-stellar-chart-an-elegant-alternative-to-radar-charts-ae6a6931a28e).

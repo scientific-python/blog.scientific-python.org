@@ -1,18 +1,18 @@
 ---
 title: "Emoji Mosaic Art"
 date: 2020-05-24T19:11:01+05:30
-draft: false
 description: "Applied image manipulation to create procedural art."
 tags: ["tutorials", "art", "matplotlib"]
-displayInList: true
-authors: ["Abhishek Sharma"]
-resources:
-  - name: featuredImage
-    src: "final_image_100.png"
-    params:
-      description: "Final mosaic"
-      showOnTop: true
+authors:
+  - name: Abhishek Sharma
+thumbnail: final_image_100.png
 ---
+
+```{image} final_image_100.png
+:alt: Final mosaic
+:width: 320px
+:align: left
+```
 
 A while back, I came across this cool [repository](https://github.com/willdady/emosaic) to create emoji-art from images. I wanted to use it to transform my mundane Facebook profile picture to something more snazzy. The only trouble? It was written in Rust.
 

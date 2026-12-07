@@ -1,16 +1,17 @@
 ---
-
 title: "Developer Summit 1: Sparse Arrays"
 date: 2023-07-09T10:07:40-04:00
-draft: false
 description: "
 Sparse Arrays at the May Developer Summit in Seattle
 "
-tags: ["Summit", "Scientific-Python", "scipy.sparse", "Sparse"]
-displayInList: true
-authors: ["Dan Schult", "Stéfan van der Walt <stefanv>"]
+tags: ["summit", "scientific-python", "scipy.sparse", "sparse"]
+authors:
+  - name: Dan Schult
+  - name: Stéfan van der Walt
+    github: stefanv
+    url: https://blog.scientific-python.org/authors/stefanv
 summary: |
-    The first [Scientific Python Developer Summit](https://blog.scientific-python.org/scientific-python/dev-summit-1/) provided an opportunity
+    The first [Scientific Python Developer Summit](../dev-summit-1/index.md) provided an opportunity
     for core developers from the scientific Python ecosystem to come together to:
 
     1. improve joint infrastructure
@@ -23,7 +24,7 @@ summary: |
 ---
 
 (May 22-26, 2023, Seattle WA) --
-The first [Scientific Python Developer Summit](https://blog.scientific-python.org/scientific-python/dev-summit-1/) provided an opportunity
+The first [Scientific Python Developer Summit](../dev-summit-1/index.md) provided an opportunity
 for core developers from the scientific Python ecosystem to come together to:
 
 1. improve joint infrastructure

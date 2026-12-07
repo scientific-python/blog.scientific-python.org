@@ -1,18 +1,16 @@
 ---
 title: "Automated tests with GPUs for your project"
 date: 2024-08-15
-draft: false
 description: "Setting up CI with a GPU to test your code"
 tags: ["scikit-learn", "ci", "gpu", "cuda"]
-displayInList: true
-authors: ["Tim Head <timhead>"]
-canonicalURL: https://betatim.github.io/posts/github-action-with-gpu/
+authors:
+  - name: Tim Head
+    github: betatim
+    url: https://blog.scientific-python.org/authors/timhead
 ---
 
 TL;DR: If you have GPU code in your project, setup a GitHub hosted GPU runner today.
 It is fairly quick to do and will free you from having to run tests manually.
-
-<!--more-->
 
 Writing automated tests for your code base and certainly for the more complex parts
 of it has become as normal as brushing your teeth in the morning. Having a system
@@ -30,6 +28,8 @@ to give you some additional information and details about the setup we now use.
 - [VM image contents and setup](#vm-image-contents)
 - [Workflow configuration](#workflow-configuration)
 - [Bonus material](#bonus-material)
+
+(larger-runners-with-gpus)=
 
 ## Larger runners with GPUs
 
@@ -58,6 +58,8 @@ setup, so I will not cover it in this blog post.
 Name your runner group `cuda-gpu-runner-group` to match the name used in the examples
 below.
 
+(vm-image-contents)=
+
 ## VM Image contents
 
 The GPU runner uses a disk image provided by NVIDIA. This means that there are
@@ -72,6 +74,8 @@ a conda installation, but the file permissions do not allow the workflow user
 to modify the existing environment or create new environments. As a result
 for scikit-learn we install conda a second time via miniforge. The conda environment is
 created from a lockfile, so we do not need to run the dependency solver.
+
+(workflow-configuration)=
 
 ## Workflow configuration
 
@@ -145,6 +149,8 @@ jobs:
 This snippet is from the [label remover workflow](https://github.com/scikit-learn/scikit-learn/blob/9d39f57399d6f1f7d8e8d4351dbc3e9244b98d28/.github/workflows/cuda-label-remover.yml)
 we use in scikit-learn.
 
+(bonus-material)=
+
 ## Bonus Material
 
 For scikit-learn we have been using the GPU runner for about six weeks. So far we have stayed
@@ -170,3 +176,5 @@ by hand.
 The costs so far have been manageable and it has been worth spending the money as it removes
 a repetitive and tedious manual task from the reviewing workflow. However, it does require
 having the funds and a credit card.
+
+_This post was first published on [Tim Head's blog](https://betatim.github.io/posts/github-action-with-gpu/)._

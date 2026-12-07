@@ -1,24 +1,22 @@
 ---
 title: "Scientific Python awarded CZI grant to improve communications infrastructure & accessibility"
 date: 2022-11-08
-draft: false
 tags:
   [
-    "Scientific-Python",
-    "CZI",
+    "scientific-python",
+    "czi",
     "funding",
     "accessibility",
     "common-infrastructure",
   ]
 description: "New Scientific Python grant to focus on common web themes, adopting and promoting access-centered practices, translations, and interactivity of documentation."
-displayInList: true
 authors:
-  [
-    "Ralf Gommers",
-    "Stéfan van der Walt <stefanv>",
-    "Tania Allard",
-    "Jarrod Millman",
-  ]
+  - name: Ralf Gommers
+  - name: Stéfan van der Walt
+    github: stefanv
+    url: https://blog.scientific-python.org/authors/stefanv
+  - name: Tania Allard
+  - name: Jarrod Millman
 ---
 
 We are delighted to announce a [two-year grant](https://scientific-python.org/doc/scientific-python-community-and-communications-infrastructure-2022.pdf) from the Chan Zuckerberg Initiative (CZI) in support of the [Scientific Python project](https://scientific-python.org/).

@@ -1,16 +1,11 @@
 ---
 title: "Animated polar plot with oceanographic data"
 date: 2020-06-12T09:56:36+02:00
-draft: false
 description: "This post describes how to animate some oceanographic measurements in a tweaked polar plot"
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Kevin Balem"]
-resources:
-  - name: featuredImage
-    src: "thumbnail.png"
-    params:
-      showOnTop: false
+authors:
+  - name: Kevin Balem
+thumbnail: thumbnail.png
 ---
 
 The **ocean** is a key component of the Earth climate system. It thus needs a continuous real-time monitoring to help scientists better understand its dynamic and predict its evolution. All around the world, oceanographers have managed to join their efforts and set up a [Global Ocean Observing System](https://www.goosocean.org) among which [**Argo**](http://www.argo.ucsd.edu/) is a key component. Argo is a global network of nearly 4000 autonomous probes or floats measuring pressure, temperature and salinity from the surface to 2000m depth every 10 days. The localisation of these floats is nearly random between the 60th parallels (see live coverage [here](http://collab.umr-lops.fr/app/divaa/)). All data are collected by satellite in real-time, processed by several data centers and finally merged in a single dataset (collecting more than 2 millions of vertical profiles data) made freely available to anyone.

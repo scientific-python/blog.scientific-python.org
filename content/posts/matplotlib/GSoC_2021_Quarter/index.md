@@ -1,18 +1,18 @@
 ---
 title: "GSoC'21: Quarter Progress"
 date: 2021-08-03T18:48:00+05:30
-draft: false
-tags: ["News", "GSoC", "matplotlib"]
+tags: ["news", "gsoc", "matplotlib"]
 description: "Quarter Progress with Google Summer of Code 2021 project under NumFOCUS: Aitik Gupta"
-displayInList: true
-authors: ["Aitik Gupta"]
-
-resources:
-  - name: featuredImage
-    src: "AitikGupta_GSoC.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Aitik Gupta
+thumbnail: AitikGupta_GSoC.png
 ---
+
+```{image} AitikGupta_GSoC.png
+:alt: Four-panel meme of a man dancing. The panels are captioned FreeType 2, font, uhh, and FT2Font.
+:width: 320px
+:align: left
+```
 
 **“<ins>Matplotlib, I want 多个汉字 in between my text.</ins>”**
 
@@ -34,7 +34,7 @@ So if you don't have a font to render your Chinese characters, go ahead and inst
 
 ### Parse the fonts
 
-This is where things get interesting, and what my [previous writeup](../gsoc_2021_prequarter/) was all about..
+This is where things get interesting, and what my [previous writeup](../GSoC_2021_PreQuarter/index.md) was all about..
 
 > Parsing the whole family to get multiple fonts for given font properties
 
@@ -43,7 +43,7 @@ This is where things get interesting, and what my [previous writeup](../gsoc_202
 To give you an idea about how things used to work for Matplotlib:
 
 1. A single font was chosen _at draw time_
-   (fixed: re [previous writeup](../gsoc_2021_prequarter/))
+   (fixed: re [previous writeup](../GSoC_2021_PreQuarter/index.md))
 2. Every character displayed in your document was rendered by only that font
    (partially fixed: re <ins>_this writeup_</ins>)
 
@@ -158,4 +158,4 @@ Things work just fine for the Agg backend, but to generate a PDF/PS/SVG with mul
     </figure>
 </p>
 
-#### NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-quarter/).
+**NOTE: This blog post is also available at my [personal website](https://aitikgupta.github.io/gsoc-quarter/).**

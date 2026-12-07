@@ -1,11 +1,12 @@
 ---
 title: "Elliott Sales de Andrade hired as Matplotlib Software Research Engineering Fellow"
 date: 2020-03-20T15:51:00-04:00
-draft: false
 description: "We have hired Elliott Sales de Andrade as the Matplotlib Software Research Engineering Fellow supported by the Chan Zuckerberg Initiative Essential Open Source Software for Science"
-tags: ["News", "matplotlib"]
-authors: ["Thomas A Caswell", "Hannah Aizenman", "Elliott Sales de Andrade"]
-displayInList: true
+tags: ["news", "matplotlib"]
+authors:
+  - name: Thomas A Caswell
+  - name: Hannah Aizenman
+  - name: Elliott Sales de Andrade
 ---
 
 As has been discussed in detail in Nadia Eghbal's [Roads and Bridges](https://www.fordfoundation.org/work/learning/research-reports/roads-and-bridges-the-unseen-labor-behind-our-digital-infrastructure/), the CZI EOSS [program

@@ -1,11 +1,12 @@
 ---
 title: "Community Considerations Around AI Contributions"
 date: 2026-01-29
-draft: false
 description: "An attempt at exploring risks and impacts of LLMs and agents on our ecosystem, and how we, as a community, may agree upon common cultural norms and standards for integrating such technology into contributor pathways and workflows."
-tags: ["Scientific-Python", "AI"]
-displayInList: true
-authors: ["Stéfan van der Walt <stefanv>"]
+tags: ["scientific-python", "ai"]
+authors:
+  - name: Stéfan van der Walt
+    github: stefanv
+    url: https://blog.scientific-python.org/authors/stefanv
 summary: |
   In this post, we explore the risks around and impact of AI contributions on our ecosystem, and how we, as a community, may agree upon common cultural norms and standards for integrating such technologies into contributor pathways and workflows.
 ---

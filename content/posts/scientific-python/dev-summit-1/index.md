@@ -1,23 +1,23 @@
 ---
 title: "Developer Summit 1"
 date: 2023-07-09T18:24:17-07:00
-draft: false
 description: "Learn about the first Scientific Python Developer Summit."
-tags: ["Summit", "Scientific-Python"]
-displayInList: true
-authors: ["Jarrod Millman", "Brigitta Sipőcz", "Mridul Seth", "Juanita Gómez"]
-
-resources:
-  - name: featuredImage
-    src: "group.png"
-    params:
-      description: "Group picture of summit attendees."
-      showOnTop: true
+tags: ["summit", "scientific-python"]
+authors:
+  - name: Jarrod Millman
+  - name: Brigitta Sipőcz
+  - name: Mridul Seth
+  - name: Juanita Gómez
+thumbnail: group.png
 ---
 
-The first [Scientific Python Developer Summit](https://scientific-python.org/summits/developer/2023/) (May 22-26, 2023) brought together 34 developers at the eScience Institute at the University of Washington to develop shared infrastructure, documentation, tools, and recommendations for libraries in the Scientific Python ecosystem.
+```{image} group.png
+:alt: Group picture of summit attendees.
+:width: 320px
+:align: left
+```
 
-<!--more-->
+The first [Scientific Python Developer Summit](https://scientific-python.org/summits/developer/2023/) (May 22-26, 2023) brought together 34 developers at the eScience Institute at the University of Washington to develop shared infrastructure, documentation, tools, and recommendations for libraries in the Scientific Python ecosystem.
 
 ## Pre-summit planning
 
@@ -43,7 +43,7 @@ This work is part of a larger, [multi-year effort](https://scientific-python.org
 [sparse array API](https://github.com/scipy/scipy/pull/14822), which will eventually
 involve removing the sparse matrix API and eventually `np.matrix`.
 
-More details can be found in the [Developer Summit 1: Sparse](https://blog.scientific-python.org/scientific-python/dev-summit-1-sparse/) blog post.
+More details can be found in the [Developer Summit 1: Sparse](../dev-summit-1-sparse/index.md) blog post.
 
 ### Scientific Python Ecosystem Coordination documents
 

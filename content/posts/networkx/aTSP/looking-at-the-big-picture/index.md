@@ -1,19 +1,19 @@
 ---
 title: "Looking at the Big Picture"
 date: 2021-07-29
-draft: false
 description: "Prelimiaries for the final Asadpour algorithm function in NetworkX"
 tags: ["gsoc", "networkx", "traveling-salesman-problem"]
-displayInList: true
-authors: ["mjschwenne"]
-
-resources:
-  - name: featuredImage
-    src: "mjschwenne_GSoc.png"
-    params:
-      description: "Google Summer of Code Logo with NetworkX logo"
-      showOnTop: true
+authors:
+  - name: mjschwenne
+    github: mjschwenne
+thumbnail: mjschwenne_GSoC.png
 ---
+
+```{image} mjschwenne_GSoC.png
+:alt: Google Summer of Code Logo with NetworkX logo
+:width: 320px
+:align: left
+```
 
 Well, we're finally at the point in this GSoC project where the end is glimmering on the horizon.
 I have completed the Held Karp relaxation, generating a spanning tree distribution and now sampling from that distribution.
@@ -31,29 +31,29 @@ Recall that from the Asadpour paper the overview of the algorithm is
 >
 > **Output:** $O(\log n / \log \log n)$-approximation of the asymmetric traveling salesman problem instance described by $V$ and $c$.
 >
-> 1. Solve the Held-Karp LP relaxation of the ATSP instance to get an optimum extreme point solution $x^\*$.
->    Define $z^\*$ as in (5), making it a symmetrized and scaled down version of $x^\*$.
->    Vector $z^\*$ can be viewed as a point in the spanning tree polytope of the undirected graph on the support of $x^\*$ that one obtains after disregarding the directions of arcs (See Section 3.)
-> 2. Let $E$ be the support graph of $z^\*$ when the direction of the arcs are disregarded.
->    Find weights $\{\tilde{\gamma}\}\_{e \in E}$ such that the exponential distribution on the spanning trees, $\tilde{p}(T) \propto \exp(\sum\_{e \in T} \tilde{\gamma}\_e)$ (approximately) preserves the marginals imposed by $z^\*$, i.e. for any edge $e \in E$,
->    <center>$\sum\_{T \in \mathcal{T} : T \ni e} \tilde{p}(T) \leq (1 + \epsilon) z^\*\_e$,</center>
+> 1. Solve the Held-Karp LP relaxation of the ATSP instance to get an optimum extreme point solution $x^*$.
+>    Define $z^*$ as in (5), making it a symmetrized and scaled down version of $x^*$.
+>    Vector $z^*$ can be viewed as a point in the spanning tree polytope of the undirected graph on the support of $x^*$ that one obtains after disregarding the directions of arcs (See Section 3.)
+> 2. Let $E$ be the support graph of $z^*$ when the direction of the arcs are disregarded.
+>    Find weights $\{\tilde{\gamma}\}_{e \in E}$ such that the exponential distribution on the spanning trees, $\tilde{p}(T) \propto \exp(\sum_{e \in T} \tilde{\gamma}_e)$ (approximately) preserves the marginals imposed by $z^*$, i.e. for any edge $e \in E$,
+>    $$\sum_{T \in \mathcal{T} : T \ni e} \tilde{p}(T) \leq (1 + \epsilon) z^*_e,$$
 >    for a small enough value of $\epsilon$.
 >    (In this paper we show that $\epsilon = 0.2$ suffices for our purpose. See Section 7 and 8 for a description of how to compute such a distribution.)
-> 3. Sample $2\lceil \log n \rceil$ spanning trees $T_1, \dots, T\_{2\lceil \log n \rceil}$ from $\tilde{p}(.)$.
+> 3. Sample $2\lceil \log n \rceil$ spanning trees $T_1, \dots, T_{2\lceil \log n \rceil}$ from $\tilde{p}(.)$.
 >    For each of these trees, orient all its edges so as to minimize its cost with respect to our (asymmetric) cost function $c$.
->    Let $T^\*$ be the tree whose resulting cost is minimal among all of the sampled trees.
-> 4. Find a minimum cost integral circulation that contains the oriented tree $\vec{T}^\*$.
+>    Let $T^*$ be the tree whose resulting cost is minimal among all of the sampled trees.
+> 4. Find a minimum cost integral circulation that contains the oriented tree $\vec{T}^*$.
 >    Shortcut this circulation to a tour and output it. (See Section 4.)
 >
 > ---
 
 We are now firmly in the steps 3 and 4 area.
-Going all the way back to my post on 24 May 2021 titled [Networkx Function stubs](../networkx-function-stubs) the only function left is `asadpour_tsp`, the main function which needs to accomplish this entire algorithm.
+Going all the way back to my post on 24 May 2021 titled [Networkx Function stubs](../networkx-function-stubs/index.md) the only function left is `asadpour_tsp`, the main function which needs to accomplish this entire algorithm.
 But before we get to creating pseudo code for it there is still step 4 which needs a thorough examination.
 
 ## Circulation and Shortcutting
 
-Once we have sampled enough spanning trees from the graph and converted the minimum one into $\vec{T}^\*$ we need to find the minimum cost integral circulation in the graph which contains $\vec{T}^\*$.
+Once we have sampled enough spanning trees from the graph and converted the minimum one into $\vec{T}^*$ we need to find the minimum cost integral circulation in the graph which contains $\vec{T}^*$.
 While NetworkX a minimum cost circulation function, namely, [`min_cost_flow`](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.flow.min_cost_flow.html), it is not suitable for the Asadpour algorithm out of the box.
 The problem here is that we do not have node demands, we have edge demands.
 However, after some reading and discussion with one of my mentors Dan, we can convert the current problem into one which can be solved using the `min_cost_flow` function.
@@ -61,9 +61,9 @@ However, after some reading and discussion with one of my mentors Dan, we can co
 The problem that we are trying to solve is called the minimum cost circulation problem and the one which `min_cost_flow` is able to solve is the, well, minimum cost flow problem.
 As it happens, these are equivalent problems, so I can convert the minimum cost circulation into a minimum cost flow problem by transforming the minimum edge demands into node demands.
 
-Recall that at this point we have a directed minimum sampled spanning tree $\vec{T}^\*$ and that the flow through each of the edges in $\vec{T}^\*$ needs to be at least one.
-From the perspective of a flow problem, $\vec{T}^\*$ is moving some flow around the graph.
-However, in order to augment $\vec{T}^\*$ into an Eulerian graph so that we can walk it, we need to counteract this flow so that the net flow for each node is 0 $(f(\delta^+(v)) = f(\delta^-(v))$ in the Asadpour paper).
+Recall that at this point we have a directed minimum sampled spanning tree $\vec{T}^*$ and that the flow through each of the edges in $\vec{T}^*$ needs to be at least one.
+From the perspective of a flow problem, $\vec{T}^*$ is moving some flow around the graph.
+However, in order to augment $\vec{T}^*$ into an Eulerian graph so that we can walk it, we need to counteract this flow so that the net flow for each node is 0 $(f(\delta^+(v)) = f(\delta^-(v))$ in the Asadpour paper).
 
 So, we find the net flow of each node and then assign its demand to be the negative of that number so that the flow will balance at the node in question.
 If the total flow at any node $i$ is $\delta^+(i) - \delta^-(i)$ then the demand we assign to that node is $\delta^-(i) - \delta^+(i)$.
@@ -71,8 +71,8 @@ Once we assign the demands to the nodes we can temporarily ignore the edge lower
 
 For more information on the conversion process, please see [2].
 
-After the minimum flow is found, we take the support of the flow and add it to the $\vec{T}^\*$ to create a multigraph $H$.
-Now we know that $H$ is weakly connected (it contains $\vec{T^\*}$) and that it is Eulerian because for every node the in-degree is equal to the out-degree.
+After the minimum flow is found, we take the support of the flow and add it to the $\vec{T}^*$ to create a multigraph $H$.
+Now we know that $H$ is weakly connected (it contains $\vec{T^*}$) and that it is Eulerian because for every node the in-degree is equal to the out-degree.
 A closed eulerian walk or eulerian circuit can be found in this graph with [`eulerian_circuit`](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.euler.eulerian_circuit.html).
 
 Here is an example of this process on a simple graph.
@@ -95,7 +95,7 @@ def asadpour_tsp
 ```
 
 This is exactly what we'd expect, take a complete graph $G$ satisfying the triangle inequality and return the edges in the approximate solution to the asymmetric traveling salesman problem.
-Recall from my post [Networkx Function Stubs](../networkx-function-stubs) what the primary traveling salesman function, `traveling_salesman_problem` will ensure that we are given a complete graph that follows the triangle inequality by using all-pairs shortest path calculations and will handle if we are expected to return a true cycle or only a path.
+Recall from my post [Networkx Function Stubs](../networkx-function-stubs/index.md) what the primary traveling salesman function, `traveling_salesman_problem` will ensure that we are given a complete graph that follows the triangle inequality by using all-pairs shortest path calculations and will handle if we are expected to return a true cycle or only a path.
 
 The first step in the Asadpour algorithm is the Held Karp relaxation.
 I am planning on editing the flow of the algorithm here a bit.

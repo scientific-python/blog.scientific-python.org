@@ -1,18 +1,18 @@
 ---
 title: "Draw all graphs of N nodes"
 date: 2020-05-07T09:05:32+01:00
-draft: false
 description: "A fun project about drawing all possible differently-looking (not isomorphic) graphs of N nodes."
 tags: ["tutorials", "graphs", "matplotlib"]
-authors: ["Arseny Khakhalin"]
-displayInList: true
-
-resources:
-  - name: featuredImage
-    src: "thumbnail.png"
-    params:
-      showOnTop: true
+authors:
+  - name: Arseny Khakhalin
+thumbnail: thumbnail.png
 ---
+
+```{image} thumbnail.png
+:alt: A grid of many small drawings of graphs, each with a different arrangement of nodes and edges
+:width: 320px
+:align: left
+```
 
 The other day I was homeschooling my kids, and they asked me: "Daddy, can you draw us all possible non-isomorphic graphs of 3 nodes"? Or maybe I asked them that? Either way, we happily drew all possible graphs of 3 nodes, but already for 4 nodes it got hard, and for 5 nodes - [plain impossible](https://www.graphclasses.org/smallgraphs.html#nodes5)!
 

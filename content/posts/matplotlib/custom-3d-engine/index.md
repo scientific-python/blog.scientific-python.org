@@ -1,17 +1,11 @@
 ---
 title: "Custom 3D engine in Matplotlib"
 date: 2019-12-18T09:05:32+01:00
-draft: false
 description: "3D rendering is really easy once you've understood a few concepts. To demonstrate that, we'll design a simple custom 3D engine that with 60 lines of Python and one Matplotlib call. That is, we'll render the bunny without using the 3D axis."
-tags: ["tutorials", "3D", "matplotlib"]
-authors: ["Nicolas P. Rougier"]
-displayInList: true
-
-resources:
-  - name: featuredImage
-    src: "thumbnail.png"
-    params:
-      showOnTop: false
+tags: ["tutorials", "3d", "matplotlib"]
+authors:
+  - name: Nicolas P. Rougier
+thumbnail: thumbnail.png
 ---
 
 ![A colourful outline of a bunny.](bunny.jpg)
@@ -156,7 +150,7 @@ V /= V[:,3].reshape(-1,1)
 
 Now we can display the result again ([bunny-2.py](bunny-2.py)):
 
-![](bunny-2.png)
+![A tangle of thin grey lines that fills the figure. The bunny cannot be made out.](bunny-2.png)
 
 Oh, weird result. What's wrong? What is wrong is that the camera is actually
 inside the bunny. To have a proper rendering, we need to move the bunny away
@@ -174,7 +168,7 @@ V /= V[:,3].reshape(-1,1)
 
 An now you should obtain ([bunny-3.py](bunny-3.py)):
 
-![](bunny-3.png)
+![Wireframe of a bunny seen from the side.](bunny-3.png)
 
 # Model, view, projection (MVP)
 
@@ -227,18 +221,18 @@ V /= V[:,3].reshape(-1,1)
 
 You should obtain ([bunny-4.py](bunny-4.py)):
 
-![](bunny-4.png)
+![Wireframe of the bunny drawn with perspective, seen from the front.](bunny-4.png)
 
 Let's now play a bit with the aperture such that you can see the difference.
 Note that we also have to adapt the distance to the camera in order for the bunnies to have the same apparent size ([bunny-5.py](bunny-5.py)):
 
-![](bunny-5.png)
+![Four wireframe bunnies drawn with apertures of 25, 40, 65, and 80.](bunny-5.png)
 
 # Depth sorting
 
 Let's try now to fill the triangles ([bunny-6.py](bunny-6.py)):
 
-![](bunny-6.png)
+![The bunny with its triangles filled in light grey. Triangles at the back show through those at the front.](bunny-6.png)
 
 As you can see, the result is "interesting" and totally wrong. The problem is
 that the PolyCollection will draw the triangles in the order they are given
@@ -259,7 +253,7 @@ T = T[I,:]
 
 And now everything is rendered right ([bunny-7.py](bunny-7.py)):
 
-![](bunny-7.png)
+![The bunny with its triangles filled in light grey and drawn from back to front, so that it looks solid.](bunny-7.png)
 
 Let's add some colors using the depth buffer. We'll color each triangle
 according to it depth. The beauty of the PolyCollection object is that you can
@@ -276,7 +270,7 @@ T, C = T[I,:], C[I,:]
 
 And now everything is rendered right ([bunny-8.py](bunny-8.py)):
 
-![](bunny-8.png)
+![The bunny with its triangles coloured by depth, from yellow at the front to dark purple at the back.](bunny-8.png)
 
 The final script is 57 lines (but hardly readable):
 
@@ -343,8 +337,8 @@ plt.show()
 Now it's your turn to play. Starting from this simple script, you can achieve
 interesting results:
 
-![](checkered-sphere.png)
-![](platonic-solids.png)
-![](surf.png)
-![](bar.png)
-![](contour.png)
+![A sphere covered in a black and white chequered pattern.](checkered-sphere.png)
+![The five Platonic solids drawn as translucent shapes: tetrahedron, cube, octahedron, dodecahedron, and icosahedron.](platonic-solids.png)
+![A 3D surface plot of a bell-shaped peak.](surf.png)
+![A 3D bar plot of a bell-shaped peak.](bar.png)
+![A 3D plot of stacked filled contours that form two peaks and a dip.](contour.png)

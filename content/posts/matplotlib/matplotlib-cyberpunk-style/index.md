@@ -1,17 +1,11 @@
 ---
 title: "Matplotlib Cyberpunk Style"
 date: 2020-03-27T20:26:07+01:00
-draft: false
 description: "Futuristic neon glow for your next data visualization"
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Dominik Haitz"]
-
-resources:
-  - name: featuredImage
-    src: "figures/5.png"
-    params:
-      showOnTop: false
+authors:
+  - name: Dominik Haitz
+thumbnail: figures/5.png
 ---
 
 ![A line graph styled with a dark background and neon glowing lines in the style of Cyberpunk.](figures/5.png)

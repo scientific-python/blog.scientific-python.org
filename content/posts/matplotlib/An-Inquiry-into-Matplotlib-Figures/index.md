@@ -1,18 +1,18 @@
 ---
 title: "An Inquiry Into Matplotlib's Figures"
 date: 2019-12-24T11:25:42+05:30
-draft: false
 description: "This guide dives deep into the inner workings of Matplotlib's Figures, Axes, subplots and the very amazing GridSpec!"
 tags: ["tutorials", "matplotlib"]
-displayInList: true
-authors: ["Akash Palrecha"]
-resources:
-  - name: featuredImage
-    src: "cover.png"
-    params:
-      description: "Cover Image"
-      showOnTop: true
+authors:
+  - name: Akash Palrecha
+thumbnail: cover.png
 ---
+
+```{image} cover.png
+:alt: Cover Image
+:width: 320px
+:align: left
+```
 
 # Preliminaries
 

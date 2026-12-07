@@ -3,16 +3,9 @@ title: "Matplotlib in Data Driven SEO"
 date: 2019-12-04T17:23:24+01:00
 description: "At Whites Agency we analyze big unstructured data to increases client's online visibility. We share our story of how we used Matplotlib to present the complicated data in a simple and reader-friendly way."
 tags: ["industry", "matplotlib"]
-draft: false
-displayInMenu: false
-displayInList: true
-authors: ["Whites Agency"]
-
-resources:
-  - name: featuredImage
-    src: "featuredImage.png"
-    params:
-      showOnTop: false
+authors:
+  - name: Whites Agency
+thumbnail: featuredImage.png
 ---
 
 ![A collection of visualizations displaying search engine optimization statistics including 1) a pie chart showing last minute is most popular 2) a bar chart showing popularity on different sites 3) a collection of circles displaying the frequency of sites that have features such as sitelinks and prices 4) a line chart displaying the google search rank for a collection of single word queries from first to twentieth.](fig4.jpg)
