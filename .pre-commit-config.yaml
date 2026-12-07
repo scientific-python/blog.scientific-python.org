@@ -35,12 +35,6 @@ repos:
     hooks:
       - id: blacken-docs
 
-  - repo: https://github.com/asottile/pyupgrade
-    rev: 32151ac97cbfd7f9dcd22e49516fb32266db45b4 # frozen: v3.16.0
-    hooks:
-      - id: pyupgrade
-        args: [--py38-plus]
-
   - repo: https://github.com/codespell-project/codespell
     rev: "193cd7d27cd571f79358af09a8fb8997e54f8fff" # frozen: v2.3.0
     hooks:

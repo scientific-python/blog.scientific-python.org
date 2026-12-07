@@ -21,6 +21,8 @@ Learn how you can help the community grow and become a member of the team.
 
 ```{listing}
 :path: posts/**/index.md
-:display: summary
+:display: posts
 :limit: 8
 ```
+
+[Browse all posts](posts.md)

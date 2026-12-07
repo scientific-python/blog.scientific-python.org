@@ -1,8 +1,3 @@
----
-_build:
-  list: never
----
-
 # NetworkX posts
 
 This directory contains the posts related to NetworkX.
@@ -32,3 +27,7 @@ e.g.
 ```yaml
 tags: ["gsoc", "networkx", "<my-project-name>"]
 ```
+
+To give the series its own page that lists its posts, copy `aTSP.md` to
+`<my-project-name>.md`, change its title and path, and add it to the table of
+contents in `content/myst.yml`, next to the other series.

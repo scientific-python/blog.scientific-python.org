@@ -8,9 +8,12 @@ project:
   title: Scientific Python Blog
   description: Posts from the Scientific Python community
   plugins:
-    # Provides the `listing` directive that renders the post list on the front page.
-    # Lists are combined across `extends`, so this adds to the theme's plugins.
+    - type: executable
+      path: tools/listing_pages.py
     - https://github.com/myst-contrib/myst-listing/releases/download/v0.1.17/plugin.mjs
+    # must come after myst-listing
+    - post-list.mjs
+    - post-tags.mjs
   error_rules:
     # author name is a handle
     - rule: valid-page-frontmatter
@@ -29,8 +32,57 @@ project:
         - 537e36408079cafa54005f6ba1292b2f
   toc:
     - file: index.md
-    # Everything below is built so that the front page can link to it, but is
-    # kept out of the navigation. These pages are still in their Hugo form.
+    - file: posts.md
+      children:
+        - file: posts/awkward.md
+          children:
+            - pattern: posts/awkward/**/index.md
+        - file: posts/community-stories.md
+          children:
+            - pattern: posts/community-stories/**/index.md
+        - file: posts/matplotlib.md
+          children:
+            - pattern: posts/matplotlib/**/index.md
+        - file: posts/mplhep.md
+          children:
+            - pattern: posts/mplhep/**/index.md
+        - file: posts/networkx.md
+          children:
+            - file: posts/networkx/aTSP.md
+              children:
+                - pattern: posts/networkx/aTSP/**/index.md
+            - file: posts/networkx/outreachy2023.md
+              children:
+                - pattern: posts/networkx/outreachy2023/**/index.md
+            - file: posts/networkx/vf2pp.md
+              children:
+                - pattern: posts/networkx/vf2pp/**/index.md
+            - pattern: posts/networkx/**/index.md
+        - file: posts/numpy.md
+          children:
+            - pattern: posts/numpy/**/index.md
+        - file: posts/optree.md
+          children:
+            - pattern: posts/optree/**/index.md
+        - file: posts/scientific-python.md
+          children:
+            - pattern: posts/scientific-python/**/index.md
+        - file: posts/scikit-learn.md
+          children:
+            - pattern: posts/scikit-learn/**/index.md
+        - file: posts/scipy.md
+          children:
+            - file: posts/scipy/internships.md
+              children:
+                - pattern: posts/scipy/internships/**/index.md
+            - pattern: posts/scipy/**/index.md
+    # written by tools/listing_pages.py
+    - file: authors.md
+      children:
+        - pattern: authors/*.md
+    - pattern: tags/*.md
+      hidden: true
+    # still in Hugo form
     - file: about/submit.md
       hidden: true
     - file: about/review.md
@@ -39,9 +91,6 @@ project:
       hidden: true
     - file: about/roadmap.md
       hidden: true
-    - pattern: posts/**/index.md
-      hidden: true
-      searchable: true
 
 site:
   title: Scientific Python Blog
