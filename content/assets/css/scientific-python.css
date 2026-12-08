@@ -321,6 +321,7 @@ h4 {
   --myst-color-bg: #14181e;
   --myst-color-bg-secondary: #222832;
   --myst-color-surface: #29313d;
+  /* PST colour #364150 doesn't have right contrast for our search box */
   --myst-color-surface-hover: #2f3846;
   --myst-color-text: #ced6dd;
   --myst-color-text-secondary: #9ca4af;
