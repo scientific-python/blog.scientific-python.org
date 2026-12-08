@@ -1,3 +1,6 @@
+/* logo text font of the Hugo theme */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@700&display=swap");
+
 body {
   display: flex;
   flex-direction: column;
@@ -332,4 +335,60 @@ h4 {
   --myst-color-inverse-bg: #ced6dd;
   --myst-color-inverse-text: #14181e;
   --myst-color-code: #f3c7ee;
+}
+
+/* PyData Sphinx Theme fonts and heading sizes, as on the Hugo site */
+/* Brought over from https://github.com/scientific-python/scientific-python-hugo-theme/blob/b42d2727e759868dc08fa067825bf20ee51c45f6/assets/theme-css/pst/variables/_fonts.scss */
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: SFMono-Regular, Menlo, Consolas, Monaco, "Liberation Mono",
+    "Lucida Console", monospace;
+}
+
+.myst-home-link span {
+  font-family: Lato, sans-serif;
+  letter-spacing: normal;
+}
+
+/* the theme sets these in a light weight */
+.myst-breadcrumbs {
+  font-weight: 700;
+}
+
+.myst-fm-block-date-doi {
+  font-weight: 400;
+}
+
+/* page title and headings in the text, not those the theme adds */
+.article
+  :is(h1, h2, h3, h4, h5, h6):is(.myst-fm-block-title, :not([class*="myst-"])) {
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.15;
+
+  &:is(h1) {
+    font-size: 2.625rem;
+  }
+  &:is(h2) {
+    font-size: 2.125rem;
+  }
+  &:is(h3) {
+    font-size: 1.75rem;
+  }
+  &:is(h4) {
+    font-size: 1.5rem;
+  }
+  &:is(h5) {
+    font-size: 1.25rem;
+  }
+  &:is(h6) {
+    font-size: 1rem;
+  }
 }
