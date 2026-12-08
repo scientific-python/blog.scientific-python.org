@@ -245,3 +245,14 @@ h4 {
       [page-inset-end page-end screen-inset-end screen-end];
   }
 }
+
+/* gutters */
+/* TODO add gutter option to grid directive: https://github.com/jupyter-book/mystmd/blob/c5cd9dfb996c54f30bf64338ba7d0f3f373da9af/packages/myst-ext-grid/src/index.ts#L24-L32 */
+.myst-grid.home-cards {
+  gap: 1.5rem;
+}
+
+.myst-grid.post-list {
+  gap: 2.5rem 3rem;
+  padding-top: 1.5rem;
+}
