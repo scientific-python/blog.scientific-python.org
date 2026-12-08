@@ -230,3 +230,18 @@ h4 {
 .dark .hljs-doctag {
   color: #57a64a;
 }
+
+/* centre pages that have no outline, i.e., fewer than two headings */
+/* I don't like this; TODO open an issue for left skew */
+@media (min-width: 1024px) {
+  .article.content:not(:has(> :is(h1, h2, h3, h4) ~ :is(h1, h2, h3, h4))) {
+    grid-template-columns:
+      [screen-start]
+      max(2rem, 50% - 33rem)
+      [screen-inset-start page-start page-inset-start body-outset-start body-start body-inset-start middle-start gutter-left-start gutter-left-end gutter-right-start]
+      1fr
+      [gutter-right-end middle-end body-inset-end body-end body-outset-end]
+      max(2rem, 50% - 33rem)
+      [page-inset-end page-end screen-inset-end screen-end];
+  }
+}
