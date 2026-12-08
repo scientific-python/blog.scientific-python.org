@@ -270,3 +270,65 @@ h4 {
     margin: 0.5rem auto;
   }
 }
+
+/* PyData Sphinx Theme colours, as on the Hugo site */
+/* Brought over from https://github.com/pydata/pydata-sphinx-theme/blob/732f69541616fd4323a0dac815626ea646c9f3c9/src/pydata_sphinx_theme/assets/styles/variables/_color.scss */
+/* https://myst-theme.netlify.app/theming */
+:root {
+  --myst-color-link: #0a7d91;
+  --myst-color-link-hover: #8045e5;
+  --myst-color-link-underline: #0a7d91;
+  --myst-color-active: #0a7d91;
+  --myst-color-active-bg: #0a7d9133;
+  --myst-color-active-surface: #d0ecf1;
+  --myst-color-primary: #0a7d91;
+  --myst-color-primary-hover: #085d6c;
+  --myst-color-focus-ring: #0a7d91;
+  --myst-color-focus-outline: #d0ecf1;
+  --myst-color-accent-text: #085d6c;
+  --myst-color-accent-surface: #d0ecf1;
+  --myst-color-accent-surface-border: #0a7d91;
+  --myst-color-accent-surface-text: #222832;
+  --myst-color-bg: #ffffff;
+  --myst-color-bg-secondary: #f9f9fa;
+  --myst-color-surface: #f3f4f5;
+  --myst-color-surface-hover: #e5e7ea;
+  --myst-color-text: #222832;
+  --myst-color-text-secondary: #48566b;
+  --myst-color-text-tertiary: #48566b;
+  --myst-color-prose-body: #222832;
+  --myst-color-border: #d1d5da;
+  --myst-color-border-strong: #9ca4af;
+  --myst-color-inverse-bg: #222832;
+  --myst-color-code: #912583;
+}
+
+.dark {
+  --myst-color-link: #3fb1c5;
+  --myst-color-link-hover: #9c5ffd;
+  --myst-color-link-underline: #3fb1c5;
+  --myst-color-active: #3fb1c5;
+  --myst-color-active-bg: #3fb1c533;
+  --myst-color-active-surface: #042c33;
+  --myst-color-primary: #3fb1c5;
+  --myst-color-primary-hover: #abdde6;
+  --myst-color-focus-ring: #3fb1c5;
+  --myst-color-focus-outline: #3fb1c5;
+  --myst-color-accent-text: #3fb1c5;
+  --myst-color-accent-surface: #042c33;
+  --myst-color-accent-surface-border: #3fb1c5;
+  --myst-color-accent-surface-text: #ced6dd;
+  --myst-color-bg: #14181e;
+  --myst-color-bg-secondary: #222832;
+  --myst-color-surface: #29313d;
+  --myst-color-surface-hover: #2f3846;
+  --myst-color-text: #ced6dd;
+  --myst-color-text-secondary: #9ca4af;
+  --myst-color-text-tertiary: #9ca4af;
+  --myst-color-prose-body: #ced6dd;
+  --myst-color-border: #48566b;
+  --myst-color-border-strong: #677384;
+  --myst-color-inverse-bg: #ced6dd;
+  --myst-color-inverse-text: #14181e;
+  --myst-color-code: #f3c7ee;
+}
