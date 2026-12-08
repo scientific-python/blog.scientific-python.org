@@ -72,7 +72,7 @@ Located in `content/`, and listed under `plugins` in `content/myst.yml`.
 
 Not a plugin, but part of the build:
 
-- `tools/atom_feed.py`: writes the Atom feeds after MyST has built the site, which are `atom.xml` for all posts and `tags/[tag]/atom.xml` for each tag
+- `tools/atom_feed.py`: writes the Atom feeds after MyST has built the site, which are `atom.xml` for all posts, and an `atom.xml` under the address of each tag, project, and author
 
 ### Accessibility
 

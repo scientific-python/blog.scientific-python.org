@@ -89,6 +89,17 @@ def load_posts():
     return sorted(posts, key=lambda post: (post["date"], post["address"]), reverse=True)
 
 
+def listing_pages(kind):
+    """Address and title of the built project pages or author pages."""
+    pages = []
+    for path in sorted(PAGES.glob(f"{kind}.*.json")):
+        page = json.loads(path.read_text(encoding="utf-8"))
+        if not page["slug"].endswith(".index"):
+            address = "/" + page["slug"].replace(".", "/")
+            pages.append((address, page["frontmatter"]["title"]))
+    return pages
+
+
 def write_feed(posts, title, page, feed, previous):
     fg = FeedGenerator()
     fg.id(SITE_URL + feed.removesuffix("atom.xml"))
@@ -136,8 +147,19 @@ def main():
             tagged, f"{tag} on {TITLE}", f"/tags/{tag_slug(tag)}", feed, previous
         )
 
+    projects = listing_pages("posts")
+    for page, title in projects:
+        inside = [post for post in posts if post["address"].startswith(page + "/")]
+        write_feed(inside, f"{title} on {TITLE}", page, f"{page}/atom.xml", previous)
+
+    authors = listing_pages("authors")
+    for page, name in authors:
+        written = [post for post in posts if name in post["authors"]]
+        write_feed(written, f"{name} on {TITLE}", page, f"{page}/atom.xml", previous)
+
     print(
-        f"Wrote {len(posts)} posts to atom.xml, and a feed for each of {len(tags)} tags"
+        f"Wrote {len(posts)} posts to atom.xml, and a feed for each of "
+        f"{len(tags)} tags, {len(projects)} projects, and {len(authors)} authors"
     )
 
 
