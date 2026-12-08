@@ -256,3 +256,17 @@ h4 {
   gap: 2.5rem 3rem;
   padding-top: 1.5rem;
 }
+
+/* team grids */
+/* TODO: open issue in scientific-python/scientific-python-myst-theme: team-grid has no class to style, and its cards are not centred */
+.myst-grid:has(> .myst-card img[alt^="Avatar of"]) {
+  gap: 2rem;
+
+  & .myst-card {
+    text-align: center;
+  }
+
+  & :is(picture, img, p) {
+    margin: 0.5rem auto;
+  }
+}
