@@ -434,3 +434,28 @@ pre {
   align-self: center;
   margin-right: -0.3em;
 }
+
+/* fewer underlines */
+/* WCAG F73: links beside plain text are bold as well as coloured */
+/* https://www.w3.org/WAI/WCAG22/Techniques/failures/F73 */
+.post-list-title a,
+.post-list-meta a,
+.post-list-tags a,
+.post-tags a {
+  text-decoration-line: none;
+}
+
+.post-list-title a {
+  font-weight: inherit;
+}
+
+.post-list-meta a {
+  font-weight: 600;
+}
+
+.post-list-title a:is(:hover, :focus-visible),
+.post-list-meta a:is(:hover, :focus-visible),
+.post-list-tags a:is(:hover, :focus-visible),
+.post-tags a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+}
