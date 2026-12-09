@@ -459,3 +459,18 @@ pre {
 .post-tags a:is(:hover, :focus-visible) {
   text-decoration-line: underline;
 }
+
+/* authors and tags above the summary, which the theme puts first */
+/* xref https://github.com/jupyter-book/myst-theme/issues/639 */
+/* TODO: open issue in jupyter-book/myst-theme, plugins cannot add content above the summary */
+.article.content:has(> .post-meta) > .myst-fm-parts {
+  order: 1;
+}
+
+.article.content > .post-meta ~ * {
+  order: 2;
+}
+
+.article.content:has(> .post-meta) > .myst-fm-block {
+  margin-bottom: 0.5rem;
+}
