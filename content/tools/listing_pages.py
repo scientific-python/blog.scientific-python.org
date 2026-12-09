@@ -40,6 +40,7 @@ def slug(text):
 def tag_slug(tag):
     name = slug(tag)
     # MyST drops leading digits from page names
+    # "3" in "3d" is getting dropped. somewhat related to https://github.com/jupyter-book/mystmd/issues/1648
     return f"tag-{name}" if name[:1].isdigit() else name
 
 

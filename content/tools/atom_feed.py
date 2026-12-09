@@ -141,11 +141,10 @@ def main():
     tags = sorted({tag for post in posts for tag in post["tags"]})
     for tag in tags:
         tagged = [post for post in posts if tag in post["tags"]]
-        # same address as on the Hugo site
-        feed = f"/tags/{tag}/atom.xml"
-        write_feed(
-            tagged, f"{tag} on {TITLE}", f"/tags/{tag_slug(tag)}", feed, previous
-        )
+        page = f"/tags/{tag_slug(tag)}"
+        # beside the tag page, and at its old address if that differs
+        for feed in dict.fromkeys([f"{page}/atom.xml", f"/tags/{tag}/atom.xml"]):
+            write_feed(tagged, f"{tag} on {TITLE}", page, feed, previous)
 
     projects = listing_pages("posts")
     for page, title in projects:

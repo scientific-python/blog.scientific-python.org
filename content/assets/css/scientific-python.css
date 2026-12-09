@@ -489,3 +489,52 @@ pre {
     font-size: 1rem;
   }
 }
+
+/* feed links */
+/* xref https://github.com/jupyter-book/mystmd/issues/1361 */
+/* xref https://github.com/jupyter-book/mystmd/pull/1432 */
+/* TODO: use MyST icon roles for all icons here once the CLI registers them: https://github.com/jupyter-book/mystmd/blob/c5cd9dfb996c54f30bf64338ba7d0f3f373da9af/packages/myst-cli/src/process/myst.ts#L50 */
+/* or let's improve myst-contrib/myst-iconify? it embeds icons as images :/ */
+:is(h1, h2) a[href$="/atom.xml"]::before,
+.myst-top-nav a[href="/atom.xml"]::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M0 64c0-17.7 14.3-32 32-32 229.8 0 416 186.2 416 416 0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96 14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM32 160c159.1 0 288 128.9 288 288 0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224-17.7 0-32-14.3-32-32s14.3-32 32-32z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M0 64c0-17.7 14.3-32 32-32 229.8 0 416 186.2 416 416 0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96 14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM32 160c159.1 0 288 128.9 288 288 0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224-17.7 0-32-14.3-32-32s14.3-32 32-32z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* icon only, the text stays for screen readers */
+:is(h1, h2) a[href$="/atom.xml"],
+.myst-top-nav a[href="/atom.xml"] {
+  font-size: 0;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
+
+:is(h1, h2) a[href$="/atom.xml"] {
+  display: inline-flex;
+  vertical-align: middle;
+
+  &::before {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+/* lists without a heading draw the page title, with the feed link in it */
+.article.content:has(.post-listing > h1) .myst-fm-block-title {
+  display: none;
+}
+
+.article.content:has(.post-listing > h1) > .myst-fm-block {
+  margin-bottom: 0;
+}
+
+.post-listing > h1 {
+  margin-top: 0;
+}

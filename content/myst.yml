@@ -79,12 +79,12 @@ project:
               children:
                 - pattern: posts/scipy/internships/**/index.md
             - pattern: posts/scipy/**/index.md
+        # written by tools/listing_pages.py
+        - pattern: tags/*.md
     # written by tools/listing_pages.py
     - file: authors.md
       children:
         - pattern: authors/*.md
-    - pattern: tags/*.md
-      hidden: true
     - file: about/index.md
       children:
         - file: about/submit.md
@@ -103,6 +103,10 @@ site:
       url: https://learn.scientific-python.org/
     - title: Tools
       url: https://tools.scientific-python.org
+    # FIXME: navbar_end issues: hidden below 1280px, replaces the inherited footer parts, image needs a dark mode rule
+    # xref https://github.com/jupyter-book/myst-theme/issues/362
+    - title: Feed
+      url: /atom.xml
   options:
     logo: assets/images/logo.svg
     logo_text: Scientific Python Blog
