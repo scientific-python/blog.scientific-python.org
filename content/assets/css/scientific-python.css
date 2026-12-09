@@ -474,3 +474,18 @@ pre {
 .article.content:has(> .post-meta) > .myst-fm-block {
   margin-bottom: 0.5rem;
 }
+
+/* TODO: open issue in jupyter-book/myst-theme, the theme fixes this title */
+#summary.myst-abstract-title {
+  font-size: 0;
+
+  &::before {
+    content: "Summary";
+    content: "Summary" / "";
+    font-size: 1rem;
+  }
+
+  & a {
+    font-size: 1rem;
+  }
+}
