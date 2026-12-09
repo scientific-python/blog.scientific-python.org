@@ -48,6 +48,8 @@ function frontmatterText(path) {
 
 const unquote = (value) => value.trim().replace(/^(["'])(.*)\1$/, '$2');
 
+// xref https://github.com/jupyter-book/mystmd/issues/2613
+// TODO: drop these readers once plugins get page frontmatter
 // transforms get no frontmatter, so read simple YAML lists by hand
 export function frontmatterList(path, key) {
   const text = frontmatterText(path);
@@ -63,6 +65,17 @@ export function frontmatterList(path, key) {
   return [];
 }
 
+// the names in `authors: [- name: ...]`
+export function frontmatterAuthors(path) {
+  const block = frontmatterText(path).match(/^authors:[ \t]*\r?\n((?:[ \t]+.*\r?\n?)+)/m)?.[1] ?? '';
+  return [...block.matchAll(/^[ \t]*-[ \t]+name:[ \t]*(.+)$/gm)].map((match) => unquote(match[1]));
+}
+
+export function pageTitle(path) {
+  const title = frontmatterText(path).match(/^title:[ \t]*(.+)$/m)?.[1];
+  return title ? unquote(title) : '';
+}
+
 export function authorPages() {
   const pages = new Map();
   let files = [];
@@ -72,8 +85,8 @@ export function authorPages() {
     return pages;
   }
   for (const file of files.filter((name) => name.endsWith('.md'))) {
-    const title = frontmatterText(`authors/${file}`).match(/^title:[ \t]*(.+)$/m)?.[1];
-    if (title) pages.set(unquote(title), `/authors/${file}`);
+    const title = pageTitle(`authors/${file}`);
+    if (title) pages.set(title, `/authors/${file}`);
   }
   return pages;
 }

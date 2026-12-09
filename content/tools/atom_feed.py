@@ -40,8 +40,8 @@ def content(address):
     body = soup.new_tag("div")
     body.extend(soup.find(id="skip-to-article").find_next_siblings())
 
-    # site chrome: tag row, copy buttons, link icons, heading anchors
-    for node in body.select(".post-tags, button, a svg, a[aria-label^='Link to']"):
+    # site chrome: author and tag rows, copy buttons, link icons, heading anchors
+    for node in body.select(".post-meta, button, a svg, a[aria-label^='Link to']"):
         node.decompose()
     # the comments heading from post-comments.mjs, and its widget
     comments = body.find(id="post-comments")
