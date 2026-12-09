@@ -37,10 +37,6 @@ export function tagList(tags, className, style = {}) {
   };
 }
 
-export function joined(nodes, separator) {
-  return nodes.flatMap((node, i) => (i ? [{ type: 'text', value: separator }, node] : [node]));
-}
-
 export function postPath(vfile) {
   const source = relative(process.cwd(), vfile.path).split('\\').join('/');
   return source.match(/^(posts\/.+)\/index\.md$/)?.[1];

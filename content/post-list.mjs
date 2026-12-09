@@ -1,7 +1,7 @@
 // `posts` display for myst-listing, load after it
 // https://contrib.mystmd.org/myst-listing/develop/extending
 import { dirname, relative, resolve } from 'node:path';
-import { authorPages, joined, tagList } from './post-shared.mjs';
+import { authorPages, tagList } from './post-shared.mjs';
 
 const DISPLAY = 'posts';
 const PARTS = ['date', 'authors', 'description', 'thumbnail', 'tags'];
@@ -65,10 +65,10 @@ function renderPost(item, vfile, show, pages) {
     : [];
   const tags = show.has('tags') ? (item.tags ?? []) : [];
 
+  // icons come from the stylesheet
   const meta = [
-    date && text(dateFormat.format(date)),
-    authors.length > 0 && text(date ? ' by ' : 'By '),
-    ...joined(authors, ', '),
+    ...authors.map((author) => ({ type: 'span', class: 'post-author', children: [author] })),
+    date && { type: 'span', class: 'post-date', children: [text(dateFormat.format(date))] },
   ].filter(Boolean);
 
   const summary = [];
