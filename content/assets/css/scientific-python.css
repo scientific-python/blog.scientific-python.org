@@ -543,3 +543,11 @@ pre {
 .myst-grid.home-cards {
   padding-top: 2rem;
 }
+
+/* the theme dims its closing sections, such as acknowledgements, which takes links below WCAG contrast */
+/* https://github.com/jupyter-book/myst-theme/blob/6cce1e250d24ad59d34ce7a796805f1edd349944/packages/site/src/components/Backmatter.tsx#L54-L59 */
+/* TODO: open issue in myst-theme. Why should this exist? :) */
+.myst-backmatter-title,
+.myst-backmatter-content {
+  opacity: 1;
+}
