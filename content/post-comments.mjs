@@ -38,23 +38,30 @@ const postCommentsTransform = {
         type: 'block',
         children: [
           {
-            type: 'heading',
-            depth: 2,
-            // tools/atom_feed.py finds the section by this id
-            identifier: 'post-comments',
-            html_id: 'post-comments',
-            implicit: true,
-            children: [{ type: 'text', value: 'Comments' }],
-          },
-          {
-            type: 'anywidget',
-            id: 'discourse-comments',
-            esm: WIDGET,
-            model: {
-              discourseUrl: DISCOURSE_URL,
-              siteUrl: SITE_URL,
-              ...(before ? { embedUrl: `${SITE_URL}${before}` } : {}),
-            },
+            type: 'div',
+            // the theme keeps headings in this class out of the page outline
+            class: 'exclude-from-outline',
+            children: [
+              {
+                type: 'heading',
+                depth: 2,
+                // tools/atom_feed.py finds the section by this id
+                identifier: 'post-comments',
+                html_id: 'post-comments',
+                implicit: true,
+                children: [{ type: 'text', value: 'Comments' }],
+              },
+              {
+                type: 'anywidget',
+                id: 'discourse-comments',
+                esm: WIDGET,
+                model: {
+                  discourseUrl: DISCOURSE_URL,
+                  siteUrl: SITE_URL,
+                  ...(before ? { embedUrl: `${SITE_URL}${before}` } : {}),
+                },
+              },
+            ],
           },
         ],
       });

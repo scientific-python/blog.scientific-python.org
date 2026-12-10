@@ -44,9 +44,7 @@ def content(address):
     for node in body.select(".post-meta, button, a svg, a[aria-label^='Link to']"):
         node.decompose()
     # the comments heading from post-comments.mjs, and its widget
-    comments = body.find(id="post-comments")
-    comments.find_next_sibling().decompose()
-    comments.decompose()
+    body.find(id="post-comments").parent.decompose()
     # KaTeX draws maths twice, keep the MathML
     for node in body.select("span.katex"):
         node.replace_with(node.find("math"))
