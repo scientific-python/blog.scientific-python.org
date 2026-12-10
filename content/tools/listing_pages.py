@@ -29,7 +29,12 @@ LISTING = """\
 
 TAG_PAGE = "---\ntitle: {title}\n---\n\n" + LISTING
 
-AUTHOR_PAGE = "---\ntitle: {title}\n---\n{bio}\n## Posts by {name}\n\n" + LISTING
+# the label keeps MyST from making an anchor out of the name, which drops accented letters
+# TODO: open issue in jupyter-book/mystmd, heading anchors drop accented letters
+AUTHOR_PAGE = (
+    "---\ntitle: {title}\n---\n{bio}\n(posts-by-{file})=\n\n## Posts by {name}\n\n"
+    + LISTING
+)
 
 
 def slug(text):
@@ -116,6 +121,7 @@ def main():
         pages[f"{file}.md"] = AUTHOR_PAGE.format(
             title=quoted(name),
             name=name,
+            file=file,
             bio=f"\n{bio}\n" if bio else "",
             filter=f"authors={name}",
         )
