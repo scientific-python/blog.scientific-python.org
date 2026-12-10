@@ -538,3 +538,8 @@ pre {
 .post-listing > h1 {
   margin-top: 0;
 }
+
+/* front page: room for the cards, as the title block is hidden */
+.myst-grid.home-cards {
+  padding-top: 2rem;
+}

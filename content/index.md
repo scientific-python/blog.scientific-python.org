@@ -1,5 +1,7 @@
 ---
 title: Scientific Python Blog
+site:
+  hide_title_block: true
 ---
 
 ::::{grid} 1 2 2 2
