@@ -40,13 +40,11 @@ def content(address):
     body = soup.new_tag("div")
     body.extend(soup.find(id="skip-to-article").find_next_siblings())
 
-    # site chrome: tag row, copy buttons, link icons, heading anchors
-    for node in body.select(".post-tags, button, a svg, a[aria-label^='Link to']"):
+    # site chrome: author and tag rows, copy buttons, link icons, heading anchors
+    for node in body.select(".post-meta, button, a svg, a[aria-label^='Link to']"):
         node.decompose()
     # the comments heading from post-comments.mjs, and its widget
-    comments = body.find(id="post-comments")
-    comments.find_next_sibling().decompose()
-    comments.decompose()
+    body.find(id="post-comments").parent.decompose()
     # KaTeX draws maths twice, keep the MathML
     for node in body.select("span.katex"):
         node.replace_with(node.find("math"))
@@ -87,6 +85,17 @@ def load_posts():
             }
         )
     return sorted(posts, key=lambda post: (post["date"], post["address"]), reverse=True)
+
+
+def listing_pages(kind):
+    """Address and title of the built project pages or author pages."""
+    pages = []
+    for path in sorted(PAGES.glob(f"{kind}.*.json")):
+        page = json.loads(path.read_text(encoding="utf-8"))
+        if not page["slug"].endswith(".index"):
+            address = "/" + page["slug"].replace(".", "/")
+            pages.append((address, page["frontmatter"]["title"]))
+    return pages
 
 
 def write_feed(posts, title, page, feed, previous):
@@ -130,14 +139,24 @@ def main():
     tags = sorted({tag for post in posts for tag in post["tags"]})
     for tag in tags:
         tagged = [post for post in posts if tag in post["tags"]]
-        # same address as on the Hugo site
-        feed = f"/tags/{tag}/atom.xml"
-        write_feed(
-            tagged, f"{tag} on {TITLE}", f"/tags/{tag_slug(tag)}", feed, previous
-        )
+        page = f"/tags/{tag_slug(tag)}"
+        # beside the tag page, and at its old address if that differs
+        for feed in dict.fromkeys([f"{page}/atom.xml", f"/tags/{tag}/atom.xml"]):
+            write_feed(tagged, f"{tag} on {TITLE}", page, feed, previous)
+
+    projects = listing_pages("posts")
+    for page, title in projects:
+        inside = [post for post in posts if post["address"].startswith(page + "/")]
+        write_feed(inside, f"{title} on {TITLE}", page, f"{page}/atom.xml", previous)
+
+    authors = listing_pages("authors")
+    for page, name in authors:
+        written = [post for post in posts if name in post["authors"]]
+        write_feed(written, f"{name} on {TITLE}", page, f"{page}/atom.xml", previous)
 
     print(
-        f"Wrote {len(posts)} posts to atom.xml, and a feed for each of {len(tags)} tags"
+        f"Wrote {len(posts)} posts to atom.xml, and a feed for each of "
+        f"{len(tags)} tags, {len(projects)} projects, and {len(authors)} authors"
     )
 
 

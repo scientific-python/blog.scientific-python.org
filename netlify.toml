@@ -18,5 +18,10 @@
       "https://cdn.jsdelivr.net",
       '/build/',
   ]
-  # false positives on links to headings on other pages
-  todoPatterns = ['fragment-redirect']
+  todoPatterns = [
+      # false positives on links to headings on other pages
+      'fragment-redirect',
+      # the theme's skip link on the front page, where hide_title_block removes its target
+      # TODO: open issue in jupyter-book/myst-theme
+      '#skip-to-frontmatter',
+  ]

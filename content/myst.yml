@@ -79,12 +79,12 @@ project:
               children:
                 - pattern: posts/scipy/internships/**/index.md
             - pattern: posts/scipy/**/index.md
+        # written by tools/listing_pages.py
+        - pattern: tags/*.md
     # written by tools/listing_pages.py
     - file: authors.md
       children:
         - pattern: authors/*.md
-    - pattern: tags/*.md
-      hidden: true
     - file: about/index.md
       children:
         - file: about/submit.md
@@ -103,10 +103,16 @@ site:
       url: https://learn.scientific-python.org/
     - title: Tools
       url: https://tools.scientific-python.org
+    # FIXME: navbar_end issues: hidden below 1280px, replaces the inherited footer parts, image needs a dark mode rule
+    # xref https://github.com/jupyter-book/myst-theme/issues/362
+    - title: Feed
+      url: /atom.xml
   options:
     logo: assets/images/logo.svg
     logo_text: Scientific Python Blog
     favicon: assets/images/favicon.ico
+    # posts link their authors themselves, see post-tags.mjs
+    hide_authors: true
     # TODO: needs the Plausible script URL of this site, see https://mystmd.org/guide/analytics
     # analytics_plausible: https://views.scientific-python.org/js/pa-XXXXX.js
     # template, folders, hide_*, and style inherited from

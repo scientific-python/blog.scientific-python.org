@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 import yaml
+from slugify import slugify
 
 POSTS = Path("posts")
 BIOS = Path("bios")
@@ -28,7 +29,12 @@ LISTING = """\
 
 TAG_PAGE = "---\ntitle: {title}\n---\n\n" + LISTING
 
-AUTHOR_PAGE = "---\ntitle: {title}\n---\n{bio}\n## Posts by {name}\n\n" + LISTING
+# the label keeps MyST from making an anchor out of the name, which drops accented letters
+# TODO: open issue in jupyter-book/mystmd, heading anchors drop accented letters
+AUTHOR_PAGE = (
+    "---\ntitle: {title}\n---\n{bio}\n(posts-by-{file})=\n\n## Posts by {name}\n\n"
+    + LISTING
+)
 
 
 def slug(text):
@@ -40,6 +46,7 @@ def slug(text):
 def tag_slug(tag):
     name = slug(tag)
     # MyST drops leading digits from page names
+    # "3" in "3d" is getting dropped. somewhat related to https://github.com/jupyter-book/mystmd/issues/1648
     return f"tag-{name}" if name[:1].isdigit() else name
 
 
@@ -109,10 +116,12 @@ def main():
         raise SystemExit(f"No post has an author named {unknown[0]}, as in {BIOS}")
     pages = {}
     for name in authors:
-        file, bio = about.get(name, (slug(name), ""))
+        # slugify writes é as e, and other scripts in Latin letters
+        file, bio = about[name] if name in about else (slugify(name), "")
         pages[f"{file}.md"] = AUTHOR_PAGE.format(
             title=quoted(name),
             name=name,
+            file=file,
             bio=f"\n{bio}\n" if bio else "",
             filter=f"authors={name}",
         )

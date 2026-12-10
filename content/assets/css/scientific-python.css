@@ -1,3 +1,6 @@
+/* logo text font of the Hugo theme */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@700&display=swap");
+
 body {
   display: flex;
   flex-direction: column;
@@ -229,4 +232,322 @@ h4 {
 /* TODO: open issue in jupyter-book/myst-theme */
 .dark .hljs-doctag {
   color: #57a64a;
+}
+
+/* centre pages that have no outline, i.e., fewer than two headings */
+/* I don't like this; TODO open an issue for left skew */
+@media (min-width: 1024px) {
+  .article.content:not(:has(> :is(h1, h2, h3, h4) ~ :is(h1, h2, h3, h4))) {
+    grid-template-columns:
+      [screen-start]
+      max(2rem, 50% - 33rem)
+      [screen-inset-start page-start page-inset-start body-outset-start body-start body-inset-start middle-start gutter-left-start gutter-left-end gutter-right-start]
+      1fr
+      [gutter-right-end middle-end body-inset-end body-end body-outset-end]
+      max(2rem, 50% - 33rem)
+      [page-inset-end page-end screen-inset-end screen-end];
+  }
+}
+
+/* gutters */
+/* TODO add gutter option to grid directive: https://github.com/jupyter-book/mystmd/blob/c5cd9dfb996c54f30bf64338ba7d0f3f373da9af/packages/myst-ext-grid/src/index.ts#L24-L32 */
+.myst-grid.home-cards {
+  gap: 1.5rem;
+}
+
+.myst-grid.post-list {
+  gap: 2.5rem 3rem;
+  padding-top: 1.5rem;
+}
+
+/* team grids */
+/* TODO: open issue in scientific-python/scientific-python-myst-theme: team-grid has no class to style, and its cards are not centred */
+.myst-grid:has(> .myst-card img[alt^="Avatar of"]) {
+  gap: 2rem;
+
+  & .myst-card {
+    text-align: center;
+  }
+
+  & :is(picture, img, p) {
+    margin: 0.5rem auto;
+  }
+}
+
+/* PyData Sphinx Theme colours, as on the Hugo site */
+/* Brought over from https://github.com/pydata/pydata-sphinx-theme/blob/732f69541616fd4323a0dac815626ea646c9f3c9/src/pydata_sphinx_theme/assets/styles/variables/_color.scss */
+/* https://myst-theme.netlify.app/theming */
+:root {
+  --myst-color-link: #0a7d91;
+  --myst-color-link-hover: #8045e5;
+  --myst-color-link-underline: #0a7d91;
+  --myst-color-active: #0a7d91;
+  --myst-color-active-bg: #0a7d9133;
+  --myst-color-active-surface: #d0ecf1;
+  --myst-color-primary: #0a7d91;
+  --myst-color-primary-hover: #085d6c;
+  --myst-color-focus-ring: #0a7d91;
+  --myst-color-focus-outline: #d0ecf1;
+  --myst-color-accent-text: #085d6c;
+  --myst-color-accent-surface: #d0ecf1;
+  --myst-color-accent-surface-border: #0a7d91;
+  --myst-color-accent-surface-text: #222832;
+  --myst-color-bg: #ffffff;
+  --myst-color-bg-secondary: #f9f9fa;
+  --myst-color-surface: #f3f4f5;
+  --myst-color-surface-hover: #e5e7ea;
+  --myst-color-text: #222832;
+  --myst-color-text-secondary: #48566b;
+  --myst-color-text-tertiary: #48566b;
+  --myst-color-prose-body: #222832;
+  --myst-color-border: #d1d5da;
+  --myst-color-border-strong: #9ca4af;
+  --myst-color-inverse-bg: #222832;
+  --myst-color-code: #912583;
+}
+
+.dark {
+  --myst-color-link: #3fb1c5;
+  --myst-color-link-hover: #9c5ffd;
+  --myst-color-link-underline: #3fb1c5;
+  --myst-color-active: #3fb1c5;
+  --myst-color-active-bg: #3fb1c533;
+  --myst-color-active-surface: #042c33;
+  --myst-color-primary: #3fb1c5;
+  --myst-color-primary-hover: #abdde6;
+  --myst-color-focus-ring: #3fb1c5;
+  --myst-color-focus-outline: #3fb1c5;
+  --myst-color-accent-text: #3fb1c5;
+  --myst-color-accent-surface: #042c33;
+  --myst-color-accent-surface-border: #3fb1c5;
+  --myst-color-accent-surface-text: #ced6dd;
+  --myst-color-bg: #14181e;
+  --myst-color-bg-secondary: #222832;
+  --myst-color-surface: #29313d;
+  /* PST colour #364150 doesn't have right contrast for our search box */
+  --myst-color-surface-hover: #2f3846;
+  --myst-color-text: #ced6dd;
+  --myst-color-text-secondary: #9ca4af;
+  --myst-color-text-tertiary: #9ca4af;
+  --myst-color-prose-body: #ced6dd;
+  --myst-color-border: #48566b;
+  --myst-color-border-strong: #677384;
+  --myst-color-inverse-bg: #ced6dd;
+  --myst-color-inverse-text: #14181e;
+  --myst-color-code: #f3c7ee;
+}
+
+/* PyData Sphinx Theme fonts and heading sizes, as on the Hugo site */
+/* Brought over from https://github.com/scientific-python/scientific-python-hugo-theme/blob/b42d2727e759868dc08fa067825bf20ee51c45f6/assets/theme-css/pst/variables/_fonts.scss */
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: SFMono-Regular, Menlo, Consolas, Monaco, "Liberation Mono",
+    "Lucida Console", monospace;
+}
+
+.myst-home-link span {
+  font-family: Lato, sans-serif;
+  letter-spacing: normal;
+}
+
+/* the theme sets these in a light weight */
+.myst-breadcrumbs {
+  font-weight: 700;
+}
+
+.myst-fm-block-date-doi {
+  font-weight: 400;
+}
+
+/* page title and headings in the text, not those the theme adds */
+.article
+  :is(h1, h2, h3, h4, h5, h6):is(.myst-fm-block-title, :not([class*="myst-"])) {
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.15;
+
+  &:is(h1) {
+    font-size: 2.625rem;
+  }
+  &:is(h2) {
+    font-size: 2.125rem;
+  }
+  &:is(h3) {
+    font-size: 1.75rem;
+  }
+  &:is(h4) {
+    font-size: 1.5rem;
+  }
+  &:is(h5) {
+    font-size: 1.25rem;
+  }
+  &:is(h6) {
+    font-size: 1rem;
+  }
+}
+
+/* post list */
+.post-list-meta {
+  color: var(--myst-color-text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+/* Font Awesome Free 7.0.1 icons (CC BY 4.0), as on the Hugo site */
+/* https://fontawesome.com/license/free */
+.post-author::before,
+.post-date::before,
+.myst-fm-date-string::before,
+.post-list-tags::before,
+.post-tags::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.125em;
+  background-color: var(--myst-color-text-secondary);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.post-author::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l356.6 0c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3l-59.4 0z'/%3E%3C/svg%3E");
+}
+
+.post-date::before,
+.myst-fm-date-string::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M128 0C110.3 0 96 14.3 96 32l0 32-32 0C28.7 64 0 92.7 0 128l0 48 448 0 0-48c0-35.3-28.7-64-64-64l-32 0 0-32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 32-128 0 0-32c0-17.7-14.3-32-32-32zM0 224L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-192-448 0z'/%3E%3C/svg%3E");
+}
+
+.post-list-tags::before,
+.post-tags::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M32.5 96l0 149.5c0 17 6.7 33.3 18.7 45.3l192 192c25 25 65.5 25 90.5 0L483.2 333.3c25-25 25-65.5 0-90.5l-192-192C279.2 38.7 263 32 246 32L96.5 32c-35.3 0-64 28.7-64 64zm112 16a32 32 0 1 1 0 64 32 32 0 1 1 0-64z'/%3E%3C/svg%3E");
+  align-self: center;
+  margin-right: -0.3em;
+}
+
+/* fewer underlines */
+/* WCAG F73: links beside plain text are bold as well as coloured */
+/* https://www.w3.org/WAI/WCAG22/Techniques/failures/F73 */
+.post-list-title a,
+.post-list-meta a,
+.post-list-tags a,
+.post-tags a {
+  text-decoration-line: none;
+}
+
+.post-list-title a {
+  font-weight: inherit;
+}
+
+.post-list-meta a {
+  font-weight: 600;
+}
+
+.post-list-title a:is(:hover, :focus-visible),
+.post-list-meta a:is(:hover, :focus-visible),
+.post-list-tags a:is(:hover, :focus-visible),
+.post-tags a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+}
+
+/* authors and tags above the summary, which the theme puts first */
+/* xref https://github.com/jupyter-book/myst-theme/issues/639 */
+/* TODO: open issue in jupyter-book/myst-theme, plugins cannot add content above the summary */
+.article.content:has(> .post-meta) > .myst-fm-parts {
+  order: 1;
+}
+
+.article.content > .post-meta ~ * {
+  order: 2;
+}
+
+.article.content:has(> .post-meta) > .myst-fm-block {
+  margin-bottom: 0.5rem;
+}
+
+/* TODO: open issue in jupyter-book/myst-theme, the theme fixes this title */
+#summary.myst-abstract-title {
+  font-size: 0;
+
+  &::before {
+    content: "Summary";
+    content: "Summary" / "";
+    font-size: 1rem;
+  }
+
+  & a {
+    font-size: 1rem;
+  }
+}
+
+/* feed links */
+/* xref https://github.com/jupyter-book/mystmd/issues/1361 */
+/* xref https://github.com/jupyter-book/mystmd/pull/1432 */
+/* TODO: use MyST icon roles for all icons here once the CLI registers them: https://github.com/jupyter-book/mystmd/blob/c5cd9dfb996c54f30bf64338ba7d0f3f373da9af/packages/myst-cli/src/process/myst.ts#L50 */
+/* or let's improve myst-contrib/myst-iconify? it embeds icons as images :/ */
+:is(h1, h2) a[href$="/atom.xml"]::before,
+.myst-top-nav a[href="/atom.xml"]::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M0 64c0-17.7 14.3-32 32-32 229.8 0 416 186.2 416 416 0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96 14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM32 160c159.1 0 288 128.9 288 288 0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224-17.7 0-32-14.3-32-32s14.3-32 32-32z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M0 64c0-17.7 14.3-32 32-32 229.8 0 416 186.2 416 416 0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96 14.3 96 0 81.7 0 64zM0 416a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM32 160c159.1 0 288 128.9 288 288 0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224-17.7 0-32-14.3-32-32s14.3-32 32-32z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* icon only, the text stays for screen readers */
+:is(h1, h2) a[href$="/atom.xml"],
+.myst-top-nav a[href="/atom.xml"] {
+  font-size: 0;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
+
+:is(h1, h2) a[href$="/atom.xml"] {
+  display: inline-flex;
+  vertical-align: middle;
+
+  &::before {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+/* lists without a heading draw the page title, with the feed link in it */
+.article.content:has(.post-listing > h1) .myst-fm-block-title {
+  display: none;
+}
+
+.article.content:has(.post-listing > h1) > .myst-fm-block {
+  margin-bottom: 0;
+}
+
+.post-listing > h1 {
+  margin-top: 0;
+}
+
+/* front page: room for the cards, as the title block is hidden */
+.myst-grid.home-cards {
+  padding-top: 2rem;
+}
+
+/* the theme dims its closing sections, such as acknowledgements, which takes links below WCAG contrast */
+/* https://github.com/jupyter-book/myst-theme/blob/6cce1e250d24ad59d34ce7a796805f1edd349944/packages/site/src/components/Backmatter.tsx#L54-L59 */
+/* TODO: open issue in myst-theme. Why should this exist? :) */
+.myst-backmatter-title,
+.myst-backmatter-content {
+  opacity: 1;
 }

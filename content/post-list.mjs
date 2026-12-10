@@ -1,7 +1,7 @@
 // `posts` display for myst-listing, load after it
 // https://contrib.mystmd.org/myst-listing/develop/extending
 import { dirname, relative, resolve } from 'node:path';
-import { authorPages, joined, tagList } from './post-shared.mjs';
+import { authorPages, pageTitle, tagList } from './post-shared.mjs';
 
 const DISPLAY = 'posts';
 const PARTS = ['date', 'authors', 'description', 'thumbnail', 'tags'];
@@ -65,10 +65,10 @@ function renderPost(item, vfile, show, pages) {
     : [];
   const tags = show.has('tags') ? (item.tags ?? []) : [];
 
+  // icons come from the stylesheet
   const meta = [
-    date && text(dateFormat.format(date)),
-    authors.length > 0 && text(date ? ' by ' : 'By '),
-    ...joined(authors, ', '),
+    ...authors.map((author) => ({ type: 'span', class: 'post-author', children: [author] })),
+    date && { type: 'span', class: 'post-date', children: [text(dateFormat.format(date))] },
   ].filter(Boolean);
 
   const summary = [];
@@ -107,6 +107,14 @@ function renderPost(item, vfile, show, pages) {
   };
 }
 
+// tools/atom_feed.py writes one beside every page that lists posts
+function feedUrl(vfile) {
+  const page = relative(process.cwd(), vfile.path).split('\\').join('/').replace(/\.md$/, '');
+  if (page === 'posts') return '/atom.xml';
+  if (!/^(authors|posts|tags)\//.test(page)) return null;
+  return `/${page.toLowerCase().replace(/[._]/g, '-')}/atom.xml`;
+}
+
 function renderPosts(node, vfile, pages) {
   // myst-listing only filters and sorts for its own displays
   const limit = node.limit ?? 10;
@@ -124,17 +132,48 @@ function renderPosts(node, vfile, pages) {
   };
 }
 
+// the stylesheet shows this link as an icon
+function addFeedLink(rendered, vfile, above) {
+  const url = feedUrl(vfile);
+  if (!url) return rendered;
+  const link = { type: 'link', url, children: [text('Atom feed')] };
+  if (above?.type === 'heading') {
+    above.children.push(text(' '), link);
+    return rendered;
+  }
+  // no heading above the list: draw the page title, the stylesheet hides the theme's
+  const title = {
+    type: 'heading',
+    depth: 1,
+    identifier: 'post-list-title',
+    html_id: 'post-list-title',
+    implicit: true,
+    children: [text(`${pageTitle(vfile.path)} `), link],
+  };
+  return { type: 'div', class: 'post-listing', children: [title, rendered] };
+}
+
+// listings with the node before them, looking through directive wrappers
+function listings(parent, above, found = []) {
+  (parent.children ?? []).forEach((child, i) => {
+    const before = i > 0 ? parent.children[i - 1] : above;
+    if (child.type === 'listingPlaceholder') found.push([child, before]);
+    else listings(child, child.type === 'mystDirective' ? before : undefined, found);
+  });
+  return found;
+}
+
 /** @type {import('myst-common').TransformSpec} */
 const postListTransform = {
   name: 'post-list',
   doc: 'Render `{listing}` directives that use `:display: posts`.',
   stage: 'document',
-  plugin: (_, utils) => {
+  plugin: () => {
     const pages = authorPages();
     return (tree, vfile) => {
-      for (const node of utils.selectAll('listingPlaceholder', tree)) {
+      for (const [node, above] of listings(tree)) {
         if (node.display !== DISPLAY || node.items === undefined) continue;
-        const rendered = renderPosts(node, vfile, pages);
+        const rendered = addFeedLink(renderPosts(node, vfile, pages), vfile, above);
         for (const key of Object.keys(node)) delete node[key];
         Object.assign(node, rendered);
       }

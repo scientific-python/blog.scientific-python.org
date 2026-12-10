@@ -1,8 +1,11 @@
 ---
 title: Scientific Python Blog
+site:
+  hide_title_block: true
 ---
 
 ::::{grid} 1 2 2 2
+:class: home-cards
 
 :::{card} Submit a post
 :link: about/submit.md
