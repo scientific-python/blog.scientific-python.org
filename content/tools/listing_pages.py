@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 import yaml
+from slugify import slugify
 
 POSTS = Path("posts")
 BIOS = Path("bios")
@@ -110,7 +111,8 @@ def main():
         raise SystemExit(f"No post has an author named {unknown[0]}, as in {BIOS}")
     pages = {}
     for name in authors:
-        file, bio = about.get(name, (slug(name), ""))
+        # slugify writes é as e, and other scripts in Latin letters
+        file, bio = about[name] if name in about else (slugify(name), "")
         pages[f"{file}.md"] = AUTHOR_PAGE.format(
             title=quoted(name),
             name=name,
