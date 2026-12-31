@@ -24,8 +24,9 @@ its rest position. The other two are at their rest positions. I change the
 stiffness of the model slightly, compute the modes again and compress the
 **same original frame** with the new patterns.
 
-I care about the motion I get back. Should my test fail if the first
-pattern turns almost 45°?
+I want each frame to come back nearly the same as it did before I
+changed the model. Should my test fail if the first pattern turns
+almost 45°?
 
 I tried it with SciPy. The reconstructed displacement of the middle mass
 was 1.000 mm, rounded to three decimal places. I made the same change
@@ -71,9 +72,9 @@ I'll put those square roots on the diagonal of $D$, so $M = D^2$.
 [SciPy's `eigh`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.eigh.html)
 returns eigenvalues `w` in increasing order and matching eigenvectors
 in the columns of `V`. I use `U = D @ V` to measure angles.
-In the code, `spectrum` gives the uncoupled eigenvalues. The nonzero
-entries of `E` connect adjacent coordinates, and $t$ sets the coupling
-strength.
+At $t = 0$ the three masses vibrate independently. `spectrum` lists
+their squared angular frequencies. The off-diagonal entries of
+`E` couple the middle mass to its neighbours, with strength set by $t$.
 The second value returned by `modes` measures how closely the computed
 patterns satisfy the equation above. I'll use it to check both solves.
 
@@ -151,9 +152,10 @@ mixes with one I discard. Part of the frame now lies outside the plane.
 I measure both effects with
 [`subspace_angles`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.subspace_angles.html).
 With one column I get the smaller angle between two lines, so flipping
-an eigenvector's sign has no effect. With two columns I get the tilt
-of the plane by taking the largest principal angle. SciPy returns it
-first, in radians.
+an eigenvector's sign has no effect. With two columns I get two
+principal angles. The planes share a line, so in exact arithmetic
+one angle is zero. The other measures the tilt. SciPy returns the
+larger angle first, in radians, so I take `[0]`.
 
 ```python
 def angle(before, after, k):
@@ -192,7 +194,8 @@ You can check the latter with `estimate[2]` after the reconstruction loop.
 
 The last number on each line is the larger relative residual of the
 two solves. Both lines show less than $2 \times 10^{-16}$ on my machine.
-I can solve each equation accurately and still lose half a millimetre.
+Both sets of modes satisfy their equations closely. That tells me
+little about how far a mode can turn when two eigenvalues are close.
 
 ## What should the test check?
 
@@ -215,6 +218,7 @@ for frame in ([1, 0, 0], [0, 1, 0]):
 I get **0.007%** and **70.535%**. With a tolerance of 0.1%, the first
 frame would have passed. The second would have failed. I want to know
 the most the reconstruction can change over **all** nonzero frames.
+The sine of the plane's tilt gives me that worst-case fraction.
 
 Write $y = D x$. Doubling the input doubles both projections, so it
 suffices to consider inputs of unit length in these coordinates.
@@ -230,7 +234,7 @@ $$(A R)(A R)^\top = A A^\top.$$
 The maximum of $\lVert Py-Qy\rVert_2$ over all unit vectors $y$ is the
 spectral norm of the difference of the two projectors. For subspaces of
 the same dimension it equals the sine of the largest principal angle
-$\alpha$.
+$\alpha$. This follows from [Theorem 2.9 of Knyazev and Argentati](https://arxiv.org/pdf/math/0508591#page=7).
 
 $$\lVert P-Q\rVert_2 = \sin\alpha.$$
 
@@ -244,14 +248,15 @@ the largest absolute eigenvalue.
 The 0.1% tolerance I chose for this example puts the limit on the
 plane's tilt at $\arcsin(0.001)$, about 0.0573°.
 
-Each curve below compares a model with its own uncoupled starting point.
-The solid curve tracks the first mode. For my test I follow the **dashed
-curve**, which tracks the plane. Both axes use logarithmic scales.
+For each model I compared the uncoupled modes with the modes at each
+coupling in `np.geomspace(1e-8, 1e-2, 109)`. Both axes use logarithmic
+scales. The solid curve tracks the first mode. For my test I follow
+the **dashed curve**, which tracks the plane.
 
-At the marked coupling $t = 10^{-4}$ the top plane tilts by just 0.0019°.
-Follow the dashed curve to $t = 10^{-2}$ and even this plane tilts by
-0.191°, more than three times the limit. In the bottom plot the tilt
-already exceeds the limit at the smallest coupling shown.
+In `inside` (top), the plane tilts by just 0.0019° at $t = 10^{-4}$.
+Follow the dashed curve to $t = 10^{-2}$ and the tilt reaches 0.191°,
+more than three times the limit. In `across` (bottom), the tilt already
+exceeds the limit at the smallest coupling shown.
 
 [![At a coupling of 0.0001, the dashed curve for plane tilt is below the 0.0573 degree limit when eigenvalues 1 and 2 start close, and above it when eigenvalues 2 and 3 start close. At 0.01 both exceed the limit.](images/gap.png)](images/gap.png)
 
@@ -339,12 +344,12 @@ If a particular mode mattered in its own right, I'd test it separately.
 
 I'd also check how much motion I lose during compression. Try moving
 just the third mass by 1 mm in `inside`. The old reconstruction puts
-it at zero. With `new` from the passing test, `reconstruct(new, [0, 0, 1])[2]`
-gives about $10^{-9}$ mm. My regression test passes even though I've
-lost almost the entire motion.
+it at zero. Run `U, _ = modes(inside, 1e-4)` and check
+`reconstruct(U, [0, 0, 1])[2]`. I get about $10^{-9}$ mm.
+My test passes even though both reconstructions miss almost all the motion.
 
-I ran the examples on CPU with NumPy 2.3.5 and SciPy 1.18.1. I also
-[checked the angles](https://github.com/jabrailkhalil/jax-reliability-notes/blob/709d574a14f3cdd1a35a4aeb429c3e76f0133e56/cut.py)
-with [JAX 0.12.0 in 64-bit mode](https://github.com/jabrailkhalil/jax-reliability-notes/actions/runs/52963909373).
+I ran the examples on CPU with NumPy 2.3.5 and SciPy 1.18.1.
+For the table, I repeated the eigensolves with [JAX 0.12.0 in 64-bit mode](https://github.com/jabrailkhalil/jax-reliability-notes/actions/runs/52963909373)
+and used [SciPy's `subspace_angles` for both sets of eigenvectors](https://github.com/jabrailkhalil/jax-reliability-notes/blob/709d574a14f3cdd1a35a4aeb429c3e76f0133e56/cut.py#L16-L34).
 The four angles in the table agreed to the digits shown. The last digits
 of the residuals can vary across machines.
