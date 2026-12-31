@@ -1,18 +1,13 @@
 ---
 title: "My first eigenvector moved 45 degrees. Should my test fail?"
-description: "Can I still reconstruct a 1 mm displacement if a vibration mode turns by 45 degrees? I use SciPy to test what a two-mode approximation keeps."
-summary: "A small change to a vibration model turns the first eigenvector by nearly 45 degrees, yet I can still reconstruct a 1 mm displacement. In a second model the eigenvector hardly moves and I lose half a millimetre. Which result should fail a regression test?"
+description: "I used SciPy to reconstruct the same 1 mm displacement in two vibration models. I got 1.000 mm in one and 0.502 mm in the other."
+summary: "I changed the stiffness in two vibration models. The 45° turn passed my test. I lost half a millimetre in the model whose first mode barely moved."
 date: 2026-12-31
 draft: false
 tags: ["scipy", "linear algebra", "tutorials"]
 displayInList: true
 authors: ["Jabrail Khalilov <jabrailkhalil>"]
-resources:
-  - name: featuredImage
-    src: "images/planes.png"
-    params:
-      description: "Two axes can turn on a sheet of paper without tilting the sheet. Tilting the sheet changes the projection of a point onto it."
-      showOnTop: false
+images: ["images/planes.png"]
 ---
 
 Suppose I'm testing a program that compresses a recording of three masses
@@ -53,8 +48,9 @@ at it edge-on. The dark dot is the original frame and the ring is its
 reconstruction. I've drawn both rotations as exactly 45°.
 
 In the model, each mode gives me an axis. The two axes span a plane,
-the sheet of paper. Across all possible frames, how far can the projection
-move **relative to the size of the frame**?
+the sheet of paper. Each dot represents a frame. The three coordinates
+tell me how far each mass moved along its track. The tracks stay put.
+What turns is the pattern of motion.
 
 ## Measuring a change in a vibration pattern
 
@@ -78,7 +74,8 @@ in the columns of `V`. I use `U = D @ V` to measure angles.
 In the code, `spectrum` gives the uncoupled eigenvalues. The nonzero
 entries of `E` connect adjacent coordinates, and $t$ sets the coupling
 strength.
-The examples run in order with NumPy and SciPy.
+The second value returned by `modes` measures how closely the computed
+patterns satisfy the equation above. I'll use it to check both solves.
 
 ```python
 import numpy as np
@@ -108,10 +105,12 @@ I keep $M$ fixed so both sets of vectors use the same coordinates.
 
 ## Getting the millimetre back
 
-Let $A$ contain the first two columns of $U$. The two numbers I save are
-the entries of $c = A^\top D x$. Multiplying by $A$ gives the closest
-point on the sheet. I undo the weighting to read off the displacements
-in millimetres.
+I put the three displacements in a vector $x$. For my test frame,
+$x = (0, 1, 0)^\top$ in millimetres, so $D x = (0, 2, 0)^\top$.
+Let $A$ contain the first two columns of $U$. Taking the dot product of
+each column with $D x$ gives the two numbers I save, $c = A^\top D x$.
+Multiplying by $A$ gives the closest point on the sheet to $D x$.
+I undo the weighting to read off the displacements in millimetres.
 
 $$\hat{x} = D^{-1} A c.$$
 
@@ -176,7 +175,9 @@ for spectrum in (inside, across):
 
 If you get 26.45° for the first entry, check which columns you used.
 That's the angle between the original eigenvectors in `V`. The table uses
-the mass-weighted columns in `U`.
+the mass-weighted columns in `U`. In this first model, only the first
+mass moves in the original slowest mode. After coupling, the middle
+mass moves about half as far in the opposite direction.
 
 The second row explains the missing half. Look at the tilted sheet edge-on.
 If the first axis stays fixed and the second turns 45° away from the
@@ -189,17 +190,34 @@ puts the middle mass 0.502 mm to the right of rest and the third mass
 0.333 mm to the **left**, even though its original displacement was zero.
 You can check the latter with `estimate[2]` after the reconstruction loop.
 
-The last number on each output line measures how closely the modes
-satisfy their own equations. Even the larger relative residual for each
-pair of solves was below $2 \times 10^{-16}$ on my machine. That tells
-me very little about how closely the two reconstructions agree.
+The last number on each line is the larger relative residual of the
+two solves. Both lines show less than $2 \times 10^{-16}$ on my machine.
+I can solve each equation accurately and still lose half a millimetre.
 
 ## What should the test check?
 
-I want to bound the change in the **whole reconstruction** relative to
-the size of the input. I measure both in mass-weighted coordinates,
-with $y = D x$. Doubling the input doubles both projections, so it
-suffices to consider inputs of unit length.
+What if I had picked a frame where only the **first** mass moved?
+I'll try both frames in `across`. For each one I measure the change in
+the **whole reconstruction** as a fraction of the input's length,
+using the same mass weights for both lengths.
+
+```python
+before, _ = modes(across, 0.0)
+after, _ = modes(across, t)
+for frame in ([1, 0, 0], [0, 1, 0]):
+    original = reconstruct(before, frame)
+    np.testing.assert_allclose(original, frame, rtol=0, atol=1e-12)
+    delta = reconstruct(after, frame) - original
+    fraction = np.linalg.norm(D @ delta) / np.linalg.norm(D @ frame)
+    print(f"{fraction:.3%}")
+```
+
+I get **0.007%** and **70.535%**. With a tolerance of 0.1%, the first
+frame would have passed. The second would have failed. I want to know
+the most the reconstruction can change over **all** nonzero frames.
+
+Write $y = D x$. Doubling the input doubles both projections, so it
+suffices to consider inputs of unit length in these coordinates.
 
 If $A$ and $B$ are the old and new orthonormal bases for the two planes,
 their projection matrices are $P = AA^\top$ and $Q = BB^\top$. This
@@ -223,10 +241,8 @@ $P-Q$ has trace zero and determinant $-\sin^2\alpha$, so its eigenvalues
 are $\pm\sin\alpha$. Since $P-Q$ is symmetric, its spectral norm is
 the largest absolute eigenvalue.
 
-Suppose the reconstruction is allowed to change by at most 0.1% of
-the input's mass-weighted length. That puts the limit on the plane's
-tilt at $\arcsin(0.001)$, about 0.0573°. I chose this tolerance for
-the example.
+The 0.1% tolerance I chose for this example puts the limit on the
+plane's tilt at $\arcsin(0.001)$, about 0.0573°.
 
 Each curve below compares a model with its own uncoupled starting point.
 The solid curve tracks the first mode. For my test I follow the **dashed
@@ -316,10 +332,16 @@ gives the small tilt and the slightly different angle in the first row.
 
 ## What I'd keep
 
-For my recording, a 45° turn can pass because I recompute the coefficients
-from each original frame. If all I had were the old coefficients, I'd
-need the old basis to interpret them. And if I cared about one particular
-vibration pattern, I'd test that mode separately.
+I'd let the first mode turn 45° in `inside`. The plane barely tilts
+and I recompute the coefficients from each original frame. If all I
+had were the old coefficients, I'd need the old basis to interpret them.
+If a particular mode mattered in its own right, I'd test it separately.
+
+I'd also check how much motion I lose during compression. Try moving
+just the third mass by 1 mm in `inside`. The old reconstruction puts
+it at zero. With `new` from the passing test, `reconstruct(new, [0, 0, 1])[2]`
+gives about $10^{-9}$ mm. My regression test passes even though I've
+lost almost the entire motion.
 
 I ran the examples on CPU with NumPy 2.3.5 and SciPy 1.18.1. I also
 [checked the angles](https://github.com/jabrailkhalil/jax-reliability-notes/blob/709d574a14f3cdd1a35a4aeb429c3e76f0133e56/cut.py)
