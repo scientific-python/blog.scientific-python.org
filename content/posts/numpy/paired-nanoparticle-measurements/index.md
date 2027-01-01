@@ -46,4 +46,3 @@ print("Retained:", particle_ids[consistent])
 For a batch, keep the image identifier as well as the particle identifier. Summarising all particles together gives larger images more weight. If the question concerns variation between images, calculate image-level summaries first and state how they are combined.
 
 The author maintains Corpus. The example values are synthetic.
-
